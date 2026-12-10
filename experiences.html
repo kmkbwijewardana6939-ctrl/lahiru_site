@@ -13,81 +13,76 @@
         <span class="brand-name">LAHIRU TOURS AND TRAVELS</span>
         <span class="brand-tag">Your journey · Our priority</span>
       </a>
-
       <nav class="nav-links">
         <a href="index.html">Home</a>
-        <a href="plan-your-trip.html">Plan Your Trip</a>
+        <a href="plan-your-trip.html">Plan Your Tour</a>
         <a href="experiences.html" class="active-link">Experience</a>
         <a href="destinations.html">Destination</a>
         <a href="gallery.html">Gallery</a>
         <a href="contact.html">Contacts</a>
       </nav>
-
       <div class="nav-actions">
-        <a id="waExpHeaderBtn" class="btn btn-wa" target="_blank" rel="noopener">WhatsApp</a>
+        <select id="currencySelect" aria-label="Select Currency">
+          <option value="USD">USD ($)</option>
+          <option value="LKR">LKR (Rs)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="AUD">AUD (A$)</option>
+          <option value="INR">INR (₹)</option>
+        </select>
+        <a id="waHeaderBtn" class="btn btn-wa" target="_blank" rel="noopener">WhatsApp</a>
       </div>
     </div>
   </header>
 
-  <main class="section">
-    <div class="container">
-      <p class="eyebrow-dark">Adventures &amp; Fun</p>
-      <h1>Adventure &amp; Enjoyable Experiences</h1>
-      <p class="section-sub">No prices displayed — order or ask directly on WhatsApp.</p>
-
-      <div class="filter-bar" id="expFilterBar">
-        <button type="button" class="filter-btn active" data-cat="All">All</button>
-        <button type="button" class="filter-btn" data-cat="Wildlife">🐘 Wildlife</button>
-        <button type="button" class="filter-btn" data-cat="Adventure">⚡ Adventure</button>
-        <button type="button" class="filter-btn" data-cat="Beaches">🏖 Beaches</button>
-        <button type="button" class="filter-btn" data-cat="Hill Country">⛰ Hill Country</button>
-        <button type="button" class="filter-btn" data-cat="Culture & Heritage">🏛 Culture &amp; Heritage</button>
-      </div>
-
-      <div id="allExpGrid" class="grid-3"></div>
+  <section class="page-hero-banner">
+    <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1600&q=80" alt="Sri Lanka wildlife safari" class="page-hero-bg" />
+    <div class="page-hero-scrim"></div>
+    <div class="container page-hero-inner">
+      <p class="eyebrow">Things To Do</p>
+      <h1>Experiences &amp; Adventures</h1>
+      <p class="hero-sub">Safaris, surfing, rafting, scenic train rides, and cultural heritage across Sri Lanka.</p>
     </div>
-  </main>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div id="expFilterBar" class="filter-bar"></div>
+      <div id="expGrid" class="grid-3"></div>
+    </div>
+  </section>
 
   <footer class="footer">
     <div class="container footer-4col">
       <div>
         <div class="footer-brand">LAHIRU TOURS AND TRAVELS</div>
         <p class="footer-tag">Your journey · Our priority</p>
-        <p class="muted-light small">
-          Private Sri Lanka tours and transfers with your own driver. Under 3 days per km (LKR), 3+ days per day (USD), and -$7 for free driver stay.
-        </p>
-        <p class="footer-script">Let's explore together</p>
+        <p class="muted-light small">Private Sri Lanka tours and transfers with your own driver.</p>
       </div>
-
       <div>
         <h4>EXPLORE</h4>
         <ul class="footer-list">
           <li><a href="index.html">Home</a></li>
-          <li><a href="plan-your-trip.html">Plan Your Trip</a></li>
+          <li><a href="plan-your-trip.html">Plan Your Tour</a></li>
           <li><a href="experiences.html">Experience</a></li>
           <li><a href="destinations.html">Destination</a></li>
           <li><a href="gallery.html">Gallery</a></li>
           <li><a href="contact.html">Contacts</a></li>
         </ul>
       </div>
-
       <div>
         <h4>OUR VEHICLES</h4>
         <ul id="footerVehicleList" class="footer-list small"></ul>
       </div>
-
       <div>
         <h4>CONTACT US</h4>
         <ul class="footer-list small">
           <li><a href="tel:+94715590699">071 559 0699</a></li>
           <li><a id="fWa" target="_blank" rel="noopener">wa.me/94715590699</a></li>
           <li><a id="fEmail">lahirutoursandtravel@gmail.com</a></li>
-          <li><a id="fFb" target="_blank" rel="noopener">Facebook · Lahiru Tours And Travel</a></li>
-          <li><a id="fTt" target="_blank" rel="noopener">TikTok · @lahiru.tours8</a></li>
         </ul>
       </div>
     </div>
-
     <div class="container footer-bottom">
       <p class="muted-light small">© 2026 LAHIRU TOURS AND TRAVELS. Your journey · Our priority.</p>
     </div>
@@ -97,56 +92,45 @@
   <script src="calculator.js"></script>
   <script src="assistant.js"></script>
   <script>
-    const waExpHeaderBtn = document.getElementById("waExpHeaderBtn");
-    waExpHeaderBtn.href = buildWhatsAppUrl(`Hello ${SITE_DATA.brand.name}, I would like to ask about experiences.`);
-    waExpHeaderBtn.textContent = `WhatsApp · ${SITE_DATA.brand.phoneDisplay}`;
-
+    document.getElementById("waHeaderBtn").href = buildWhatsAppUrl(`Hello ${SITE_DATA.brand.name}, I would like to ask about experiences.`);
+    document.getElementById("waHeaderBtn").textContent = `WhatsApp · ${SITE_DATA.brand.phoneDisplay}`;
     document.getElementById("fWa").href = buildWhatsAppUrl(`Hello ${SITE_DATA.brand.name}`);
     document.getElementById("fEmail").href = `mailto:${SITE_DATA.brand.email}`;
-    document.getElementById("fFb").href = SITE_DATA.brand.facebookUrl;
-    document.getElementById("fTt").href = SITE_DATA.brand.tiktokUrl;
     document.getElementById("footerVehicleList").innerHTML = SITE_DATA.vehicles.map(v => `
       <li><a href="plan-your-trip.html?vehicle=${encodeURIComponent(v.id)}">${v.category} · $${v.dayRateUSD}/day</a></li>
     `).join("");
 
-    const allExpGrid = document.getElementById("allExpGrid");
     const expFilterBar = document.getElementById("expFilterBar");
-    let currentCat = "All";
+    const expGrid = document.getElementById("expGrid");
+    const categories = ["All", ...new Set(SITE_DATA.experiences.map(e => e.category))];
+    let activeCat = "All";
 
-    function renderExps() {
-      const list = currentCat === "All"
-        ? SITE_DATA.experiences
-        : SITE_DATA.experiences.filter(e => e.category === currentCat);
-
-      allExpGrid.innerHTML = list.map(exp => {
-        const waMsg = buildWhatsAppUrl(
-          `Hello ${SITE_DATA.brand.name}, I would like to order or ask about:\n` +
-          `Experience: ${exp.title}\nLocation: ${exp.location}`
-        );
-        return `
-          <article class="card">
-            <div class="photo-frame">
-              <img src="${exp.image}" onerror="this.src=FALLBACK_IMG" alt="${exp.title}" class="card-img" loading="lazy" />
-              <span class="photo-badge">${exp.location}</span>
-            </div>
-            <h3>${exp.title}</h3>
-            <p class="muted small">${exp.category} · ${exp.location}</p>
-            <p class="card-desc">${exp.summary}</p>
-            <a href="${waMsg}" target="_blank" rel="noopener" class="btn btn-small btn-wa">Order / Ask on WhatsApp</a>
-          </article>
-        `;
-      }).join("");
+    function renderFilters() {
+      expFilterBar.innerHTML = categories.map(cat =>
+        `<button type="button" class="filter-btn ${cat === activeCat ? "active" : ""}" data-cat="${cat}">${cat}</button>`
+      ).join("");
+      expFilterBar.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => { activeCat = btn.dataset.cat; renderFilters(); renderExps(); });
+      });
     }
 
-    expFilterBar.addEventListener("click", e => {
-      const btn = e.target.closest(".filter-btn");
-      if (!btn) return;
-      expFilterBar.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      currentCat = btn.dataset.cat;
-      renderExps();
-    });
+    function renderExps() {
+      const list = activeCat === "All" ? SITE_DATA.experiences : SITE_DATA.experiences.filter(e => e.category === activeCat);
+      expGrid.innerHTML = list.map(exp => `
+        <article class="card">
+          <div class="photo-frame">
+            <img src="${exp.image}" onerror="this.src=FALLBACK_IMG" alt="${exp.title}" class="card-img" loading="lazy" />
+            <span class="photo-badge">${exp.category}</span>
+          </div>
+          <h3>${exp.title}</h3>
+          <p class="muted small">${exp.location}</p>
+          <p class="card-desc">${exp.summary}</p>
+          <a href="plan-your-trip.html?to=${encodeURIComponent(exp.location)}" class="plan-vehicle-btn">Plan Trip Here →</a>
+        </article>
+      `).join("");
+    }
 
+    renderFilters();
     renderExps();
   </script>
 </body>

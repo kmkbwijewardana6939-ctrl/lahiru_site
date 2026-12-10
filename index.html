@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="topbar">
+  <header id="mainTopbar" class="topbar transparent-top">
     <div class="container nav-row">
       <a href="index.html" class="brand">
         <span class="brand-name">LAHIRU TOURS AND TRAVELS</span>
@@ -37,25 +37,66 @@
     </div>
   </header>
 
-  <section class="hero-slideshow">
+  <section id="heroSection" class="hero-slideshow">
     <div id="heroSlides"></div>
     <div class="hero-scrim"></div>
     <div class="container hero-inner">
-      <p class="eyebrow">PRIVATE SRI LANKA TOURS &amp; TRANSFERS</p>
-      <h1>LAHIRU TOURS AND TRAVELS</h1>
+      <p class="hero-script">Your journey · Our priority</p>
+      <h1>
+        LAHIRU TOURS
+        <span class="title-gold">&amp; TRAVELS</span>
+      </h1>
       <p class="hero-sub">
-        Your journey · Our priority. Under 3 days per km (LKR), 3+ days per day (USD), and -$7/day for free driver stay.
+        Under 3 days per km (LKR), 3+ days per day (USD), and -$7/day for free driver stay.
       </p>
       <div class="hero-cta">
         <a href="plan-your-trip.html" class="btn btn-amber">Plan Your Tour →</a>
         <a href="#oneWayDropSection" class="btn btn-secondary">One-Way Drop Calculator</a>
         <a href="destinations.html" class="btn btn-secondary">Explore Destinations</a>
       </div>
+      <div class="hero-checks">
+        <span>✓ Under 3 days per km (LKR)</span>
+        <span>✓ 3+ days per day (USD)</span>
+        <span>✓ -$7/day free driver stay</span>
+      </div>
       <div id="heroDots" class="hero-dots"></div>
     </div>
   </section>
 
-  <!-- 1. Our Vehicles + Plan with Vehicle Button -->
+  <section class="feature-strip">
+    <div class="container feature-strip-grid">
+      <div class="feature-pill-card">
+        <span class="feature-icon-box">7</span>
+        <div>
+          <strong style="font-size:0.88rem; display:block;">7 Vehicle Tiers</strong>
+          <span class="muted small">Alto to KDH High Roof</span>
+        </div>
+      </div>
+      <div class="feature-pill-card">
+        <span class="feature-icon-box">&lt;3d</span>
+        <div>
+          <strong style="font-size:0.88rem; display:block;">Per KM (LKR)</strong>
+          <span class="muted small">Short trips under 3 days</span>
+        </div>
+      </div>
+      <div class="feature-pill-card">
+        <span class="feature-icon-box">3+d</span>
+        <div>
+          <strong style="font-size:0.88rem; display:block;">Per Day (USD)</strong>
+          <span class="muted small">3+ days rate from $40/day</span>
+        </div>
+      </div>
+      <div class="feature-pill-card">
+        <span class="feature-icon-box">-$7</span>
+        <div>
+          <strong style="font-size:0.88rem; display:block;">Free Driver Stay</strong>
+          <span class="muted small">Saved per day on 3+ day tours</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. Our Vehicles -->
   <section class="section">
     <div class="container">
       <p class="eyebrow-dark">Our Vehicles</p>
@@ -67,7 +108,7 @@
     </div>
   </section>
 
-  <!-- 2. One-Way Drop Calculator (Clean / Unselected until customer picks) -->
+  <!-- 2. One-Way Drop Calculator -->
   <section id="oneWayDropSection" class="section alt-bg">
     <div class="container">
       <p class="eyebrow-dark">Point-to-Point Transfer</p>
@@ -117,13 +158,13 @@
           <div id="dropTotal" class="total-price">—</div>
           <p id="dropRateInfo" class="muted small">Select pick-up, drop-off, and vehicle.</p>
           <a id="dropWaBtn" class="btn btn-wa full-btn" target="_blank" rel="noopener">Book Drop on WhatsApp</a>
-          <a id="dropPlanLink" href="plan-your-trip.html" class="btn btn-outline-dark full-btn">Open in Plan Your Tour</a>
+          <a id="dropPlanLink" href="plan-your-trip.html" class="btn btn-amber full-btn">Open in Plan Your Tour</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. Explore Sri Lanka Map & Pin Preview -->
+  <!-- 3. Explore Sri Lanka Map -->
   <section class="section">
     <div class="container">
       <p class="eyebrow-dark">Interactive Island Map</p>
@@ -247,6 +288,22 @@
   <script src="calculator.js"></script>
   <script src="assistant.js"></script>
   <script>
+    const mainTopbar = document.getElementById("mainTopbar");
+    let scrollFrame = null;
+
+    function syncHeaderState() {
+      scrollFrame = null;
+      const shouldBeSolid = window.scrollY > 90;
+      mainTopbar.classList.toggle("is-scrolled", shouldBeSolid);
+    }
+
+    window.addEventListener("scroll", () => {
+      if (!scrollFrame) {
+        scrollFrame = requestAnimationFrame(syncHeaderState);
+      }
+    }, { passive: true });
+    syncHeaderState();
+
     const waHeaderBtn = document.getElementById("waHeaderBtn");
     waHeaderBtn.href = buildWhatsAppUrl(`Hello ${SITE_DATA.brand.name}, I would like to book a tour or transfer.`);
     waHeaderBtn.textContent = `WhatsApp · ${SITE_DATA.brand.phoneDisplay}`;
@@ -309,7 +366,6 @@
       `).join("");
     }
 
-    // One-Way Drop Calculator — Completely empty/unselected by default
     const dropStartLoc = document.getElementById("dropStartLoc");
     const dropEndLoc = document.getElementById("dropEndLoc");
     const dropVehicle = document.getElementById("dropVehicle");
@@ -374,12 +430,7 @@
     livePickupBtn.addEventListener("click", () => {
       liveLocStatus.textContent = "Detecting live pick-up location...";
       detectLiveLocation(
-        loc => {
-          dropStartLoc.value = loc.name;
-          liveLocStatus.textContent = `Live pick-up: ${loc.name}`;
-          updateDropKmIfBothSelected();
-          renderDropCalc();
-        },
+        loc => { dropStartLoc.value = loc.name; liveLocStatus.textContent = `Live pick-up: ${loc.name}`; updateDropKmIfBothSelected(); renderDropCalc(); },
         msg => { liveLocStatus.textContent = msg; }
       );
     });
@@ -387,34 +438,22 @@
     liveDropBtn.addEventListener("click", () => {
       liveLocStatus.textContent = "Detecting live drop location...";
       detectLiveLocation(
-        loc => {
-          dropEndLoc.value = loc.name;
-          liveLocStatus.textContent = `Live drop: ${loc.name}`;
-          updateDropKmIfBothSelected();
-          renderDropCalc();
-        },
+        loc => { dropEndLoc.value = loc.name; liveLocStatus.textContent = `Live drop: ${loc.name}`; updateDropKmIfBothSelected(); renderDropCalc(); },
         msg => { liveLocStatus.textContent = msg; }
       );
     });
 
     [dropStartLoc, dropEndLoc].forEach(el => {
-      el.addEventListener("change", () => {
-        updateDropKmIfBothSelected();
-        renderDropCalc();
-      });
+      el.addEventListener("change", () => { updateDropKmIfBothSelected(); renderDropCalc(); });
     });
 
-    recalcDropKmBtn.addEventListener("click", () => {
-      updateDropKmIfBothSelected();
-      renderDropCalc();
-    });
+    recalcDropKmBtn.addEventListener("click", () => { updateDropKmIfBothSelected(); renderDropCalc(); });
 
     [dropVehicle, dropKm, currencySelect].forEach(el => {
       el.addEventListener("change", () => { renderVehicles(); renderDropCalc(); });
       el.addEventListener("input", renderDropCalc);
     });
 
-    // Home Map Pin Preview
     const homeSlMapImg = document.getElementById("homeSlMapImg");
     const homeMapPins = document.getElementById("homeMapPins");
     const homePinPreview = document.getElementById("homePinPreview");
@@ -424,7 +463,7 @@
 
     function renderHomePinPreview(place) {
       activeHomePin = place;
-      const color = CAT_COLORS[place.category] || "#0f2942";
+      const color = CAT_COLORS[place.category] || "#0b2239";
       homeMapPins.querySelectorAll(".sl-icon-marker").forEach(btn => {
         btn.classList.toggle("selected", btn.dataset.name === place.name);
       });
@@ -441,7 +480,7 @@
     }
 
     homeMapPins.innerHTML = SITE_DATA.mapPlaces.map(p => {
-      const color = CAT_COLORS[p.category] || "#0f2942";
+      const color = CAT_COLORS[p.category] || "#0b2239";
       const icon = CAT_ICONS[p.category] || "📍";
       return `<button type="button" class="sl-icon-marker" data-name="${p.name}" style="left:${p.x}%; top:${p.y}%; --pin-color:${color};" title="${p.name}">${icon}</button>`;
     }).join("");

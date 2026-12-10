@@ -5,6 +5,205 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Plan Your Tour — LAHIRU TOURS AND TRAVELS</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    .plan-perks-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .plan-perk-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 15px;
+      box-shadow: var(--shadow);
+    }
+    .plan-perk-card strong {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .plan-perk-card span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .gmap-picker-box {
+      margin-top: 12px;
+      border: 1.5px solid var(--navy);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #ffffff;
+      display: none;
+    }
+    .gmap-picker-box.open {
+      display: block;
+    }
+    .gmap-picker-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-wrap: wrap;
+    }
+    .gmap-picker-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+    }
+    .gmap-picked-label {
+      font-weight: 700;
+      color: var(--navy);
+      flex: 1;
+      min-width: 180px;
+    }
+    #freeSpotMap {
+      width: 100%;
+      height: 290px;
+      z-index: 1;
+      cursor: crosshair;
+    }
+    .stay-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .stay-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #faf9f4;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+    }
+    .stay-nights-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .stay-nights-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--navy);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .stay-remove-btn {
+      border: none;
+      background: transparent;
+      color: #b91c1c;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+    .day-plan-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .day-plan-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.84rem;
+    }
+    .day-plan-leg {
+      display: block;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .day-plan-sub {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .day-plan-km-pill {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--navy);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .vehicle-pick-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .vehicle-pick-card .vehicle-pick-img {
+      width: 100%;
+      height: 92px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: var(--surface-alt);
+    }
+    .vehicle-pick-pax {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .vehicle-pick-price {
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-top: 6px;
+    }
+    .booking-info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .booking-info-card {
+      border-radius: 14px;
+      padding: 16px;
+      border: 1px solid var(--border);
+    }
+    .booking-info-card.cream { background: #fbf4e4; }
+    .booking-info-card.navy { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+    .booking-info-card ul { list-style: none; font-size: 0.82rem; display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+    .booking-info-card.navy ul { color: rgba(255, 255, 255, 0.88); }
+    @media (max-width: 980px) {
+      .plan-perks-grid, .booking-info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .plan-perks-grid, .booking-info-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -13,7 +212,6 @@
         <span class="brand-name">LAHIRU TOURS AND TRAVELS</span>
         <span class="brand-tag">Your journey · Our priority</span>
       </a>
-
       <nav class="nav-links">
         <a href="index.html">Home</a>
         <a href="plan-your-trip.html" class="active-link">Plan Your Tour</a>
@@ -22,9 +220,8 @@
         <a href="gallery.html">Gallery</a>
         <a href="contact.html">Contacts</a>
       </nav>
-
       <div class="nav-actions">
-        <select id="planCurrencySelect" aria-label="Select Currency">
+        <select id="currencySelect" aria-label="Select Currency">
           <option value="USD">USD ($)</option>
           <option value="LKR">LKR (Rs)</option>
           <option value="EUR">EUR (€)</option>
@@ -32,171 +229,290 @@
           <option value="AUD">AUD (A$)</option>
           <option value="INR">INR (₹)</option>
         </select>
-        <a id="waPlanHeaderBtn" class="btn btn-wa" target="_blank" rel="noopener">WhatsApp</a>
+        <a id="waHeaderBtn" class="btn btn-wa" target="_blank" rel="noopener">WhatsApp</a>
       </div>
     </div>
   </header>
 
-  <main class="section">
-    <div class="container">
-      <p class="eyebrow-dark">Plan Your Tour</p>
-      <h1>PLAN YOUR TRIP, SEE THE PRICE</h1>
-      <p class="section-sub">
-        Pick your own arrival, stops, days, and vehicle. Under 3 days per km (LKR) · 3+ days per day (USD) · -$7/day for free driver stay.
+  <section class="page-hero-banner">
+    <img src="https://images.unsplash.com/photo-1546708973-b33954f51132?auto=format&fit=crop&w=1600&q=80" alt="Your Sri Lanka trip day by day" class="page-hero-bg" />
+    <div class="page-hero-scrim"></div>
+    <div class="container page-hero-inner">
+      <p class="eyebrow">Plan Your Tour</p>
+      <h1>Your Sri Lanka Trip, Day by Day</h1>
+      <p class="hero-sub">
+        Tell us where you want to stay and for how many nights. You see your daily route, drive times and the total price straight away. Then send the plan to us and we confirm it.
       </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="plan-perks-grid">
+        <div class="plan-perk-card">
+          <strong>Your own plan</strong>
+          <span>Any places, any order, any number of nights</span>
+        </div>
+        <div class="plan-perk-card">
+          <strong>Rough price up front</strong>
+          <span>For the whole vehicle, final price on WhatsApp</span>
+        </div>
+        <div class="plan-perk-card">
+          <strong>No hidden charges</strong>
+          <span>Under 3d per km (LKR) · 3+d per day (USD)</span>
+        </div>
+        <div class="plan-perk-card">
+          <strong>With dried accommodation</strong>
+          <span>Tick with dried accommodation to reduce tour price</span>
+        </div>
+      </div>
 
       <div class="planner-page-layout">
         <div class="planner-steps-col">
-          <!-- Step 1 -->
-          <section class="step-card">
+          <!-- STEP 1 -->
+          <div class="step-card">
             <div class="step-head">
               <div class="step-title-wrap">
                 <span class="step-num-badge">1</span>
-                <h3>Arrival &amp; Travellers</h3>
+                <h3>ARRIVAL &amp; TRAVELLERS</h3>
               </div>
-              <button type="button" id="planLivePickupBtn" class="live-loc-btn">📍 Live Pick-up</button>
+              <span class="step-note">Pick-up from &amp; group size</span>
             </div>
 
-            <div class="grid-2">
-              <label class="field" style="margin-bottom:0;">
-                <span>Pick-up from</span>
-                <select id="planStartLoc"></select>
+            <div class="grid-3">
+              <div class="field">
+                <div class="field-label-row">
+                  <span>Pick-up from</span>
+                  <div style="display:flex; gap:6px;">
+                    <button type="button" id="livePickupBtn" class="live-loc-btn">📍 Live</button>
+                    <button type="button" id="openPickupMapBtn" class="live-loc-btn">🗺️ Map Pin</button>
+                  </div>
+                </div>
+                <select id="startLoc"></select>
+              </div>
+
+              <label class="field">
+                <span>First day</span>
+                <input id="startDate" type="date" />
               </label>
 
-              <label class="field" style="margin-bottom:0;">
-                <span>Pick-up day</span>
-                <input type="date" id="planStartDate" />
-              </label>
-            </div>
-
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:12px; flex-wrap:wrap;">
-              <small id="planLiveStatus" class="muted small"></small>
-              <div style="display:flex; align-items:center; gap:10px;">
-                <span style="font-size:0.84rem; font-weight:700;">Travellers</span>
+              <div class="field">
+                <span>Travellers</span>
                 <div class="stepper-box">
-                  <button type="button" id="guestsMinusBtn" class="stepper-btn">−</button>
-                  <span id="planGuestsVal" class="stepper-val">1</span>
-                  <button type="button" id="guestsPlusBtn" class="stepper-btn">+</button>
+                  <button type="button" id="paxMinus" class="stepper-btn">−</button>
+                  <span id="paxVal" class="stepper-val">2</span>
+                  <button type="button" id="paxPlus" class="stepper-btn">+</button>
                 </div>
               </div>
             </div>
-          </section>
+            <small id="pickupStatus" class="muted small"></small>
+          </div>
 
-          <!-- Step 2 -->
-          <section class="step-card">
+          <!-- STEP 2 -->
+          <div class="step-card">
             <div class="step-head">
               <div class="step-title-wrap">
                 <span class="step-num-badge">2</span>
-                <h3>Where Do You Want to Stay</h3>
+                <h3>WHERE DO YOU WANT TO STAY?</h3>
               </div>
-              <span class="step-note">Add places &amp; nights</span>
+              <span class="step-note">Choose a place, then set the nights</span>
             </div>
 
-            <div class="km-row" style="margin-bottom:8px;">
-              <select id="planStopSelect" class="grow"></select>
-              <button type="button" id="addStopBtn" class="btn btn-primary" style="padding:9px 14px;">+ Add</button>
-            </div>
-
-            <div class="quick-chips-row" id="quickPlacesChips"></div>
-            <div id="planStopsList" class="stops-tags"></div>
-
-            <div class="grid-2" style="margin-top:14px;">
-              <div class="field" style="margin-bottom:0;">
-                <div class="field-label-row">
-                  <span>Final drop-off / Drop</span>
-                  <button type="button" id="planLiveDropBtn" class="live-loc-btn">📍 Live Drop</button>
-                </div>
-                <select id="planEndLoc"></select>
-              </div>
-
-              <label class="field" style="margin-bottom:0;">
-                <span>Total Days</span>
-                <div class="stepper-box" style="width:max-content;">
-                  <button type="button" id="daysMinusBtn" class="stepper-btn">−</button>
-                  <span id="planDaysVal" class="stepper-val">1</span>
-                  <button type="button" id="daysPlusBtn" class="stepper-btn">+</button>
-                </div>
+            <div class="grid-2">
+              <label class="field">
+                <span>Add a place to stay</span>
+                <select id="stopSelect"></select>
               </label>
-            </div>
-          </section>
 
-          <!-- Step 3 -->
-          <section class="step-card">
+              <div class="field" style="justify-content:flex-end;">
+                <span class="small muted">Click a popular place or pick from the list</span>
+              </div>
+            </div>
+
+            <div id="quickStopChips" class="quick-chips-row"></div>
+            <div id="stayItemsList" class="stay-items-list"></div>
+
+            <div class="grid-2" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+              <div class="field">
+                <div class="field-label-row">
+                  <span>Drop-off at the end of the trip</span>
+                  <button type="button" id="openDropMapBtn" class="live-loc-btn">🗺️ Map Pin</button>
+                </div>
+                <select id="endLoc"></select>
+              </div>
+
+              <div class="field" style="justify-content:flex-end;">
+                <label class="checkbox-field">
+                  <input id="noDropOffCheck" type="checkbox" />
+                  <span>No drop-off needed</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- ANYWHERE MAP PIN PICKER (ROAD / ESTATE / ANY SPOT IN SRI LANKA) -->
+          <div id="gmapPickerBox" class="gmap-picker-box">
+            <div class="gmap-picker-head">
+              <span id="gmapPickerTitle">Click anywhere on the map (road, estate, village) for Pick-up</span>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <a id="openExternalGmapLink" href="https://www.google.com/maps" target="_blank" rel="noopener" class="btn btn-amber" style="padding:4px 10px; font-size:0.74rem;">Google Maps ↗</a>
+                <button type="button" id="closeMapPickerBtn" style="background:none;border:none;color:#fff;font-size:1.15rem;cursor:pointer;">×</button>
+              </div>
+            </div>
+            <div class="gmap-picker-toolbar">
+              <span id="gmapPickedSpotText" class="gmap-picked-label">Tap/click any spot on the map to place the pin</span>
+              <button type="button" id="confirmPinTickBtn" class="btn btn-primary" style="padding:6px 14px; font-size:0.78rem;">✓ Select Pin Location</button>
+            </div>
+            <div id="freeSpotMap"></div>
+          </div>
+
+          <!-- STEP 3 -->
+          <div class="step-card">
             <div class="step-head">
               <div class="step-title-wrap">
                 <span class="step-num-badge">3</span>
-                <h3>Your Day-by-Day Plan</h3>
+                <h3>YOUR DAY-BY-DAY PLAN</h3>
               </div>
-              <span id="planDaysBadge" class="step-note">1 day · 0 nights</span>
+              <span id="dayPlanSummaryBadge" class="step-note">0 days · 0 nights · ≈ 0 km</span>
             </div>
 
-            <div id="dayByDayList" class="small muted"></div>
+            <div class="grid-2">
+              <div class="km-row">
+                <label class="field grow">
+                  <span>Total Route Distance (km)</span>
+                  <input id="kmInput" type="number" min="0" value="0" />
+                </label>
+                <button type="button" id="recalcRouteBtn" class="btn btn-light">Auto KM</button>
+              </div>
 
-            <div class="km-row" style="margin-top:12px;">
-              <label class="field grow">
-                <span>Total Route Distance (km)</span>
-                <input id="planTotalKm" type="number" min="0" placeholder="Enter or auto-calculate km" />
-              </label>
-              <button type="button" id="recalcPlanKmBtn" class="btn btn-light">Auto KM</button>
+              <div class="field" style="justify-content:flex-end;">
+                <label class="checkbox-field">
+                  <input id="withDriedAccommodation" type="checkbox" />
+                  <span><strong>With dried accommodation</strong> — deducts $7/day on 3+ day tours</span>
+                </label>
+              </div>
             </div>
 
-            <label class="checkbox-field" style="margin-top:10px;">
-              <input type="checkbox" id="freeDriverStayChk" />
-              <span>Free driver accommodation provided (-$7/day on 3+ day tours)</span>
-            </label>
-          </section>
+            <div id="dayByDayPlanList" class="day-plan-list">
+              <p class="muted small">Add a place in step 2 to see day-by-day distances and drive times.</p>
+            </div>
 
-          <!-- Step 4 -->
-          <section class="step-card">
+            <p class="muted small" style="margin-top:10px;">
+              Road distances and drive times are approximate. Your driver will suggest the best stops on the way.
+            </p>
+          </div>
+
+          <!-- STEP 4 -->
+          <div class="step-card">
             <div class="step-head">
               <div class="step-title-wrap">
                 <span class="step-num-badge">4</span>
-                <h3>Your Vehicle</h3>
+                <h3>YOUR VEHICLE</h3>
               </div>
-              <span id="selectedVehicleCaption" class="step-note">No vehicle selected yet</span>
+              <span id="bestFitBadge" class="step-note">Click any vehicle to select</span>
             </div>
 
-            <div id="vehicleVisualCards" class="vehicle-cards-grid"></div>
-          </section>
+            <div id="vehicleCardsGrid" class="vehicle-cards-grid"></div>
+          </div>
         </div>
 
-        <!-- Sticky Dark Right Summary Panel -->
+        <!-- SUMMARY SIDEBAR -->
         <aside class="planner-sidebar-sticky">
           <div class="planner-summary-dark">
             <div class="summary-top-bar">
-              <strong id="sideVehicleTitle">Select a vehicle</strong>
-              <span id="sideSummaryMeta">1d · 1 guest</span>
+              <strong id="sumVehicleName">Select vehicle</strong>
+              <span id="sumPaxDays">2 pax · 0 days</span>
             </div>
 
-            <div id="sideRoutePreview" class="summary-empty-box">
-              <p id="sideRouteText" style="font-size:0.84rem; font-weight:600;">Add your stops and pick a vehicle to see your route.</p>
+            <div id="sumRoutePreview" class="summary-empty-box">
+              <strong>Your Route</strong>
+              <p class="small muted-light" id="sumStopsText" style="margin-top:4px;">
+                Pick where you want to stay in step 2. Your route, days and rough price show up here.
+              </p>
             </div>
 
             <div class="summary-price-box">
-              <span style="font-size:0.74rem; color:rgba(255,255,255,0.75);">Estimated Tour Price</span>
-              <div id="planTotalPrice" class="summary-price-big">—</div>
-              <p id="planBillingMode" style="font-size:0.76rem; color:rgba(255,255,255,0.8);">Choose days &amp; vehicle</p>
+              <span class="small muted-light">Rough Trip Price</span>
+              <div id="sumPrice" class="summary-price-big">—</div>
+              <p id="sumBreakdown" class="small muted-light">Under 3 days per km (LKR) · 3+ days per day (USD)</p>
+              <p id="sumAccomDiscountNote" class="small" style="color:var(--gold); margin-top:4px;"></p>
             </div>
 
-            <a id="planWaBookBtn" class="btn btn-wa full-btn" target="_blank" rel="noopener">Send Plan on WhatsApp</a>
-            <button type="button" id="clearPlanBtn" class="btn btn-secondary full-btn">Clear Selection</button>
+            <a id="waPlannerBtn" class="btn btn-wa full-btn" target="_blank" rel="noopener">
+              Send Plan on WhatsApp
+            </a>
+
+            <p class="small muted-light" style="margin-top:10px; text-align:center;">
+              Covers the vehicle, driver, fuel, tolls &amp; parking. With dried accommodation reduces tour price.
+            </p>
           </div>
         </aside>
       </div>
+
+      <!-- HOW BOOKING WORKS -->
+      <div class="step-card" style="margin-top:28px;">
+        <p class="eyebrow-dark">HOW BOOKING WORKS</p>
+        <h2>NO DEPOSIT, NO SURPRISES</h2>
+        <div class="grid-4" style="margin-top:14px;">
+          <div class="card">
+            <h3>1. Send your plan</h3>
+            <p class="card-desc">Use the planner or message us on WhatsApp. No sign-up.</p>
+          </div>
+          <div class="card">
+            <h3>2. Get your final price</h3>
+            <p class="card-desc">We check the route and dates and reply with the confirmed price.</p>
+          </div>
+          <div class="card">
+            <h3>3. Meet your driver</h3>
+            <p class="card-desc">Your private driver meets you at the airport or your hotel.</p>
+          </div>
+          <div class="card">
+            <h3>4. Flexible &amp; clear</h3>
+            <p class="card-desc">Under 3d per km (LKR), 3+d per day (USD), and with dried accommodation discount.</p>
+          </div>
+        </div>
+
+        <div class="booking-info-grid">
+          <div class="booking-info-card cream">
+            <h3>PAYMENT</h3>
+            <ul>
+              <li>• Under 3 days billed per km in LKR</li>
+              <li>• 3+ days billed per day in USD</li>
+              <li>• With dried accommodation reduces tour price</li>
+              <li>• Prices are for the whole vehicle, not per person</li>
+            </ul>
+          </div>
+
+          <div class="booking-info-card cream">
+            <h3>CANCELLATION &amp; CHANGES</h3>
+            <ul>
+              <li>• No fees for adjusting your route or stops</li>
+              <li>• Message us on WhatsApp if your plans change</li>
+              <li>• Direct coordination with Lahiru Tours</li>
+            </ul>
+          </div>
+
+          <div class="booking-info-card navy">
+            <h3>WHO WE ARE</h3>
+            <ul>
+              <li>• LAHIRU TOURS AND TRAVELS</li>
+              <li>• Your journey · Our priority</li>
+              <li>• Phone &amp; WhatsApp: 071 559 0699</li>
+              <li>• Email: lahirutoursandtravel@gmail.com</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </div>
-  </main>
+  </section>
 
   <footer class="footer">
     <div class="container footer-4col">
       <div>
         <div class="footer-brand">LAHIRU TOURS AND TRAVELS</div>
         <p class="footer-tag">Your journey · Our priority</p>
-        <p class="muted-light small">
-          Private Sri Lanka tours and transfers with your own driver. Under 3 days per km (LKR), 3+ days per day (USD), and -$7 for free driver stay.
-        </p>
-        <p class="footer-script">Let's explore together</p>
+        <p class="muted-light small">Private Sri Lanka tours and transfers with your own driver.</p>
       </div>
-
       <div>
         <h4>EXPLORE</h4>
         <ul class="footer-list">
@@ -208,24 +524,19 @@
           <li><a href="contact.html">Contacts</a></li>
         </ul>
       </div>
-
       <div>
         <h4>OUR VEHICLES</h4>
         <ul id="footerVehicleList" class="footer-list small"></ul>
       </div>
-
       <div>
         <h4>CONTACT US</h4>
         <ul class="footer-list small">
           <li><a href="tel:+94715590699">071 559 0699</a></li>
           <li><a id="fWa" target="_blank" rel="noopener">wa.me/94715590699</a></li>
           <li><a id="fEmail">lahirutoursandtravel@gmail.com</a></li>
-          <li><a id="fFb" target="_blank" rel="noopener">Facebook · Lahiru Tours And Travel</a></li>
-          <li><a id="fTt" target="_blank" rel="noopener">TikTok · @lahiru.tours8</a></li>
         </ul>
       </div>
     </div>
-
     <div class="container footer-bottom">
       <p class="muted-light small">© 2026 LAHIRU TOURS AND TRAVELS. Your journey · Our priority.</p>
     </div>
@@ -234,267 +545,666 @@
   <script src="data.js"></script>
   <script src="calculator.js"></script>
   <script src="assistant.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    const waPlanHeaderBtn = document.getElementById("waPlanHeaderBtn");
-    waPlanHeaderBtn.href = buildWhatsAppUrl(`Hello ${SITE_DATA.brand.name}, I would like to plan a tour.`);
-    waPlanHeaderBtn.textContent = `WhatsApp · ${SITE_DATA.brand.phoneDisplay}`;
+    const BRAND = (typeof SITE_DATA !== "undefined" && SITE_DATA.brand)
+      ? SITE_DATA.brand
+      : { name: "LAHIRU TOURS AND TRAVELS", phoneDisplay: "071 559 0699", email: "lahirutoursandtravel@gmail.com" };
 
-    document.getElementById("fWa").href = buildWhatsAppUrl(`Hello ${SITE_DATA.brand.name}`);
-    document.getElementById("fEmail").href = `mailto:${SITE_DATA.brand.email}`;
-    document.getElementById("fFb").href = SITE_DATA.brand.facebookUrl;
-    document.getElementById("fTt").href = SITE_DATA.brand.tiktokUrl;
-    document.getElementById("footerVehicleList").innerHTML = SITE_DATA.vehicles.map(v => `
+    const FALLBACK_VEHICLES = [
+      { id: "alto", category: "Alto", maxPassengers: 3, kmRateLKR: 95, dayRateUSD: 35, image: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80" },
+      { id: "wagon-r", category: "Wagon R", maxPassengers: 3, kmRateLKR: 105, dayRateUSD: 40, image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80" },
+      { id: "semi", category: "Semi", maxPassengers: 4, kmRateLKR: 115, dayRateUSD: 45, image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80" },
+      { id: "mini-van", category: "Mini Van", maxPassengers: 5, kmRateLKR: 120, dayRateUSD: 50, image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80" },
+      { id: "car", category: "Car", maxPassengers: 4, kmRateLKR: 125, dayRateUSD: 55, image: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=800&q=80" },
+      { id: "kdh-flat-roof", category: "KDH Flat Roof", maxPassengers: 9, kmRateLKR: 150, dayRateUSD: 75, image: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=80" },
+      { id: "high-roof", category: "High Roof", maxPassengers: 14, kmRateLKR: 170, dayRateUSD: 90, image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80" }
+    ];
+
+    function getActiveVehicles() {
+      if (typeof SITE_DATA !== "undefined" && Array.isArray(SITE_DATA.vehicles) && SITE_DATA.vehicles.length > 0) {
+        return SITE_DATA.vehicles;
+      }
+      return FALLBACK_VEHICLES;
+    }
+
+    function makeWaUrl(msg) {
+      if (typeof buildWhatsAppUrl === "function") return buildWhatsAppUrl(msg);
+      return `https://wa.me/94715590699?text=${encodeURIComponent(msg)}`;
+    }
+
+    function formatPrice(usdAmount, curr) {
+      if (typeof formatMoneyFromUSD === "function") return formatMoneyFromUSD(usdAmount, curr);
+      const rates = { USD: 1, LKR: 300, EUR: 0.92, GBP: 0.79, AUD: 1.52, INR: 84 };
+      const symbols = { USD: "$", LKR: "Rs ", EUR: "€", GBP: "£", AUD: "A$", INR: "₹" };
+      const r = rates[curr] || 1;
+      const val = Math.round(usdAmount * r);
+      return `${symbols[curr] || "$"}${val.toLocaleString()}`;
+    }
+
+    function calcVehicleCost(v, days, km, withDriedAccom) {
+      if (typeof calculateTripEstimate === "function") {
+        const res = calculateTripEstimate({ vehicleId: v.id, days, km, freeDriverStay: withDriedAccom });
+        if (res && typeof res.totalUSD === "number") return res;
+      }
+      const usdRate = 300;
+      if (days < 3) {
+        return { totalUSD: (km * (v.kmRateLKR || 100)) / usdRate };
+      }
+      let totalUSD = days * (v.dayRateUSD || 50);
+      if (withDriedAccom) totalUSD = Math.max(0, totalUSD - (days * 7));
+      return { totalUSD };
+    }
+
+    document.getElementById("waHeaderBtn").href = makeWaUrl(`Hello ${BRAND.name}, I would like to plan a tour.`);
+    document.getElementById("waHeaderBtn").textContent = `WhatsApp · ${BRAND.phoneDisplay}`;
+    document.getElementById("fWa").href = makeWaUrl(`Hello ${BRAND.name}`);
+    document.getElementById("fEmail").href = `mailto:${BRAND.email}`;
+    document.getElementById("footerVehicleList").innerHTML = getActiveVehicles().map(v => `
       <li><a href="plan-your-trip.html?vehicle=${encodeURIComponent(v.id)}">${v.category} · $${v.dayRateUSD}/day</a></li>
     `).join("");
 
-    const planCurrencySelect = document.getElementById("planCurrencySelect");
-    const planStartLoc = document.getElementById("planStartLoc");
-    const planStartDate = document.getElementById("planStartDate");
-    const planEndLoc = document.getElementById("planEndLoc");
-    const planLivePickupBtn = document.getElementById("planLivePickupBtn");
-    const planLiveDropBtn = document.getElementById("planLiveDropBtn");
-    const planLiveStatus = document.getElementById("planLiveStatus");
-    const planStopSelect = document.getElementById("planStopSelect");
-    const addStopBtn = document.getElementById("addStopBtn");
-    const quickPlacesChips = document.getElementById("quickPlacesChips");
-    const planStopsList = document.getElementById("planStopsList");
-    const planTotalKm = document.getElementById("planTotalKm");
-    const recalcPlanKmBtn = document.getElementById("recalcPlanKmBtn");
-    const freeDriverStayChk = document.getElementById("freeDriverStayChk");
+    const SL_TRAVEL_PLACES = [
+      { name: "Colombo Airport (BIA)", coords: [7.1808, 79.8841] },
+      { name: "Colombo", coords: [6.9271, 79.8612] },
+      { name: "Negombo", coords: [7.2008, 79.8737] },
+      { name: "Kandy", coords: [7.2906, 80.6337] },
+      { name: "Mawanella", coords: [7.2467, 80.4536] },
+      { name: "Sigiriya", coords: [7.9570, 80.7603] },
+      { name: "Dambulla", coords: [7.8731, 80.6511] },
+      { name: "Nuwara Eliya", coords: [6.9497, 80.7891] },
+      { name: "Ella", coords: [6.8667, 81.0466] },
+      { name: "Haputale", coords: [6.7686, 80.9586] },
+      { name: "Bandarawela", coords: [6.8300, 80.9889] },
+      { name: "Badulla", coords: [6.9934, 81.0550] },
+      { name: "Horton Plains", coords: [6.8096, 80.8023] },
+      { name: "Kitulgala", coords: [6.9896, 80.4150] },
+      { name: "Yala National Park", coords: [6.3667, 81.5167] },
+      { name: "Tissamaharama", coords: [6.2797, 81.2875] },
+      { name: "Udawalawe", coords: [6.4400, 80.8900] },
+      { name: "Galle", coords: [6.0535, 80.2210] },
+      { name: "Unawatuna", coords: [6.0174, 80.2489] },
+      { name: "Mirissa", coords: [5.9483, 80.4716] },
+      { name: "Weligama", coords: [5.9746, 80.4290] },
+      { name: "Hikkaduwa", coords: [6.1408, 80.1028] },
+      { name: "Bentota", coords: [6.4259, 79.9958] },
+      { name: "Tangalle", coords: [6.0244, 80.7981] },
+      { name: "Matara", coords: [5.9549, 80.5550] },
+      { name: "Arugam Bay", coords: [6.8402, 81.8369] },
+      { name: "Trincomalee", coords: [8.5874, 81.2152] },
+      { name: "Nilaveli", coords: [8.6939, 81.1967] },
+      { name: "Passikudah", coords: [7.9267, 81.5636] },
+      { name: "Batticaloa", coords: [7.7310, 81.6747] },
+      { name: "Anuradhapura", coords: [8.3114, 80.4037] },
+      { name: "Polonnaruwa", coords: [7.9403, 81.0188] },
+      { name: "Wilpattu", coords: [8.4500, 80.0333] },
+      { name: "Jaffna", coords: [9.6615, 80.0255] },
+      { name: "Mannar", coords: [8.9810, 79.9044] },
+      { name: "Kalpitiya", coords: [8.2295, 79.7596] },
+      { name: "Ratnapura", coords: [6.6828, 80.3992] },
+      { name: "Nallathanniya (Adam's Peak)", coords: [6.8096, 80.4994] }
+    ];
 
-    const guestsMinusBtn = document.getElementById("guestsMinusBtn");
-    const guestsPlusBtn = document.getElementById("guestsPlusBtn");
-    const planGuestsVal = document.getElementById("planGuestsVal");
-    const daysMinusBtn = document.getElementById("daysMinusBtn");
-    const daysPlusBtn = document.getElementById("daysPlusBtn");
-    const planDaysVal = document.getElementById("planDaysVal");
-    const planDaysBadge = document.getElementById("planDaysBadge");
-    const dayByDayList = document.getElementById("dayByDayList");
-    const vehicleVisualCards = document.getElementById("vehicleVisualCards");
-    const selectedVehicleCaption = document.getElementById("selectedVehicleCaption");
+    const COORD_LOOKUP = {};
+    SL_TRAVEL_PLACES.forEach(p => { COORD_LOOKUP[p.name] = p.coords; });
+    if (typeof SITE_DATA !== "undefined" && Array.isArray(SITE_DATA.locations)) {
+      SITE_DATA.locations.forEach(l => {
+        if (!COORD_LOOKUP[l.name]) {
+          SL_TRAVEL_PLACES.push({ name: l.name, coords: [7.2906, 80.6337] });
+          COORD_LOOKUP[l.name] = [7.2906, 80.6337];
+        }
+      });
+    }
 
-    const sideVehicleTitle = document.getElementById("sideVehicleTitle");
-    const sideSummaryMeta = document.getElementById("sideSummaryMeta");
-    const sideRouteText = document.getElementById("sideRouteText");
-    const planBillingMode = document.getElementById("planBillingMode");
-    const planTotalPrice = document.getElementById("planTotalPrice");
-    const planWaBookBtn = document.getElementById("planWaBookBtn");
-    const clearPlanBtn = document.getElementById("clearPlanBtn");
+    // Store custom pinned spots (roads, estates, villages anywhere in Sri Lanka)
+    const customSpotPoints = {
+      pickup: null, // { label, lat, lng }
+      drop: null    // { label, lat, lng }
+    };
 
-    // Start clean/unselected unless user came from a specific vehicle or destination link
-    let daysCount = 1;
-    let guestsCount = 1;
-    let selectedVehicleId = "";
-    let stops = [];
-
-    const QUICK_PLACES = ["Sigiriya", "Kandy", "Nuwara Eliya", "Ella", "Yala National Park", "Mirissa", "Galle"];
-
-    function initPlanControls() {
-      const opts = `<option value="">— Select place —</option>` +
-        SITE_DATA.locations.map(l => `<option value="${l.name}">${l.name}</option>`).join("");
-      planStartLoc.innerHTML = opts;
-      planEndLoc.innerHTML = opts;
-      planStopSelect.innerHTML = opts;
-
-      planStartLoc.value = "";
-      planEndLoc.value = "";
-      planStopSelect.value = "";
-      planTotalKm.value = "";
-
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("vehicle") && SITE_DATA.vehicles.some(v => v.id === params.get("vehicle"))) {
-        selectedVehicleId = params.get("vehicle");
+    function getPointCoords(name, role) {
+      if (role === "pickup" && customSpotPoints.pickup && customSpotPoints.pickup.label === name) {
+        return [customSpotPoints.pickup.lat, customSpotPoints.pickup.lng];
       }
-      if (params.get("to") && SITE_DATA.locations.some(l => l.name === params.get("to"))) {
-        stops = [params.get("to")];
+      if (role === "drop" && customSpotPoints.drop && customSpotPoints.drop.label === name) {
+        return [customSpotPoints.drop.lat, customSpotPoints.drop.lng];
+      }
+      if (COORD_LOOKUP[name]) return COORD_LOOKUP[name];
+      if (customSpotPoints.pickup && customSpotPoints.pickup.label === name) {
+        return [customSpotPoints.pickup.lat, customSpotPoints.pickup.lng];
+      }
+      if (customSpotPoints.drop && customSpotPoints.drop.label === name) {
+        return [customSpotPoints.drop.lat, customSpotPoints.drop.lng];
+      }
+      return null;
+    }
+
+    function haversineRoadKm(c1, c2) {
+      if (!c1 || !c2) return null;
+      const R = 6371;
+      const dLat = ((c2[0] - c1[0]) * Math.PI) / 180;
+      const dLon = ((c2[1] - c1[1]) * Math.PI) / 180;
+      const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos((c1[0] * Math.PI) / 180) * Math.cos((c2[0] * Math.PI) / 180) * Math.sin(dLon / 2) ** 2;
+      return Math.max(5, Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 1.28));
+    }
+
+    function roadLegKm(fromName, toName, fromRole = "", toRole = "") {
+      if (fromName === toName) return 0;
+      const c1 = getPointCoords(fromName, fromRole);
+      const c2 = getPointCoords(toName, toRole);
+      if (c1 && c2) {
+        return haversineRoadKm(c1, c2);
+      }
+      if (typeof estimateDistanceBetweenLocations === "function") {
+        const d = estimateDistanceBetweenLocations(fromName, toName);
+        if (d && d > 0) return d;
+      }
+      return 85;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const currencySelect = document.getElementById("currencySelect");
+    const startLoc = document.getElementById("startLoc");
+    const endLoc = document.getElementById("endLoc");
+    const noDropOffCheck = document.getElementById("noDropOffCheck");
+    const stopSelect = document.getElementById("stopSelect");
+    const kmInput = document.getElementById("kmInput");
+    const recalcRouteBtn = document.getElementById("recalcRouteBtn");
+    const withDriedAccommodation = document.getElementById("withDriedAccommodation");
+    const paxVal = document.getElementById("paxVal");
+    const stayItemsList = document.getElementById("stayItemsList");
+    const quickStopChips = document.getElementById("quickStopChips");
+    const vehicleCardsGrid = document.getElementById("vehicleCardsGrid");
+    const livePickupBtn = document.getElementById("livePickupBtn");
+    const pickupStatus = document.getElementById("pickupStatus");
+
+    const openPickupMapBtn = document.getElementById("openPickupMapBtn");
+    const openDropMapBtn = document.getElementById("openDropMapBtn");
+    const closeMapPickerBtn = document.getElementById("closeMapPickerBtn");
+    const gmapPickerBox = document.getElementById("gmapPickerBox");
+    const gmapPickerTitle = document.getElementById("gmapPickerTitle");
+    const gmapPickedSpotText = document.getElementById("gmapPickedSpotText");
+    const confirmPinTickBtn = document.getElementById("confirmPinTickBtn");
+    const openExternalGmapLink = document.getElementById("openExternalGmapLink");
+
+    let pax = 2;
+    let stays = params.get("to") ? [{ place: params.get("to"), nights: 1 }] : [];
+    let selectedVehicleId = params.get("vehicle") || (getActiveVehicles()[0] && getActiveVehicles()[0].id) || "";
+    let pickerTarget = "pickup";
+    let pendingPin = null; // { label, lat, lng }
+    let manualKmOverride = false;
+
+    const allLocOpts = SL_TRAVEL_PLACES.map(p => `<option value="${p.name}">${p.name}</option>`).join("");
+    startLoc.innerHTML = allLocOpts;
+    endLoc.innerHTML = allLocOpts;
+    stopSelect.innerHTML = `<option value="">— Choose a place to stay —</option>` + allLocOpts;
+
+    const popularNames = ["Sigiriya", "Kandy", "Nuwara Eliya", "Ella", "Yala National Park", "Mirissa", "Galle"];
+    quickStopChips.innerHTML = popularNames
+      .filter(n => COORD_LOOKUP[n])
+      .map(n => `<button type="button" class="quick-place-chip" data-place="${n}">+ ${n}</button>`)
+      .join("");
+
+    // Map with Google Road/Hybrid tile option + OSM fallback
+    const spotMap = L.map("freeSpotMap").setView([7.2467, 80.4536], 8);
+    const googleRoadLayer = L.tileLayer("https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", {
+      maxZoom: 20,
+      attribution: "Google Maps"
+    });
+    const googleHybridLayer = L.tileLayer("https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}", {
+      maxZoom: 20,
+      attribution: "Google Maps"
+    });
+    googleRoadLayer.addTo(spotMap);
+    L.control.layers({ "Google Map": googleRoadLayer, "Google Satellite": googleHybridLayer }).addTo(spotMap);
+
+    let activeSpotMarker = null;
+
+    function placeMarkerAt(lat, lng, label) {
+      if (!activeSpotMarker) {
+        activeSpotMarker = L.marker([lat, lng], { draggable: true }).addTo(spotMap);
+        activeSpotMarker.on("dragend", () => {
+          const pos = activeSpotMarker.getLatLng();
+          setPendingFromCoords(pos.lat, pos.lng);
+        });
+      } else {
+        activeSpotMarker.setLatLng([lat, lng]);
+      }
+      if (label) {
+        activeSpotMarker.bindPopup(label).openPopup();
+      }
+    }
+
+    async function setPendingFromCoords(lat, lng) {
+      const rLat = Number(lat.toFixed(5));
+      const rLng = Number(lng.toFixed(5));
+      let spotLabel = `Pinned Spot (${rLat}, ${rLng})`;
+      gmapPickedSpotText.textContent = `Finding road/area name... (${rLat}, ${rLng})`;
+
+      try {
+        const res = await fetch(
+          `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${rLat}&lon=${rLng}&zoom=17`,
+          { headers: { "Accept": "application/json" } }
+        );
+        if (res.ok) {
+          const data = await res.json();
+          const addr = data.address || {};
+          const roadOrPlace =
+            addr.road || addr.neighbourhood || addr.suburb || addr.village || addr.town || addr.city || addr.county;
+          if (roadOrPlace && data.display_name) {
+            const shortParts = data.display_name.split(",").slice(0, 2).map(s => s.trim()).join(", ");
+            spotLabel = shortParts || `${roadOrPlace} (${rLat}, ${rLng})`;
+          } else if (roadOrPlace) {
+            spotLabel = `${roadOrPlace} (${rLat}, ${rLng})`;
+          }
+        }
+      } catch (_) {
+        // Keep coordinate spot label offline/blocked
       }
 
-      quickPlacesChips.innerHTML = QUICK_PLACES.map(p => `
-        <button type="button" class="quick-place-chip" data-place="${p}">+ ${p}</button>
+      pendingPin = { label: spotLabel, lat: rLat, lng: rLng };
+      gmapPickedSpotText.textContent = `Pinned: ${spotLabel}`;
+      openExternalGmapLink.href = `https://www.google.com/maps?q=${rLat},${rLng}`;
+      placeMarkerAt(rLat, rLng, spotLabel);
+    }
+
+    spotMap.on("click", e => {
+      setPendingFromCoords(e.latlng.lat, e.latlng.lng);
+    });
+
+    function ensureCustomOptionInSelect(selectEl, label) {
+      if (!label) return;
+      let opt = Array.from(selectEl.options).find(o => o.value === label);
+      if (!opt) {
+        opt = document.createElement("option");
+        opt.value = label;
+        opt.textContent = `📍 ${label}`;
+        selectEl.prepend(opt);
+      }
+      selectEl.value = label;
+    }
+
+    function openSpotPicker(target) {
+      pickerTarget = target;
+      const isPickup = target === "pickup";
+      gmapPickerTitle.textContent = isPickup
+        ? "Click anywhere on the map (road, estate, village) for Pick-up"
+        : "Click anywhere on the map (road, estate, village) for Drop-off";
+
+      const currentVal = isPickup ? startLoc.value : endLoc.value;
+      const existingCoords = getPointCoords(currentVal, target);
+      if (existingCoords) {
+        spotMap.setView(existingCoords, 13);
+        placeMarkerAt(existingCoords[0], existingCoords[1], currentVal);
+        pendingPin = { label: currentVal, lat: existingCoords[0], lng: existingCoords[1] };
+        gmapPickedSpotText.textContent = `Current: ${currentVal}`;
+        openExternalGmapLink.href = `https://www.google.com/maps?q=${existingCoords[0]},${existingCoords[1]}`;
+      } else {
+        spotMap.setView([7.2467, 80.4536], 10);
+        gmapPickedSpotText.textContent = "Click anywhere on the map to place the pin";
+      }
+
+      gmapPickerBox.classList.add("open");
+      setTimeout(() => spotMap.invalidateSize(), 80);
+    }
+
+    openPickupMapBtn.addEventListener("click", () => openSpotPicker("pickup"));
+    openDropMapBtn.addEventListener("click", () => {
+      noDropOffCheck.checked = false;
+      endLoc.disabled = false;
+      openSpotPicker("drop");
+    });
+    closeMapPickerBtn.addEventListener("click", () => gmapPickerBox.classList.remove("open"));
+
+    // Tick / Confirm button that saves the exact pinned spot to Pick-up or Drop-off
+    confirmPinTickBtn.addEventListener("click", () => {
+      if (!pendingPin) {
+        gmapPickedSpotText.textContent = "First click on the map where you want to drop/pick up!";
+        return;
+      }
+      if (pickerTarget === "pickup") {
+        customSpotPoints.pickup = { ...pendingPin };
+        ensureCustomOptionInSelect(startLoc, pendingPin.label);
+        pickupStatus.textContent = `Pick-up set to pinned spot: ${pendingPin.label} (${pendingPin.lat}, ${pendingPin.lng})`;
+      } else {
+        noDropOffCheck.checked = false;
+        endLoc.disabled = false;
+        customSpotPoints.drop = { ...pendingPin };
+        ensureCustomOptionInSelect(endLoc, pendingPin.label);
+        pickupStatus.textContent = `Drop-off set to pinned spot: ${pendingPin.label} (${pendingPin.lat}, ${pendingPin.lng})`;
+      }
+      manualKmOverride = false;
+      recalcTotalKmFromLegs();
+      renderAll();
+    });
+
+    function syncDropOffState() {
+      const off = noDropOffCheck.checked;
+      endLoc.disabled = off;
+      openDropMapBtn.disabled = off;
+      if (off && gmapPickerBox.classList.contains("open") && pickerTarget === "drop") {
+        gmapPickerBox.classList.remove("open");
+      }
+    }
+
+    function getTotalNights() {
+      return stays.reduce((acc, item) => acc + Math.max(1, Number(item.nights || 1)), 0);
+    }
+
+    function getTotalDays() {
+      if (stays.length === 0) return 0;
+      return Math.max(1, getTotalNights());
+    }
+
+    function getEffectiveDrop() {
+      return noDropOffCheck.checked ? startLoc.value : endLoc.value;
+    }
+
+    function buildDayLegs() {
+      const days = getTotalDays();
+      const dropName = getEffectiveDrop();
+      if (stays.length === 0 || days === 0) return [];
+
+      const expandedAnchors = [];
+      stays.forEach(s => {
+        const n = Math.max(1, Number(s.nights || 1));
+        for (let i = 0; i < n; i++) expandedAnchors.push(s.place);
+      });
+
+      const legs = [];
+      let currentPos = startLoc.value;
+      let currentRole = "pickup";
+
+      for (let d = 1; d <= days; d++) {
+        const isLast = d === days;
+        const nextPos = isLast
+          ? dropName
+          : (expandedAnchors[d] || expandedAnchors[expandedAnchors.length - 1] || dropName);
+        const nextRole = isLast ? "drop" : "stay";
+
+        let legKm = 0;
+        let note = "";
+        if (currentPos === nextPos) {
+          legKm = 35;
+          note = `Local sightseeing around ${currentPos}`;
+        } else {
+          legKm = roadLegKm(currentPos, nextPos, currentRole, nextRole);
+          note = `From ${currentPos} to ${nextPos}`;
+        }
+        const hours = Math.max(0.5, legKm / 42).toFixed(1);
+
+        legs.push({ day: d, from: currentPos, to: nextPos, km: legKm, hours, note });
+        currentPos = nextPos;
+        currentRole = nextRole;
+      }
+
+      return legs;
+    }
+
+    function recalcTotalKmFromLegs() {
+      if (manualKmOverride) return;
+      const legs = buildDayLegs();
+      kmInput.value = legs.reduce((acc, l) => acc + l.km, 0);
+    }
+
+    function addStayPlace(placeName) {
+      if (!placeName) return;
+      const existing = stays.find(s => s.place === placeName);
+      if (existing) existing.nights += 1;
+      else stays.push({ place: placeName, nights: 1 });
+      manualKmOverride = false;
+      recalcTotalKmFromLegs();
+      renderAll();
+    }
+
+    function renderStaysList() {
+      if (stays.length === 0) {
+        stayItemsList.innerHTML = `<p class="muted small">No stay places added yet. Choose a place above or click a popular chip.</p>`;
+        return;
+      }
+      stayItemsList.innerHTML = stays.map((st, idx) => `
+        <div class="stay-item-row">
+          <div><strong>${idx + 1}. ${st.place}</strong></div>
+          <div class="stay-nights-ctrl">
+            <button type="button" class="stay-nights-btn" data-act="dec" data-idx="${idx}">−</button>
+            <span style="min-width:58px; text-align:center; font-weight:700;">${st.nights} ${st.nights === 1 ? "night" : "nights"}</span>
+            <button type="button" class="stay-nights-btn" data-act="inc" data-idx="${idx}">+</button>
+            <button type="button" class="stay-remove-btn" data-idx="${idx}" title="Remove">×</button>
+          </div>
+        </div>
       `).join("");
 
-      quickPlacesChips.querySelectorAll(".quick-place-chip").forEach(btn => {
+      stayItemsList.querySelectorAll(".stay-nights-btn").forEach(btn => {
         btn.addEventListener("click", () => {
-          stops.push(btn.dataset.place);
-          renderStops();
-          syncAutoKm();
-          renderPlan();
+          const i = Number(btn.dataset.idx);
+          if (btn.dataset.act === "inc") stays[i].nights = Math.min(25, stays[i].nights + 1);
+          else stays[i].nights = Math.max(1, stays[i].nights - 1);
+          manualKmOverride = false;
+          recalcTotalKmFromLegs();
+          renderAll();
+        });
+      });
+
+      stayItemsList.querySelectorAll(".stay-remove-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          stays.splice(Number(btn.dataset.idx), 1);
+          manualKmOverride = false;
+          recalcTotalKmFromLegs();
+          renderAll();
         });
       });
     }
 
-    function computeRouteKm() {
-      const chain = [planStartLoc.value, ...stops, planEndLoc.value].filter(Boolean);
-      if (chain.length < 2) return 0;
-      let sum = 0;
-      for (let i = 0; i < chain.length - 1; i++) {
-        sum += estimateDistanceBetweenLocations(chain[i], chain[i + 1]);
+    function renderDayByDayPlan() {
+      const nights = getTotalNights();
+      const days = getTotalDays();
+      const legs = buildDayLegs();
+      const totalKm = manualKmOverride
+        ? Math.max(0, Number(kmInput.value || 0))
+        : legs.reduce((acc, l) => acc + l.km, 0);
+
+      document.getElementById("dayPlanSummaryBadge").textContent =
+        `${days} ${days === 1 ? "day" : "days"} · ${nights} ${nights === 1 ? "night" : "nights"} · ≈ ${totalKm} km`;
+
+      const listEl = document.getElementById("dayByDayPlanList");
+      if (legs.length === 0) {
+        listEl.innerHTML = `<p class="muted small">Add a place above to see day-by-day distances and drive times.</p>`;
+        return;
       }
-      return sum;
+
+      listEl.innerHTML = legs.map(leg => `
+        <div class="day-plan-card">
+          <div>
+            <span class="day-plan-leg">Day ${leg.day}: ${leg.from} → ${leg.to}</span>
+            <span class="day-plan-sub">${leg.note} · ~${leg.hours}h drive</span>
+          </div>
+          <span class="day-plan-km-pill">≈ ${leg.km} km</span>
+        </div>
+      `).join("");
     }
 
-    function syncAutoKm() {
-      const km = computeRouteKm();
-      if (km > 0) planTotalKm.value = km;
-    }
+    function renderVehicles() {
+      const vehicles = getActiveVehicles();
+      const days = Math.max(1, getTotalDays() || 1);
+      const km = Math.max(0, Number(kmInput.value || 0));
+      const curr = currencySelect.value;
 
-    function renderStops() {
-      planStopsList.innerHTML = stops.length
-        ? stops.map((s, i) => `
-            <span class="stop-pill">
-              ${s}
-              <button type="button" data-idx="${i}" aria-label="Remove place">×</button>
-            </span>
-          `).join("")
-        : `<span class="muted small">No stops added yet — choose or click a place to add.</span>`;
+      if (!vehicles.some(v => v.id === selectedVehicleId) && vehicles[0]) {
+        selectedVehicleId = vehicles[0].id;
+      }
 
-      planStopsList.querySelectorAll("button[data-idx]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          stops.splice(Number(btn.dataset.idx), 1);
-          renderStops();
-          syncAutoKm();
-          renderPlan();
-        });
-      });
-    }
+      const bestFit = vehicles.find(v => Number(v.maxPassengers || 4) >= pax) || vehicles[vehicles.length - 1];
+      document.getElementById("bestFitBadge").textContent = bestFit
+        ? `Best fit for ${pax}: ${bestFit.category}`
+        : "Click any vehicle to select";
 
-    function renderVehicleCards() {
-      const curr = planCurrencySelect.value;
-      vehicleVisualCards.innerHTML = SITE_DATA.vehicles.map(v => {
+      vehicleCardsGrid.innerHTML = vehicles.map(v => {
+        const est = calcVehicleCost(v, days, km, withDriedAccommodation.checked);
         const isSel = v.id === selectedVehicleId;
         return `
           <button type="button" class="vehicle-pick-card ${isSel ? "selected" : ""}" data-vid="${v.id}">
             <span class="vehicle-check-badge">✓</span>
-            <img src="${v.image}" onerror="this.src=FALLBACK_IMG" alt="${v.category}" loading="lazy" />
-            <div class="vehicle-pick-name">${v.category}</div>
-            <div class="vehicle-pick-rate">${formatMoneyFromUSD(v.dayRateUSD, curr)}/day · ${v.kmRateLKR} LKR/km</div>
+            <div>
+              <img src="${v.image}" onerror="this.src='https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80'" alt="${v.category}" class="vehicle-pick-img" loading="lazy" />
+              <div class="vehicle-pick-name">${v.category}</div>
+              <div class="vehicle-pick-pax">Up to ${v.maxPassengers} pax · $${v.dayRateUSD}/d · ${v.kmRateLKR} LKR/km</div>
+            </div>
+            <div class="vehicle-pick-price">${formatPrice(est.totalUSD, curr)}</div>
           </button>
         `;
       }).join("");
 
-      vehicleVisualCards.querySelectorAll(".vehicle-pick-card").forEach(card => {
+      vehicleCardsGrid.querySelectorAll(".vehicle-pick-card").forEach(card => {
         card.addEventListener("click", () => {
           selectedVehicleId = card.dataset.vid;
-          renderVehicleCards();
-          renderPlan();
+          renderAll();
         });
       });
     }
 
-    function renderPlan() {
-      const curr = planCurrencySelect.value;
-      planGuestsVal.textContent = guestsCount;
-      planDaysVal.textContent = daysCount;
-      planDaysBadge.textContent = `${daysCount} day(s) · ${Math.max(0, daysCount - 1)} night(s)`;
+    function updateSidebarSummary() {
+      const vehicles = getActiveVehicles();
+      const nights = getTotalNights();
+      const days = getTotalDays();
+      const calcDays = Math.max(1, days || 1);
+      const km = Math.max(0, Number(kmInput.value || 0));
+      const v = vehicles.find(item => item.id === selectedVehicleId) || vehicles[0];
+      const curr = currencySelect.value;
+      const dropLabel = noDropOffCheck.checked ? "No drop-off" : endLoc.value;
 
-      const chain = [planStartLoc.value, ...stops, planEndLoc.value].filter(Boolean);
+      document.getElementById("sumVehicleName").textContent = v ? v.category : "Select vehicle";
+      document.getElementById("sumPaxDays").textContent = `${pax} pax · ${days} ${days === 1 ? "day" : "days"}`;
 
-      dayByDayList.innerHTML = stops.length
-        ? Array.from({ length: daysCount }, (_, idx) => {
-            const stopName = stops[idx] || stops[stops.length - 1];
-            return `<div style="padding:4px 0; border-bottom:1px dashed var(--border);"><strong>Day ${idx + 1}:</strong> ${stopName}</div>`;
-          }).join("")
-        : `<div class="muted small">Add places in Step 2 to build your day-by-day schedule.</div>`;
+      const staySummaryText = stays.map(s => `${s.place} (${s.nights}n)`).join(" → ");
+      document.getElementById("sumStopsText").textContent = stays.length
+        ? `${startLoc.value} → ${staySummaryText} → ${dropLabel}`
+        : `Pick where you want to stay in step 2. Your route, days and rough price show up here.`;
 
-      sideSummaryMeta.textContent = `${daysCount}d · ${guestsCount} guest(s)`;
-      sideRouteText.textContent = chain.length
-        ? `${chain.join(" → ")}${Number(planTotalKm.value || 0) > 0 ? ` (~${Number(planTotalKm.value)} km)` : ""}`
-        : "No route selected yet.";
+      if (!v) return;
 
-      if (!selectedVehicleId) {
-        selectedVehicleCaption.textContent = "Select a vehicle card below";
-        sideVehicleTitle.textContent = "No vehicle selected";
-        planTotalPrice.textContent = "—";
-        planBillingMode.textContent = "Choose a vehicle & distance/days";
+      const calc = calcVehicleCost(v, calcDays, km, withDriedAccommodation.checked);
+      const priceFormatted = formatPrice(calc.totalUSD, curr);
+      document.getElementById("sumPrice").textContent = priceFormatted;
+
+      if (calcDays < 3) {
+        document.getElementById("sumBreakdown").textContent =
+          `Under 3 days: ${km} km × ${v.kmRateLKR} LKR/km`;
+        document.getElementById("sumAccomDiscountNote").textContent =
+          withDriedAccommodation.checked ? "Note: With dried accommodation discount applies on 3+ day tours." : "";
       } else {
-        const quote = calculateTripQuote({
-          vehicleId: selectedVehicleId,
-          days: daysCount,
-          totalKm: Number(planTotalKm.value || 0),
-          freeDriverStay: freeDriverStayChk.checked
-        });
-        selectedVehicleCaption.textContent = `${quote.vehicle.category} (${quote.vehicle.models.join(", ")})`;
-        sideVehicleTitle.textContent = quote.vehicle.category;
-        planTotalPrice.textContent = formatMoneyFromUSD(quote.totalUSD, curr);
-        planBillingMode.textContent = quote.billingMode;
+        document.getElementById("sumBreakdown").textContent =
+          `3+ days: ${calcDays} days × $${v.dayRateUSD}/day`;
+        document.getElementById("sumAccomDiscountNote").textContent =
+          withDriedAccommodation.checked
+            ? `With dried accommodation applied: -$${calcDays * 7} (-$7 × ${calcDays} days)`
+            : "Tick With dried accommodation to reduce price.";
       }
 
-      const vObj = SITE_DATA.vehicles.find(v => v.id === selectedVehicleId);
-      planWaBookBtn.href = buildWhatsAppUrl(
-        `Hello ${SITE_DATA.brand.name}, Custom Tour Plan:\n` +
-        `Pick-up: ${planStartLoc.value || "Not selected"}${planStartDate.value ? ` (${planStartDate.value})` : ""}\n` +
-        `Drop-off: ${planEndLoc.value || "Not selected"}\n` +
-        `Stops: ${stops.length ? stops.join(" → ") : "None yet"}\n` +
-        `Days: ${daysCount} | Travellers: ${guestsCount}\n` +
-        `Vehicle: ${vObj ? vObj.category : "Not selected yet"}\n` +
-        `Distance: ${planTotalKm.value || 0} km\n` +
-        `Free Driver Stay: ${freeDriverStayChk.checked ? "Yes (-$7/day on 3+ days)" : "No"}\n` +
-        `Estimated Price: ${planTotalPrice.textContent}`
+      const pickupCoordNote = customSpotPoints.pickup
+        ? ` (${customSpotPoints.pickup.lat}, ${customSpotPoints.pickup.lng})`
+        : "";
+      const dropCoordNote = !noDropOffCheck.checked && customSpotPoints.drop
+        ? ` (${customSpotPoints.drop.lat}, ${customSpotPoints.drop.lng})`
+        : "";
+
+      document.getElementById("waPlannerBtn").href = makeWaUrl(
+        `Hello ${BRAND.name}, Tour Plan:\n` +
+        `Pick-up: ${startLoc.value}${pickupCoordNote}\n` +
+        `Drop-off: ${dropLabel}${dropCoordNote}\n` +
+        `Stays: ${staySummaryText || "Direct"}\n` +
+        `Days: ${days} · Nights: ${nights} · Travellers: ${pax}\n` +
+        `Vehicle: ${v.category} · Distance: ≈ ${km} km\n` +
+        `With dried accommodation: ${withDriedAccommodation.checked ? "Yes" : "No"}\n` +
+        `Estimated Price: ${priceFormatted}`
       );
     }
 
-    clearPlanBtn.addEventListener("click", () => {
-      daysCount = 1;
-      guestsCount = 1;
-      selectedVehicleId = "";
-      stops = [];
-      planStartLoc.value = "";
-      planEndLoc.value = "";
-      planStopSelect.value = "";
-      planStartDate.value = "";
-      planTotalKm.value = "";
-      freeDriverStayChk.checked = false;
-      planLiveStatus.textContent = "";
-      renderStops();
-      renderVehicleCards();
-      renderPlan();
+    function renderAll() {
+      syncDropOffState();
+      renderStaysList();
+      renderDayByDayPlan();
+      renderVehicles();
+      updateSidebarSummary();
+    }
+
+    document.getElementById("paxMinus").addEventListener("click", () => {
+      pax = Math.max(1, pax - 1);
+      paxVal.textContent = pax;
+      renderAll();
     });
 
-    guestsMinusBtn.addEventListener("click", () => { guestsCount = Math.max(1, guestsCount - 1); renderPlan(); });
-    guestsPlusBtn.addEventListener("click", () => { guestsCount = Math.min(30, guestsCount + 1); renderPlan(); });
-    daysMinusBtn.addEventListener("click", () => { daysCount = Math.max(1, daysCount - 1); renderPlan(); });
-    daysPlusBtn.addEventListener("click", () => { daysCount = Math.min(60, daysCount + 1); renderPlan(); });
+    document.getElementById("paxPlus").addEventListener("click", () => {
+      pax = Math.min(30, pax + 1);
+      paxVal.textContent = pax;
+      renderAll();
+    });
 
-    addStopBtn.addEventListener("click", () => {
-      if (planStopSelect.value) {
-        stops.push(planStopSelect.value);
-        renderStops();
-        syncAutoKm();
-        renderPlan();
+    stopSelect.addEventListener("change", () => {
+      if (stopSelect.value) {
+        addStayPlace(stopSelect.value);
+        stopSelect.value = "";
       }
     });
 
-    planLivePickupBtn.addEventListener("click", () => {
-      planLiveStatus.textContent = "Detecting live pick-up location...";
-      detectLiveLocation(
-        loc => { planStartLoc.value = loc.name; planLiveStatus.textContent = `Live pick-up: ${loc.name}`; syncAutoKm(); renderPlan(); },
-        msg => { planLiveStatus.textContent = msg; }
+    quickStopChips.querySelectorAll(".quick-place-chip").forEach(btn => {
+      btn.addEventListener("click", () => addStayPlace(btn.dataset.place));
+    });
+
+    recalcRouteBtn.addEventListener("click", () => {
+      manualKmOverride = false;
+      recalcTotalKmFromLegs();
+      renderAll();
+    });
+
+    kmInput.addEventListener("input", () => {
+      manualKmOverride = true;
+      renderDayByDayPlan();
+      renderVehicles();
+      updateSidebarSummary();
+    });
+
+    livePickupBtn.addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        pickupStatus.textContent = "Geolocation is not supported by this browser.";
+        return;
+      }
+      pickupStatus.textContent = "Detecting live GPS location...";
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          const lat = Number(pos.coords.latitude.toFixed(5));
+          const lng = Number(pos.coords.longitude.toFixed(5));
+          const label = `Live Location (${lat}, ${lng})`;
+          customSpotPoints.pickup = { label, lat, lng };
+          ensureCustomOptionInSelect(startLoc, label);
+          pickupStatus.textContent = `Live Pick-up: ${label}`;
+          spotMap.setView([lat, lng], 14);
+          placeMarkerAt(lat, lng, label);
+          manualKmOverride = false;
+          recalcTotalKmFromLegs();
+          renderAll();
+        },
+        () => {
+          pickupStatus.textContent = "Unable to read live location. Click 'Map Pin' to pick any spot.";
+        }
       );
     });
 
-    planLiveDropBtn.addEventListener("click", () => {
-      planLiveStatus.textContent = "Detecting live drop location...";
-      detectLiveLocation(
-        loc => { planEndLoc.value = loc.name; planLiveStatus.textContent = `Live drop: ${loc.name}`; syncAutoKm(); renderPlan(); },
-        msg => { planLiveStatus.textContent = msg; }
-      );
+    [startLoc, endLoc, noDropOffCheck].forEach(el => {
+      el.addEventListener("change", () => {
+        manualKmOverride = false;
+        recalcTotalKmFromLegs();
+        renderAll();
+      });
     });
 
-    [planStartLoc, planEndLoc].forEach(el => {
-      el.addEventListener("change", () => { syncAutoKm(); renderPlan(); });
-    });
-    recalcPlanKmBtn.addEventListener("click", () => { syncAutoKm(); renderPlan(); });
-
-    [planCurrencySelect, planStartDate, planTotalKm, freeDriverStayChk].forEach(el => {
-      el.addEventListener("input", () => { renderVehicleCards(); renderPlan(); });
-      el.addEventListener("change", () => { renderVehicleCards(); renderPlan(); });
+    [withDriedAccommodation, currencySelect].forEach(el => {
+      el.addEventListener("change", renderAll);
     });
 
-    initPlanControls();
-    renderStops();
-    syncAutoKm();
-    renderVehicleCards();
-    renderPlan();
+    recalcTotalKmFromLegs();
+    renderAll();
   </script>
 </body>
 </html>
