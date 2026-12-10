@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAHIRU TOURS AND TRAVELS — Private Sri Lanka Tours &amp; Transfers</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav-row">
+      <a href="index.html" class="brand">
+        <span class="brand-name">LAHIRU TOURS AND TRAVELS</span>
+        <span class="brand-tag">Your journey · Our priority</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="active-link">Home</a>
+        <a href="plan-your-trip.html">Plan Your Tour</a>
+        <a href="experiences.html">Experience</a>
+        <a href="destinations.html">Destination</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contacts</a>
+      </nav>
+
+      <div class="nav-actions">
+        <select id="currencySelect" aria-label="Select Currency">
+          <option value="USD">USD ($)</option>
+          <option value="LKR">LKR (Rs)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="AUD">AUD (A$)</option>
+          <option value="INR">INR (₹)</option>
+        </select>
+        <a id="waHeaderBtn" class="btn btn-wa" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-slideshow">
+    <div id="heroSlides"></div>
+    <div class="hero-scrim"></div>
+    <div class="container hero-inner">
+      <p class="eyebrow">PRIVATE SRI LANKA TOURS &amp; TRANSFERS</p>
+      <h1>LAHIRU TOURS AND TRAVELS</h1>
+      <p class="hero-sub">
+        Your journey · Our priority. Under 3 days per km (LKR), 3+ days per day (USD), and -$7/day for free driver stay.
+      </p>
+      <div class="hero-cta">
+        <a href="plan-your-trip.html" class="btn btn-amber">Plan Your Tour →</a>
+        <a href="#oneWayDropSection" class="btn btn-secondary">One-Way Drop Calculator</a>
+        <a href="destinations.html" class="btn btn-secondary">Explore Destinations</a>
+      </div>
+      <div id="heroDots" class="hero-dots"></div>
+    </div>
+  </section>
+
+  <!-- 1. Our Vehicles + Plan with Vehicle Button -->
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow-dark">Our Vehicles</p>
+      <h2>7 Vehicle Tiers for Any Group</h2>
+      <p class="section-sub">
+        Under 3 days billed per km in LKR · 3+ days billed per day in USD · Free driver stay saves -$7/day.
+      </p>
+      <div id="vehicleGrid" class="grid-4"></div>
+    </div>
+  </section>
+
+  <!-- 2. One-Way Drop Calculator (Clean / Unselected until customer picks) -->
+  <section id="oneWayDropSection" class="section alt-bg">
+    <div class="container">
+      <p class="eyebrow-dark">Point-to-Point Transfer</p>
+      <h2>One-Way Drop Calculator</h2>
+      <p class="section-sub">
+        Choose your pick-up, drop-off, and vehicle to calculate your one-way transfer estimate.
+      </p>
+
+      <div class="card calc-grid">
+        <div>
+          <div class="grid-2">
+            <div class="field">
+              <div class="field-label-row">
+                <span>Pick-up</span>
+                <button type="button" id="livePickupBtn" class="live-loc-btn">📍 Live Location</button>
+              </div>
+              <select id="dropStartLoc"></select>
+            </div>
+
+            <div class="field">
+              <div class="field-label-row">
+                <span>Drop-off</span>
+                <button type="button" id="liveDropBtn" class="live-loc-btn">📍 Live Location</button>
+              </div>
+              <select id="dropEndLoc"></select>
+            </div>
+          </div>
+
+          <small id="liveLocStatus" class="muted small" style="display:block; margin-bottom:10px;"></small>
+
+          <label class="field">
+            <span>Vehicle</span>
+            <select id="dropVehicle"></select>
+          </label>
+
+          <div class="km-row">
+            <label class="field grow">
+              <span>Distance (km)</span>
+              <input id="dropKm" type="number" min="0" placeholder="Enter or auto-calculate km" />
+            </label>
+            <button type="button" id="recalcDropKmBtn" class="btn btn-light">Auto KM</button>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <span class="muted small">Estimated One-Way Price</span>
+          <div id="dropTotal" class="total-price">—</div>
+          <p id="dropRateInfo" class="muted small">Select pick-up, drop-off, and vehicle.</p>
+          <a id="dropWaBtn" class="btn btn-wa full-btn" target="_blank" rel="noopener">Book Drop on WhatsApp</a>
+          <a id="dropPlanLink" href="plan-your-trip.html" class="btn btn-outline-dark full-btn">Open in Plan Your Tour</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Explore Sri Lanka Map & Pin Preview -->
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow-dark">Interactive Island Map</p>
+      <h2>Explore Sri Lanka</h2>
+      <p class="section-sub">Click any icon pin on the map to preview the destination.</p>
+
+      <div class="home-map-clean">
+        <div class="sl-map-stage-clean">
+          <img id="homeSlMapImg" class="sl-map-transparent" alt="Map of Sri Lanka" />
+          <div id="homeMapPins" class="map-pins-layer"></div>
+        </div>
+
+        <div id="homePinPreview" class="home-pin-preview"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Top Destinations Marquee Strip -->
+  <section class="section alt-bg strip-section">
+    <div class="container">
+      <p class="eyebrow-dark">Popular Stops</p>
+      <h2>Top Destinations Across Sri Lanka</h2>
+    </div>
+    <div class="marquee-wrap">
+      <div id="destinationStrip" class="marquee-track"></div>
+    </div>
+  </section>
+
+  <!-- 5. Experiences -->
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow-dark">Things To Do</p>
+      <h2>Experiences &amp; Adventures</h2>
+      <p class="section-sub">Safaris, surfing, rafting, highland trails, and cultural landmarks.</p>
+      <div id="homeExpGrid" class="grid-3"></div>
+      <div class="hero-cta center-cta">
+        <a href="experiences.html" class="btn btn-primary">View All Experiences</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Gallery -->
+  <section class="section alt-bg">
+    <div class="container">
+      <p class="eyebrow-dark">Moments On The Road</p>
+      <h2>Travel Gallery</h2>
+      <div id="homeGalleryGrid" class="gallery-grid-clean"></div>
+      <div class="hero-cta center-cta">
+        <a href="gallery.html" class="btn btn-outline-dark">Open Full Gallery</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Ready To Plan Your Trip CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="explore-cta-box">
+        <img src="https://images.unsplash.com/photo-1546708973-b33954f51132?auto=format&fit=crop&w=1400&q=80" alt="Sri Lanka hills" class="explore-cta-bg" />
+        <div class="explore-cta-scrim"></div>
+        <div class="explore-cta-content">
+          <p class="cta-script">Your journey · Our priority</p>
+          <h2>Ready To Plan Your Trip?</h2>
+          <p class="cta-copy">
+            Under 3 days billed per km in LKR · 3+ days billed per day in USD · Save -$7/day with free driver stay.
+          </p>
+          <div class="hero-cta center-cta">
+            <a href="plan-your-trip.html" class="btn btn-amber">Plan Your Tour →</a>
+            <a href="contact.html" class="btn btn-secondary">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-4col">
+      <div>
+        <div class="footer-brand">LAHIRU TOURS AND TRAVELS</div>
+        <p class="footer-tag">Your journey · Our priority</p>
+        <p class="muted-light small">
+          Private Sri Lanka tours and transfers with your own driver. Under 3 days per km (LKR), 3+ days per day (USD), and -$7 for free driver stay.
+        </p>
+        <p class="footer-script">Let's explore together</p>
+      </div>
+
+      <div>
+        <h4>EXPLORE</h4>
+        <ul class="footer-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="plan-your-trip.html">Plan Your Tour</a></li>
+          <li><a href="experiences.html">Experience</a></li>
+          <li><a href="destinations.html">Destination</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contacts</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>OUR VEHICLES</h4>
+        <ul id="footerVehicleList" class="footer-list small"></ul>
+      </div>
+
+      <div>
+        <h4>CONTACT US</h4>
+        <ul class="footer-list small">
+          <li><a href="tel:+94715590699">071 559 0699</a></li>
+          <li><a id="fWa" target="_blank" rel="noopener">wa.me/94715590699</a></li>
+          <li><a id="fEmail">lahirutoursandtravel@gmail.com</a></li>
+          <li><a id="fFb" target="_blank" rel="noopener">Facebook · Lahiru Tours And Travel</a></li>
+          <li><a id="fTt" target="_blank" rel="noopener">TikTok · @lahiru.tours8</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p class="muted-light small">© 2026 LAHIRU TOURS AND TRAVELS. Your journey · Our priority.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="calculator.js"></script>
+  <script src="assistant.js"></script>
+  <script>
+    const waHeaderBtn = document.getElementById("waHeaderBtn");
+    waHeaderBtn.href = buildWhatsAppUrl(`Hello ${SITE_DATA.brand.name}, I would like to book a tour or transfer.`);
+    waHeaderBtn.textContent = `WhatsApp · ${SITE_DATA.brand.phoneDisplay}`;
+
+    document.getElementById("fWa").href = buildWhatsAppUrl(`Hello ${SITE_DATA.brand.name}`);
+    document.getElementById("fEmail").href = `mailto:${SITE_DATA.brand.email}`;
+    document.getElementById("fFb").href = SITE_DATA.brand.facebookUrl;
+    document.getElementById("fTt").href = SITE_DATA.brand.tiktokUrl;
+
+    const HERO_SLIDES = [
+      { src: "https://images.unsplash.com/photo-1586611292717-f828b167408c?auto=format&fit=crop&w=1600&q=80", alt: "Sigiriya rock fortress" },
+      { src: "https://images.unsplash.com/photo-1546708973-b33954f51132?auto=format&fit=crop&w=1600&q=80", alt: "Ella hills and train bridge" },
+      { src: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80", alt: "South coast beaches" },
+      { src: "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1600&q=80", alt: "Sri Lanka wildlife safari" }
+    ];
+
+    const heroSlidesEl = document.getElementById("heroSlides");
+    const heroDotsEl = document.getElementById("heroDots");
+    let currentSlide = 0;
+
+    heroSlidesEl.innerHTML = HERO_SLIDES.map((s, idx) => `
+      <img src="${s.src}" onerror="this.src=FALLBACK_IMG" alt="${s.alt}" class="slide-img ${idx === 0 ? "active" : ""}" />
+    `).join("");
+
+    heroDotsEl.innerHTML = HERO_SLIDES.map((_, idx) => `
+      <button type="button" class="hero-dot ${idx === 0 ? "active" : ""}" aria-label="Slide ${idx + 1}" data-slide="${idx}"></button>
+    `).join("");
+
+    function goToSlide(idx) {
+      currentSlide = (idx + HERO_SLIDES.length) % HERO_SLIDES.length;
+      heroSlidesEl.querySelectorAll(".slide-img").forEach((img, i) => img.classList.toggle("active", i === currentSlide));
+      heroDotsEl.querySelectorAll(".hero-dot").forEach((dot, i) => dot.classList.toggle("active", i === currentSlide));
+    }
+
+    heroDotsEl.querySelectorAll(".hero-dot").forEach(dot => dot.addEventListener("click", () => goToSlide(Number(dot.dataset.slide))));
+    setInterval(() => goToSlide(currentSlide + 1), 4500);
+
+    const currencySelect = document.getElementById("currencySelect");
+    const vehicleGrid = document.getElementById("vehicleGrid");
+    const footerVehicleList = document.getElementById("footerVehicleList");
+
+    function renderVehicles() {
+      const curr = currencySelect.value;
+      vehicleGrid.innerHTML = SITE_DATA.vehicles.map(v => `
+        <article class="card">
+          <div class="photo-frame">
+            <img src="${v.image}" onerror="this.src=FALLBACK_IMG" alt="${v.category}" class="card-img" loading="lazy" />
+            <span class="photo-badge">Up to ${v.maxPassengers} pax</span>
+          </div>
+          <h3>${v.category}</h3>
+          <p class="muted small">${v.models.join(", ")}</p>
+          <p class="price-line"><strong>${formatMoneyFromUSD(v.dayRateUSD, curr)}</strong> / day (3+ days)</p>
+          <p class="muted small">${v.kmRateLKR} LKR / km (under 3 days)</p>
+          <a href="plan-your-trip.html?vehicle=${encodeURIComponent(v.id)}" class="plan-vehicle-btn">Plan with Vehicle →</a>
+        </article>
+      `).join("");
+
+      footerVehicleList.innerHTML = SITE_DATA.vehicles.map(v => `
+        <li><a href="plan-your-trip.html?vehicle=${encodeURIComponent(v.id)}">${v.category} · $${v.dayRateUSD}/day</a></li>
+      `).join("");
+    }
+
+    // One-Way Drop Calculator — Completely empty/unselected by default
+    const dropStartLoc = document.getElementById("dropStartLoc");
+    const dropEndLoc = document.getElementById("dropEndLoc");
+    const dropVehicle = document.getElementById("dropVehicle");
+    const dropKm = document.getElementById("dropKm");
+    const recalcDropKmBtn = document.getElementById("recalcDropKmBtn");
+    const dropTotal = document.getElementById("dropTotal");
+    const dropRateInfo = document.getElementById("dropRateInfo");
+    const dropWaBtn = document.getElementById("dropWaBtn");
+    const dropPlanLink = document.getElementById("dropPlanLink");
+    const livePickupBtn = document.getElementById("livePickupBtn");
+    const liveDropBtn = document.getElementById("liveDropBtn");
+    const liveLocStatus = document.getElementById("liveLocStatus");
+
+    const locOpts = `<option value="">— Select location —</option>` +
+      SITE_DATA.locations.map(l => `<option value="${l.name}">${l.name}</option>`).join("");
+    dropStartLoc.innerHTML = locOpts;
+    dropEndLoc.innerHTML = locOpts;
+    dropStartLoc.value = "";
+    dropEndLoc.value = "";
+
+    dropVehicle.innerHTML = `<option value="">— Select vehicle —</option>` +
+      SITE_DATA.vehicles.map(v => `<option value="${v.id}">${v.category} (${v.kmRateLKR} LKR/km)</option>`).join("");
+    dropVehicle.value = "";
+    dropKm.value = "";
+
+    function updateDropKmIfBothSelected() {
+      if (dropStartLoc.value && dropEndLoc.value) {
+        dropKm.value = estimateDistanceBetweenLocations(dropStartLoc.value, dropEndLoc.value);
+      }
+    }
+
+    function renderDropCalc() {
+      const curr = currencySelect.value;
+      const vid = dropVehicle.value;
+      const v = SITE_DATA.vehicles.find(item => item.id === vid);
+      const kmVal = Number(dropKm.value || 0);
+
+      if (!v || kmVal <= 0) {
+        dropTotal.textContent = "—";
+        dropRateInfo.textContent = "Select pick-up, drop-off, and vehicle to see the estimate.";
+        dropWaBtn.href = buildWhatsAppUrl(`Hello ${SITE_DATA.brand.name}, I would like a one-way drop quote.`);
+        dropPlanLink.href = "plan-your-trip.html";
+        return;
+      }
+
+      const totalLKR = kmVal * v.kmRateLKR;
+      const totalUSD = totalLKR / (SITE_DATA.currencyRatesFromUSD.LKR || 300);
+      dropTotal.textContent = formatMoneyFromUSD(totalUSD, curr);
+      dropRateInfo.textContent = `${v.category} · ${kmVal} km × ${v.kmRateLKR} LKR/km (${totalLKR.toLocaleString()} LKR)`;
+
+      const fromTxt = dropStartLoc.value || "Selected Pick-up";
+      const toTxt = dropEndLoc.value || "Selected Drop-off";
+
+      dropWaBtn.href = buildWhatsAppUrl(
+        `Hello ${SITE_DATA.brand.name}, One-Way Drop Inquiry:\n` +
+        `From: ${fromTxt}\nTo: ${toTxt}\nVehicle: ${v.category}\n` +
+        `Distance: ${kmVal} km\nEstimated Price: ${formatMoneyFromUSD(totalUSD, curr)}`
+      );
+      dropPlanLink.href = `plan-your-trip.html?vehicle=${encodeURIComponent(v.id)}`;
+    }
+
+    livePickupBtn.addEventListener("click", () => {
+      liveLocStatus.textContent = "Detecting live pick-up location...";
+      detectLiveLocation(
+        loc => {
+          dropStartLoc.value = loc.name;
+          liveLocStatus.textContent = `Live pick-up: ${loc.name}`;
+          updateDropKmIfBothSelected();
+          renderDropCalc();
+        },
+        msg => { liveLocStatus.textContent = msg; }
+      );
+    });
+
+    liveDropBtn.addEventListener("click", () => {
+      liveLocStatus.textContent = "Detecting live drop location...";
+      detectLiveLocation(
+        loc => {
+          dropEndLoc.value = loc.name;
+          liveLocStatus.textContent = `Live drop: ${loc.name}`;
+          updateDropKmIfBothSelected();
+          renderDropCalc();
+        },
+        msg => { liveLocStatus.textContent = msg; }
+      );
+    });
+
+    [dropStartLoc, dropEndLoc].forEach(el => {
+      el.addEventListener("change", () => {
+        updateDropKmIfBothSelected();
+        renderDropCalc();
+      });
+    });
+
+    recalcDropKmBtn.addEventListener("click", () => {
+      updateDropKmIfBothSelected();
+      renderDropCalc();
+    });
+
+    [dropVehicle, dropKm, currencySelect].forEach(el => {
+      el.addEventListener("change", () => { renderVehicles(); renderDropCalc(); });
+      el.addEventListener("input", renderDropCalc);
+    });
+
+    // Home Map Pin Preview
+    const homeSlMapImg = document.getElementById("homeSlMapImg");
+    const homeMapPins = document.getElementById("homeMapPins");
+    const homePinPreview = document.getElementById("homePinPreview");
+    homeSlMapImg.src = (SITE_DATA.assets && SITE_DATA.assets.mapImage) || "map.png";
+
+    let activeHomePin = SITE_DATA.mapPlaces[2];
+
+    function renderHomePinPreview(place) {
+      activeHomePin = place;
+      const color = CAT_COLORS[place.category] || "#0f2942";
+      homeMapPins.querySelectorAll(".sl-icon-marker").forEach(btn => {
+        btn.classList.toggle("selected", btn.dataset.name === place.name);
+      });
+      homePinPreview.innerHTML = `
+        <span class="home-pin-badge" style="background:${color};">${place.category}</span>
+        <h3>${place.name}</h3>
+        <p class="muted small" style="margin:6px 0;">Best time: <strong>${place.bestTime}</strong></p>
+        <p class="card-desc">${place.speciality}</p>
+        <div class="hero-cta" style="margin-top:14px;">
+          <a href="plan-your-trip.html?to=${encodeURIComponent(place.name)}" class="btn btn-primary btn-small" style="margin-top:0;">Plan With ${place.name} →</a>
+          <a href="destinations.html" class="btn btn-light btn-small" style="margin-top:0;">Full Map &amp; Planner</a>
+        </div>
+      `;
+    }
+
+    homeMapPins.innerHTML = SITE_DATA.mapPlaces.map(p => {
+      const color = CAT_COLORS[p.category] || "#0f2942";
+      const icon = CAT_ICONS[p.category] || "📍";
+      return `<button type="button" class="sl-icon-marker" data-name="${p.name}" style="left:${p.x}%; top:${p.y}%; --pin-color:${color};" title="${p.name}">${icon}</button>`;
+    }).join("");
+
+    homeMapPins.querySelectorAll(".sl-icon-marker").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const place = SITE_DATA.mapPlaces.find(item => item.name === btn.dataset.name);
+        if (place) renderHomePinPreview(place);
+      });
+    });
+
+    const destinationStrip = document.getElementById("destinationStrip");
+    const stripItems = [...SITE_DATA.mapPlaces, ...SITE_DATA.mapPlaces];
+    destinationStrip.innerHTML = stripItems.map(p => `
+      <a href="plan-your-trip.html?to=${encodeURIComponent(p.name)}" class="strip-card">
+        <img src="${p.img}" onerror="this.src=FALLBACK_IMG" alt="${p.name}" loading="lazy" />
+        <span>${p.name}</span>
+      </a>
+    `).join("");
+
+    document.getElementById("homeExpGrid").innerHTML = SITE_DATA.experiences.slice(0, 6).map(exp => `
+      <article class="card">
+        <div class="photo-frame">
+          <img src="${exp.image}" onerror="this.src=FALLBACK_IMG" alt="${exp.title}" class="card-img" loading="lazy" />
+          <span class="photo-badge">${exp.category}</span>
+        </div>
+        <h3>${exp.title}</h3>
+        <p class="muted small">${exp.location}</p>
+        <p class="card-desc">${exp.summary}</p>
+      </article>
+    `).join("");
+
+    document.getElementById("homeGalleryGrid").innerHTML = SITE_DATA.galleryPhotos.slice(0, 8).map((src, idx) => `
+      <div class="gallery-photo-only">
+        <img src="${src}" onerror="this.src=FALLBACK_IMG" alt="Sri Lanka travel moment ${idx + 1}" loading="lazy" />
+      </div>
+    `).join("");
+
+    renderVehicles();
+    renderDropCalc();
+    renderHomePinPreview(activeHomePin);
+  </script>
+</body>
+</html>

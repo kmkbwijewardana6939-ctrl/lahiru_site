@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery — LAHIRU TOURS AND TRAVELS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav-row">
+      <a href="index.html" class="brand">
+        <span class="brand-name">LAHIRU TOURS AND TRAVELS</span>
+        <span class="brand-tag">Your journey · Our priority</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="plan-your-trip.html">Plan Your Trip</a>
+        <a href="experiences.html">Experience</a>
+        <a href="destinations.html">Destination</a>
+        <a href="gallery.html" class="active-link">Gallery</a>
+        <a href="contact.html">Contacts</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a id="waGalHeaderBtn" class="btn btn-wa" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div id="photoOnlyGallery" class="gallery-grid-clean"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-4col">
+      <div>
+        <div class="footer-brand">LAHIRU TOURS AND TRAVELS</div>
+        <p class="footer-tag">Your journey · Our priority</p>
+        <p class="muted-light small">
+          Private Sri Lanka tours and transfers with your own driver. Under 3 days per km (LKR), 3+ days per day (USD), and -$7 for free driver stay.
+        </p>
+        <p class="footer-script">Let's explore together</p>
+      </div>
+
+      <div>
+        <h4>EXPLORE</h4>
+        <ul class="footer-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="plan-your-trip.html">Plan Your Trip</a></li>
+          <li><a href="experiences.html">Experience</a></li>
+          <li><a href="destinations.html">Destination</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contacts</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>OUR VEHICLES</h4>
+        <ul id="footerVehicleList" class="footer-list small"></ul>
+      </div>
+
+      <div>
+        <h4>CONTACT US</h4>
+        <ul class="footer-list small">
+          <li><a href="tel:+94715590699">071 559 0699</a></li>
+          <li><a id="fWa" target="_blank" rel="noopener">wa.me/94715590699</a></li>
+          <li><a id="fEmail">lahirutoursandtravel@gmail.com</a></li>
+          <li><a id="fFb" target="_blank" rel="noopener">Facebook · Lahiru Tours And Travel</a></li>
+          <li><a id="fTt" target="_blank" rel="noopener">TikTok · @lahiru.tours8</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p class="muted-light small">© 2026 LAHIRU TOURS AND TRAVELS. Your journey · Our priority.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="calculator.js"></script>
+  <script src="assistant.js"></script>
+  <script>
+    const waGalHeaderBtn = document.getElementById("waGalHeaderBtn");
+    waGalHeaderBtn.href = buildWhatsAppUrl(`Hello ${SITE_DATA.brand.name}`);
+    waGalHeaderBtn.textContent = `WhatsApp · ${SITE_DATA.brand.phoneDisplay}`;
+
+    document.getElementById("fWa").href = buildWhatsAppUrl(`Hello ${SITE_DATA.brand.name}`);
+    document.getElementById("fEmail").href = `mailto:${SITE_DATA.brand.email}`;
+    document.getElementById("fFb").href = SITE_DATA.brand.facebookUrl;
+    document.getElementById("fTt").href = SITE_DATA.brand.tiktokUrl;
+    document.getElementById("footerVehicleList").innerHTML = SITE_DATA.vehicles.map(v => `
+      <li><a href="plan-your-trip.html?vehicle=${encodeURIComponent(v.id)}">${v.category} · $${v.dayRateUSD}/day</a></li>
+    `).join("");
+
+    document.getElementById("photoOnlyGallery").innerHTML = (SITE_DATA.galleryPhotos || []).map(url => `
+      <div class="gallery-photo-only">
+        <img src="${url}" onerror="this.src=FALLBACK_IMG" alt="Sri Lanka Tour Photo" loading="lazy" />
+      </div>
+    `).join("");
+  </script>
+</body>
+</html>

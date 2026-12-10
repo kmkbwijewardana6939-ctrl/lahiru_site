@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plan Your Tour — LAHIRU TOURS AND TRAVELS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav-row">
+      <a href="index.html" class="brand">
+        <span class="brand-name">LAHIRU TOURS AND TRAVELS</span>
+        <span class="brand-tag">Your journey · Our priority</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="plan-your-trip.html" class="active-link">Plan Your Tour</a>
+        <a href="experiences.html">Experience</a>
+        <a href="destinations.html">Destination</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contacts</a>
+      </nav>
+
+      <div class="nav-actions">
+        <select id="planCurrencySelect" aria-label="Select Currency">
+          <option value="USD">USD ($)</option>
+          <option value="LKR">LKR (Rs)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="AUD">AUD (A$)</option>
+          <option value="INR">INR (₹)</option>
+        </select>
+        <a id="waPlanHeaderBtn" class="btn btn-wa" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <p class="eyebrow-dark">Plan Your Tour</p>
+      <h1>PLAN YOUR TRIP, SEE THE PRICE</h1>
+      <p class="section-sub">
+        Pick your own arrival, stops, days, and vehicle. Under 3 days per km (LKR) · 3+ days per day (USD) · -$7/day for free driver stay.
+      </p>
+
+      <div class="planner-page-layout">
+        <div class="planner-steps-col">
+          <!-- Step 1 -->
+          <section class="step-card">
+            <div class="step-head">
+              <div class="step-title-wrap">
+                <span class="step-num-badge">1</span>
+                <h3>Arrival &amp; Travellers</h3>
+              </div>
+              <button type="button" id="planLivePickupBtn" class="live-loc-btn">📍 Live Pick-up</button>
+            </div>
+
+            <div class="grid-2">
+              <label class="field" style="margin-bottom:0;">
+                <span>Pick-up from</span>
+                <select id="planStartLoc"></select>
+              </label>
+
+              <label class="field" style="margin-bottom:0;">
+                <span>Pick-up day</span>
+                <input type="date" id="planStartDate" />
+              </label>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:12px; flex-wrap:wrap;">
+              <small id="planLiveStatus" class="muted small"></small>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span style="font-size:0.84rem; font-weight:700;">Travellers</span>
+                <div class="stepper-box">
+                  <button type="button" id="guestsMinusBtn" class="stepper-btn">−</button>
+                  <span id="planGuestsVal" class="stepper-val">1</span>
+                  <button type="button" id="guestsPlusBtn" class="stepper-btn">+</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Step 2 -->
+          <section class="step-card">
+            <div class="step-head">
+              <div class="step-title-wrap">
+                <span class="step-num-badge">2</span>
+                <h3>Where Do You Want to Stay</h3>
+              </div>
+              <span class="step-note">Add places &amp; nights</span>
+            </div>
+
+            <div class="km-row" style="margin-bottom:8px;">
+              <select id="planStopSelect" class="grow"></select>
+              <button type="button" id="addStopBtn" class="btn btn-primary" style="padding:9px 14px;">+ Add</button>
+            </div>
+
+            <div class="quick-chips-row" id="quickPlacesChips"></div>
+            <div id="planStopsList" class="stops-tags"></div>
+
+            <div class="grid-2" style="margin-top:14px;">
+              <div class="field" style="margin-bottom:0;">
+                <div class="field-label-row">
+                  <span>Final drop-off / Drop</span>
+                  <button type="button" id="planLiveDropBtn" class="live-loc-btn">📍 Live Drop</button>
+                </div>
+                <select id="planEndLoc"></select>
+              </div>
+
+              <label class="field" style="margin-bottom:0;">
+                <span>Total Days</span>
+                <div class="stepper-box" style="width:max-content;">
+                  <button type="button" id="daysMinusBtn" class="stepper-btn">−</button>
+                  <span id="planDaysVal" class="stepper-val">1</span>
+                  <button type="button" id="daysPlusBtn" class="stepper-btn">+</button>
+                </div>
+              </label>
+            </div>
+          </section>
+
+          <!-- Step 3 -->
+          <section class="step-card">
+            <div class="step-head">
+              <div class="step-title-wrap">
+                <span class="step-num-badge">3</span>
+                <h3>Your Day-by-Day Plan</h3>
+              </div>
+              <span id="planDaysBadge" class="step-note">1 day · 0 nights</span>
+            </div>
+
+            <div id="dayByDayList" class="small muted"></div>
+
+            <div class="km-row" style="margin-top:12px;">
+              <label class="field grow">
+                <span>Total Route Distance (km)</span>
+                <input id="planTotalKm" type="number" min="0" placeholder="Enter or auto-calculate km" />
+              </label>
+              <button type="button" id="recalcPlanKmBtn" class="btn btn-light">Auto KM</button>
+            </div>
+
+            <label class="checkbox-field" style="margin-top:10px;">
+              <input type="checkbox" id="freeDriverStayChk" />
+              <span>Free driver accommodation provided (-$7/day on 3+ day tours)</span>
+            </label>
+          </section>
+
+          <!-- Step 4 -->
+          <section class="step-card">
+            <div class="step-head">
+              <div class="step-title-wrap">
+                <span class="step-num-badge">4</span>
+                <h3>Your Vehicle</h3>
+              </div>
+              <span id="selectedVehicleCaption" class="step-note">No vehicle selected yet</span>
+            </div>
+
+            <div id="vehicleVisualCards" class="vehicle-cards-grid"></div>
+          </section>
+        </div>
+
+        <!-- Sticky Dark Right Summary Panel -->
+        <aside class="planner-sidebar-sticky">
+          <div class="planner-summary-dark">
+            <div class="summary-top-bar">
+              <strong id="sideVehicleTitle">Select a vehicle</strong>
+              <span id="sideSummaryMeta">1d · 1 guest</span>
+            </div>
+
+            <div id="sideRoutePreview" class="summary-empty-box">
+              <p id="sideRouteText" style="font-size:0.84rem; font-weight:600;">Add your stops and pick a vehicle to see your route.</p>
+            </div>
+
+            <div class="summary-price-box">
+              <span style="font-size:0.74rem; color:rgba(255,255,255,0.75);">Estimated Tour Price</span>
+              <div id="planTotalPrice" class="summary-price-big">—</div>
+              <p id="planBillingMode" style="font-size:0.76rem; color:rgba(255,255,255,0.8);">Choose days &amp; vehicle</p>
+            </div>
+
+            <a id="planWaBookBtn" class="btn btn-wa full-btn" target="_blank" rel="noopener">Send Plan on WhatsApp</a>
+            <button type="button" id="clearPlanBtn" class="btn btn-secondary full-btn">Clear Selection</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-4col">
+      <div>
+        <div class="footer-brand">LAHIRU TOURS AND TRAVELS</div>
+        <p class="footer-tag">Your journey · Our priority</p>
+        <p class="muted-light small">
+          Private Sri Lanka tours and transfers with your own driver. Under 3 days per km (LKR), 3+ days per day (USD), and -$7 for free driver stay.
+        </p>
+        <p class="footer-script">Let's explore together</p>
+      </div>
+
+      <div>
+        <h4>EXPLORE</h4>
+        <ul class="footer-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="plan-your-trip.html">Plan Your Tour</a></li>
+          <li><a href="experiences.html">Experience</a></li>
+          <li><a href="destinations.html">Destination</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contacts</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>OUR VEHICLES</h4>
+        <ul id="footerVehicleList" class="footer-list small"></ul>
+      </div>
+
+      <div>
+        <h4>CONTACT US</h4>
+        <ul class="footer-list small">
+          <li><a href="tel:+94715590699">071 559 0699</a></li>
+          <li><a id="fWa" target="_blank" rel="noopener">wa.me/94715590699</a></li>
+          <li><a id="fEmail">lahirutoursandtravel@gmail.com</a></li>
+          <li><a id="fFb" target="_blank" rel="noopener">Facebook · Lahiru Tours And Travel</a></li>
+          <li><a id="fTt" target="_blank" rel="noopener">TikTok · @lahiru.tours8</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p class="muted-light small">© 2026 LAHIRU TOURS AND TRAVELS. Your journey · Our priority.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="calculator.js"></script>
+  <script src="assistant.js"></script>
+  <script>
+    const waPlanHeaderBtn = document.getElementById("waPlanHeaderBtn");
+    waPlanHeaderBtn.href = buildWhatsAppUrl(`Hello ${SITE_DATA.brand.name}, I would like to plan a tour.`);
+    waPlanHeaderBtn.textContent = `WhatsApp · ${SITE_DATA.brand.phoneDisplay}`;
+
+    document.getElementById("fWa").href = buildWhatsAppUrl(`Hello ${SITE_DATA.brand.name}`);
+    document.getElementById("fEmail").href = `mailto:${SITE_DATA.brand.email}`;
+    document.getElementById("fFb").href = SITE_DATA.brand.facebookUrl;
+    document.getElementById("fTt").href = SITE_DATA.brand.tiktokUrl;
+    document.getElementById("footerVehicleList").innerHTML = SITE_DATA.vehicles.map(v => `
+      <li><a href="plan-your-trip.html?vehicle=${encodeURIComponent(v.id)}">${v.category} · $${v.dayRateUSD}/day</a></li>
+    `).join("");
+
+    const planCurrencySelect = document.getElementById("planCurrencySelect");
+    const planStartLoc = document.getElementById("planStartLoc");
+    const planStartDate = document.getElementById("planStartDate");
+    const planEndLoc = document.getElementById("planEndLoc");
+    const planLivePickupBtn = document.getElementById("planLivePickupBtn");
+    const planLiveDropBtn = document.getElementById("planLiveDropBtn");
+    const planLiveStatus = document.getElementById("planLiveStatus");
+    const planStopSelect = document.getElementById("planStopSelect");
+    const addStopBtn = document.getElementById("addStopBtn");
+    const quickPlacesChips = document.getElementById("quickPlacesChips");
+    const planStopsList = document.getElementById("planStopsList");
+    const planTotalKm = document.getElementById("planTotalKm");
+    const recalcPlanKmBtn = document.getElementById("recalcPlanKmBtn");
+    const freeDriverStayChk = document.getElementById("freeDriverStayChk");
+
+    const guestsMinusBtn = document.getElementById("guestsMinusBtn");
+    const guestsPlusBtn = document.getElementById("guestsPlusBtn");
+    const planGuestsVal = document.getElementById("planGuestsVal");
+    const daysMinusBtn = document.getElementById("daysMinusBtn");
+    const daysPlusBtn = document.getElementById("daysPlusBtn");
+    const planDaysVal = document.getElementById("planDaysVal");
+    const planDaysBadge = document.getElementById("planDaysBadge");
+    const dayByDayList = document.getElementById("dayByDayList");
+    const vehicleVisualCards = document.getElementById("vehicleVisualCards");
+    const selectedVehicleCaption = document.getElementById("selectedVehicleCaption");
+
+    const sideVehicleTitle = document.getElementById("sideVehicleTitle");
+    const sideSummaryMeta = document.getElementById("sideSummaryMeta");
+    const sideRouteText = document.getElementById("sideRouteText");
+    const planBillingMode = document.getElementById("planBillingMode");
+    const planTotalPrice = document.getElementById("planTotalPrice");
+    const planWaBookBtn = document.getElementById("planWaBookBtn");
+    const clearPlanBtn = document.getElementById("clearPlanBtn");
+
+    // Start clean/unselected unless user came from a specific vehicle or destination link
+    let daysCount = 1;
+    let guestsCount = 1;
+    let selectedVehicleId = "";
+    let stops = [];
+
+    const QUICK_PLACES = ["Sigiriya", "Kandy", "Nuwara Eliya", "Ella", "Yala National Park", "Mirissa", "Galle"];
+
+    function initPlanControls() {
+      const opts = `<option value="">— Select place —</option>` +
+        SITE_DATA.locations.map(l => `<option value="${l.name}">${l.name}</option>`).join("");
+      planStartLoc.innerHTML = opts;
+      planEndLoc.innerHTML = opts;
+      planStopSelect.innerHTML = opts;
+
+      planStartLoc.value = "";
+      planEndLoc.value = "";
+      planStopSelect.value = "";
+      planTotalKm.value = "";
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("vehicle") && SITE_DATA.vehicles.some(v => v.id === params.get("vehicle"))) {
+        selectedVehicleId = params.get("vehicle");
+      }
+      if (params.get("to") && SITE_DATA.locations.some(l => l.name === params.get("to"))) {
+        stops = [params.get("to")];
+      }
+
+      quickPlacesChips.innerHTML = QUICK_PLACES.map(p => `
+        <button type="button" class="quick-place-chip" data-place="${p}">+ ${p}</button>
+      `).join("");
+
+      quickPlacesChips.querySelectorAll(".quick-place-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          stops.push(btn.dataset.place);
+          renderStops();
+          syncAutoKm();
+          renderPlan();
+        });
+      });
+    }
+
+    function computeRouteKm() {
+      const chain = [planStartLoc.value, ...stops, planEndLoc.value].filter(Boolean);
+      if (chain.length < 2) return 0;
+      let sum = 0;
+      for (let i = 0; i < chain.length - 1; i++) {
+        sum += estimateDistanceBetweenLocations(chain[i], chain[i + 1]);
+      }
+      return sum;
+    }
+
+    function syncAutoKm() {
+      const km = computeRouteKm();
+      if (km > 0) planTotalKm.value = km;
+    }
+
+    function renderStops() {
+      planStopsList.innerHTML = stops.length
+        ? stops.map((s, i) => `
+            <span class="stop-pill">
+              ${s}
+              <button type="button" data-idx="${i}" aria-label="Remove place">×</button>
+            </span>
+          `).join("")
+        : `<span class="muted small">No stops added yet — choose or click a place to add.</span>`;
+
+      planStopsList.querySelectorAll("button[data-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          stops.splice(Number(btn.dataset.idx), 1);
+          renderStops();
+          syncAutoKm();
+          renderPlan();
+        });
+      });
+    }
+
+    function renderVehicleCards() {
+      const curr = planCurrencySelect.value;
+      vehicleVisualCards.innerHTML = SITE_DATA.vehicles.map(v => {
+        const isSel = v.id === selectedVehicleId;
+        return `
+          <button type="button" class="vehicle-pick-card ${isSel ? "selected" : ""}" data-vid="${v.id}">
+            <span class="vehicle-check-badge">✓</span>
+            <img src="${v.image}" onerror="this.src=FALLBACK_IMG" alt="${v.category}" loading="lazy" />
+            <div class="vehicle-pick-name">${v.category}</div>
+            <div class="vehicle-pick-rate">${formatMoneyFromUSD(v.dayRateUSD, curr)}/day · ${v.kmRateLKR} LKR/km</div>
+          </button>
+        `;
+      }).join("");
+
+      vehicleVisualCards.querySelectorAll(".vehicle-pick-card").forEach(card => {
+        card.addEventListener("click", () => {
+          selectedVehicleId = card.dataset.vid;
+          renderVehicleCards();
+          renderPlan();
+        });
+      });
+    }
+
+    function renderPlan() {
+      const curr = planCurrencySelect.value;
+      planGuestsVal.textContent = guestsCount;
+      planDaysVal.textContent = daysCount;
+      planDaysBadge.textContent = `${daysCount} day(s) · ${Math.max(0, daysCount - 1)} night(s)`;
+
+      const chain = [planStartLoc.value, ...stops, planEndLoc.value].filter(Boolean);
+
+      dayByDayList.innerHTML = stops.length
+        ? Array.from({ length: daysCount }, (_, idx) => {
+            const stopName = stops[idx] || stops[stops.length - 1];
+            return `<div style="padding:4px 0; border-bottom:1px dashed var(--border);"><strong>Day ${idx + 1}:</strong> ${stopName}</div>`;
+          }).join("")
+        : `<div class="muted small">Add places in Step 2 to build your day-by-day schedule.</div>`;
+
+      sideSummaryMeta.textContent = `${daysCount}d · ${guestsCount} guest(s)`;
+      sideRouteText.textContent = chain.length
+        ? `${chain.join(" → ")}${Number(planTotalKm.value || 0) > 0 ? ` (~${Number(planTotalKm.value)} km)` : ""}`
+        : "No route selected yet.";
+
+      if (!selectedVehicleId) {
+        selectedVehicleCaption.textContent = "Select a vehicle card below";
+        sideVehicleTitle.textContent = "No vehicle selected";
+        planTotalPrice.textContent = "—";
+        planBillingMode.textContent = "Choose a vehicle & distance/days";
+      } else {
+        const quote = calculateTripQuote({
+          vehicleId: selectedVehicleId,
+          days: daysCount,
+          totalKm: Number(planTotalKm.value || 0),
+          freeDriverStay: freeDriverStayChk.checked
+        });
+        selectedVehicleCaption.textContent = `${quote.vehicle.category} (${quote.vehicle.models.join(", ")})`;
+        sideVehicleTitle.textContent = quote.vehicle.category;
+        planTotalPrice.textContent = formatMoneyFromUSD(quote.totalUSD, curr);
+        planBillingMode.textContent = quote.billingMode;
+      }
+
+      const vObj = SITE_DATA.vehicles.find(v => v.id === selectedVehicleId);
+      planWaBookBtn.href = buildWhatsAppUrl(
+        `Hello ${SITE_DATA.brand.name}, Custom Tour Plan:\n` +
+        `Pick-up: ${planStartLoc.value || "Not selected"}${planStartDate.value ? ` (${planStartDate.value})` : ""}\n` +
+        `Drop-off: ${planEndLoc.value || "Not selected"}\n` +
+        `Stops: ${stops.length ? stops.join(" → ") : "None yet"}\n` +
+        `Days: ${daysCount} | Travellers: ${guestsCount}\n` +
+        `Vehicle: ${vObj ? vObj.category : "Not selected yet"}\n` +
+        `Distance: ${planTotalKm.value || 0} km\n` +
+        `Free Driver Stay: ${freeDriverStayChk.checked ? "Yes (-$7/day on 3+ days)" : "No"}\n` +
+        `Estimated Price: ${planTotalPrice.textContent}`
+      );
+    }
+
+    clearPlanBtn.addEventListener("click", () => {
+      daysCount = 1;
+      guestsCount = 1;
+      selectedVehicleId = "";
+      stops = [];
+      planStartLoc.value = "";
+      planEndLoc.value = "";
+      planStopSelect.value = "";
+      planStartDate.value = "";
+      planTotalKm.value = "";
+      freeDriverStayChk.checked = false;
+      planLiveStatus.textContent = "";
+      renderStops();
+      renderVehicleCards();
+      renderPlan();
+    });
+
+    guestsMinusBtn.addEventListener("click", () => { guestsCount = Math.max(1, guestsCount - 1); renderPlan(); });
+    guestsPlusBtn.addEventListener("click", () => { guestsCount = Math.min(30, guestsCount + 1); renderPlan(); });
+    daysMinusBtn.addEventListener("click", () => { daysCount = Math.max(1, daysCount - 1); renderPlan(); });
+    daysPlusBtn.addEventListener("click", () => { daysCount = Math.min(60, daysCount + 1); renderPlan(); });
+
+    addStopBtn.addEventListener("click", () => {
+      if (planStopSelect.value) {
+        stops.push(planStopSelect.value);
+        renderStops();
+        syncAutoKm();
+        renderPlan();
+      }
+    });
+
+    planLivePickupBtn.addEventListener("click", () => {
+      planLiveStatus.textContent = "Detecting live pick-up location...";
+      detectLiveLocation(
+        loc => { planStartLoc.value = loc.name; planLiveStatus.textContent = `Live pick-up: ${loc.name}`; syncAutoKm(); renderPlan(); },
+        msg => { planLiveStatus.textContent = msg; }
+      );
+    });
+
+    planLiveDropBtn.addEventListener("click", () => {
+      planLiveStatus.textContent = "Detecting live drop location...";
+      detectLiveLocation(
+        loc => { planEndLoc.value = loc.name; planLiveStatus.textContent = `Live drop: ${loc.name}`; syncAutoKm(); renderPlan(); },
+        msg => { planLiveStatus.textContent = msg; }
+      );
+    });
+
+    [planStartLoc, planEndLoc].forEach(el => {
+      el.addEventListener("change", () => { syncAutoKm(); renderPlan(); });
+    });
+    recalcPlanKmBtn.addEventListener("click", () => { syncAutoKm(); renderPlan(); });
+
+    [planCurrencySelect, planStartDate, planTotalKm, freeDriverStayChk].forEach(el => {
+      el.addEventListener("input", () => { renderVehicleCards(); renderPlan(); });
+      el.addEventListener("change", () => { renderVehicleCards(); renderPlan(); });
+    });
+
+    initPlanControls();
+    renderStops();
+    syncAutoKm();
+    renderVehicleCards();
+    renderPlan();
+  </script>
+</body>
+</html>

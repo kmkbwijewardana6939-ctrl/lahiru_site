@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Trip Planner — LAHIRU TOURS AND TRAVELS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav-row">
+      <a href="index.html" class="brand">
+        <span class="brand-name">LAHIRU TOURS AND TRAVELS</span>
+        <span class="brand-tag">Your journey · Our priority</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="plan-your-trip.html">Plan Your Tour</a>
+        <a href="experiences.html">Experience</a>
+        <a href="destinations.html">Destination</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html" class="active-link">Contacts</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a id="waContactHeaderBtn" class="btn btn-wa" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <p class="eyebrow-dark">Contact &amp; Plan Your Sri Lanka Trip</p>
+      <h1>GET IN TOUCH</h1>
+      <p class="section-sub">
+        Tell us a little about your trip and we'll reply on WhatsApp or email with the vehicle, route, and final price.
+      </p>
+
+      <div class="contact-layout-grid">
+        <!-- Left: TRIP PLANNER Card -->
+        <form id="tripPlannerForm" class="trip-planner-card">
+          <h2 class="trip-planner-heading">TRIP PLANNER</h2>
+
+          <div class="grid-2">
+            <label class="field">
+              <span>Your name *</span>
+              <input type="text" id="tpName" required placeholder="Full name" />
+            </label>
+            <label class="field">
+              <span>Country</span>
+              <input type="text" id="tpCountry" placeholder="e.g. Sri Lanka, UK, Germany" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Email *</span>
+            <input type="email" id="tpEmail" required placeholder="you@example.com" />
+          </label>
+
+          <label class="field">
+            <span>WhatsApp number (optional)</span>
+            <input type="tel" id="tpWhatsapp" placeholder="+94 71 ..." />
+          </label>
+
+          <label class="field">
+            <span>Pick-up / Arrival place</span>
+            <select id="tpArrivalPlace"></select>
+          </label>
+
+          <div class="grid-3">
+            <label class="field">
+              <span>Arrival date</span>
+              <input type="date" id="tpArrivalDate" />
+            </label>
+            <label class="field">
+              <span>Days</span>
+              <input type="number" id="tpDays" min="1" max="60" value="7" />
+            </label>
+            <label class="field">
+              <span>Travellers</span>
+              <input type="number" id="tpTravellers" min="1" max="30" value="2" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Vehicle preference</span>
+            <select id="tpVehiclePref">
+              <option value="Not sure yet — please suggest">Not sure yet — please suggest</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Itinerary &amp; stay</span>
+            <select id="tpStayPref">
+              <option value="Custom route / driver & vehicle">Custom route / driver &amp; vehicle</option>
+              <option value="One-way transfer / airport drop">One-way transfer / airport drop</option>
+              <option value="Full round tour with stops">Full round tour with stops</option>
+            </select>
+          </label>
+
+          <div class="field">
+            <span>What do you love?</span>
+            <div class="interest-pills-wrap" id="interestPills">
+              <button type="button" class="interest-pill-btn" data-val="Culture">Culture</button>
+              <button type="button" class="interest-pill-btn" data-val="Beaches">Beaches</button>
+              <button type="button" class="interest-pill-btn" data-val="Wildlife">Wildlife</button>
+              <button type="button" class="interest-pill-btn" data-val="Hiking">Hiking</button>
+              <button type="button" class="interest-pill-btn" data-val="Surfing">Surfing</button>
+              <button type="button" class="interest-pill-btn" data-val="Food">Food</button>
+              <button type="button" class="interest-pill-btn" data-val="Photography">Photography</button>
+              <button type="button" class="interest-pill-btn" data-val="Honeymoon">Honeymoon</button>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>Anything else?</span>
+            <textarea id="tpNotes" rows="4" placeholder="Budget, special stops, pace, or special occasions..."></textarea>
+          </label>
+
+          <div class="grid-2" style="margin-top: 8px;">
+            <button type="submit" id="sendWaBtn" class="btn btn-wa">Send via WhatsApp</button>
+            <button type="button" id="sendEmailBtn" class="btn btn-primary">Send by email</button>
+          </div>
+        </form>
+
+        <!-- Right: Direct Contact Cards + Mini Message + Want a Price First -->
+        <div class="contact-right-stack">
+          <a href="tel:+94715590699" class="channel-tile">
+            <span class="channel-icon-box" style="background:#1d4ed8;">📞</span>
+            <span>
+              <span class="channel-label">CALL US</span>
+              <span class="channel-val">071 559 0699</span>
+            </span>
+          </a>
+
+          <a id="sideWaTile" target="_blank" rel="noopener" class="channel-tile">
+            <span class="channel-icon-box" style="background:#16a34a;">💬</span>
+            <span>
+              <span class="channel-label">CHAT ON WHATSAPP</span>
+              <span class="channel-val">wa.me/94715590699</span>
+            </span>
+          </a>
+
+          <a id="sideEmailTile" class="channel-tile">
+            <span class="channel-icon-box" style="background:#0f2942;">✉️</span>
+            <span>
+              <span class="channel-label">EMAIL US</span>
+              <span class="channel-val">lahirutoursandtravel@gmail.com</span>
+            </span>
+          </a>
+
+          <a id="sideFbTile" target="_blank" rel="noopener" class="channel-tile">
+            <span class="channel-icon-box" style="background:#2563eb;">f</span>
+            <span>
+              <span class="channel-label">FOLLOW US ON FACEBOOK</span>
+              <span class="channel-val">Lahiru Tours And Travel</span>
+            </span>
+          </a>
+
+          <a id="sideTtTile" target="_blank" rel="noopener" class="channel-tile">
+            <span class="channel-icon-box" style="background:#111827;">♪</span>
+            <span>
+              <span class="channel-label">FOLLOW US ON TIKTOK</span>
+              <span class="channel-val">@lahiru.tours8</span>
+            </span>
+          </a>
+
+          <form id="quickMsgForm" class="mini-msg-card">
+            <h3 style="font-size:0.9rem; margin-bottom:10px;">✉ Send us a message</h3>
+            <label class="field" style="margin-bottom:8px;">
+              <span>Your name</span>
+              <input type="text" id="qmName" required placeholder="Your name" />
+            </label>
+            <label class="field" style="margin-bottom:8px;">
+              <span>Email</span>
+              <input type="email" id="qmEmail" placeholder="you@example.com" />
+            </label>
+            <label class="field" style="margin-bottom:8px;">
+              <span>Phone / WhatsApp (optional)</span>
+              <input type="tel" id="qmPhone" placeholder="+94 ..." />
+            </label>
+            <label class="field" style="margin-bottom:10px;">
+              <span>Message</span>
+              <textarea id="qmMsg" rows="3" placeholder="Tell us when you want to go, dates, and route..."></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary full-btn" style="margin-top:0;">✉ Send message</button>
+          </form>
+
+          <div class="want-price-callout">
+            <strong style="font-size:0.86rem; color:#f6c445;">WANT A PRICE FIRST?</strong>
+            <p>Plan your trip day by day and see the price straight away before you send an inquiry.</p>
+            <a href="plan-your-trip.html" class="btn btn-amber btn-small" style="margin-top:0;">Plan my tour →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-4col">
+      <div>
+        <div class="footer-brand">LAHIRU TOURS AND TRAVELS</div>
+        <p class="footer-tag">Your journey · Our priority</p>
+        <p class="muted-light small">
+          Private Sri Lanka tours and transfers with your own driver. Under 3 days per km (LKR), 3+ days per day (USD), and -$7 for free driver stay.
+        </p>
+        <p class="footer-script">Let's explore together</p>
+      </div>
+
+      <div>
+        <h4>EXPLORE</h4>
+        <ul class="footer-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="plan-your-trip.html">Plan Your Tour</a></li>
+          <li><a href="experiences.html">Experience</a></li>
+          <li><a href="destinations.html">Destination</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contacts</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>OUR VEHICLES</h4>
+        <ul id="footerVehicleList" class="footer-list small"></ul>
+      </div>
+
+      <div>
+        <h4>CONTACT US</h4>
+        <ul class="footer-list small">
+          <li><a href="tel:+94715590699">071 559 0699</a></li>
+          <li><a id="fWa" target="_blank" rel="noopener">wa.me/94715590699</a></li>
+          <li><a id="fEmail">lahirutoursandtravel@gmail.com</a></li>
+          <li><a id="fFb" target="_blank" rel="noopener">Facebook · Lahiru Tours And Travel</a></li>
+          <li><a id="fTt" target="_blank" rel="noopener">TikTok · @lahiru.tours8</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p class="muted-light small">© 2026 LAHIRU TOURS AND TRAVELS. Your journey · Our priority.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="calculator.js"></script>
+  <script src="assistant.js"></script>
+  <script>
+    const waContactHeaderBtn = document.getElementById("waContactHeaderBtn");
+    waContactHeaderBtn.href = buildWhatsAppUrl(`Hello ${SITE_DATA.brand.name}`);
+    waContactHeaderBtn.textContent = `WhatsApp · ${SITE_DATA.brand.phoneDisplay}`;
+
+    document.getElementById("fWa").href = buildWhatsAppUrl(`Hello ${SITE_DATA.brand.name}`);
+    document.getElementById("fEmail").href = `mailto:${SITE_DATA.brand.email}`;
+    document.getElementById("fFb").href = SITE_DATA.brand.facebookUrl;
+    document.getElementById("fTt").href = SITE_DATA.brand.tiktokUrl;
+    document.getElementById("footerVehicleList").innerHTML = SITE_DATA.vehicles.map(v => `
+      <li><a href="plan-your-trip.html?vehicle=${encodeURIComponent(v.id)}">${v.category} · $${v.dayRateUSD}/day</a></li>
+    `).join("");
+
+    document.getElementById("sideWaTile").href = buildWhatsAppUrl(`Hello ${SITE_DATA.brand.name}`);
+    document.getElementById("sideEmailTile").href = `mailto:${SITE_DATA.brand.email}`;
+    document.getElementById("sideFbTile").href = SITE_DATA.brand.facebookUrl;
+    document.getElementById("sideTtTile").href = SITE_DATA.brand.tiktokUrl;
+
+    const tpArrivalPlace = document.getElementById("tpArrivalPlace");
+    tpArrivalPlace.innerHTML = SITE_DATA.locations.map(l => `<option value="${l.name}">${l.name}</option>`).join("");
+    tpArrivalPlace.value = "Colombo Airport (BIA)";
+
+    const tpVehiclePref = document.getElementById("tpVehiclePref");
+    tpVehiclePref.innerHTML += SITE_DATA.vehicles.map(v => `<option value="${v.category}">${v.category} (${v.models.join(", ")})</option>`).join("");
+
+    const selectedInterests = new Set();
+    document.getElementById("interestPills").addEventListener("click", e => {
+      const btn = e.target.closest(".interest-pill-btn");
+      if (!btn) return;
+      const val = btn.dataset.val;
+      if (selectedInterests.has(val)) {
+        selectedInterests.delete(val);
+        btn.classList.remove("active");
+      } else {
+        selectedInterests.add(val);
+        btn.classList.add("active");
+      }
+    });
+
+    function buildTripPlannerSummary() {
+      const name = document.getElementById("tpName").value.trim() || "Guest";
+      const country = document.getElementById("tpCountry").value.trim() || "N/A";
+      const email = document.getElementById("tpEmail").value.trim() || "N/A";
+      const wa = document.getElementById("tpWhatsapp").value.trim() || "N/A";
+      const arrival = tpArrivalPlace.value;
+      const date = document.getElementById("tpArrivalDate").value || "Flexible";
+      const days = document.getElementById("tpDays").value || "7";
+      const travellers = document.getElementById("tpTravellers").value || "2";
+      const vehicle = tpVehiclePref.value;
+      const stay = document.getElementById("tpStayPref").value;
+      const interests = Array.from(selectedInterests).join(", ") || "General";
+      const notes = document.getElementById("tpNotes").value.trim() || "None";
+
+      return (
+        `Hello ${SITE_DATA.brand.name}, Trip Planner Inquiry:\n` +
+        `Name: ${name} (${country})\nEmail: ${email}\nWhatsApp: ${wa}\n` +
+        `Pick-up: ${arrival} | Date: ${date} | Days: ${days} | Travellers: ${travellers}\n` +
+        `Vehicle: ${vehicle}\nStay/Route: ${stay}\nInterests: ${interests}\nNotes: ${notes}`
+      );
+    }
+
+    document.getElementById("tripPlannerForm").addEventListener("submit", e => {
+      e.preventDefault();
+      window.open(buildWhatsAppUrl(buildTripPlannerSummary()), "_blank", "noopener");
+    });
+
+    document.getElementById("sendEmailBtn").addEventListener("click", () => {
+      const subject = encodeURIComponent(`Trip Planner Inquiry - ${SITE_DATA.brand.name}`);
+      const body = encodeURIComponent(buildTripPlannerSummary());
+      window.location.href = `mailto:${SITE_DATA.brand.email}?subject=${subject}&body=${body}`;
+    });
+
+    document.getElementById("quickMsgForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("qmName").value.trim();
+      const email = document.getElementById("qmEmail").value.trim();
+      const phone = document.getElementById("qmPhone").value.trim();
+      const msg = document.getElementById("qmMsg").value.trim();
+      const text =
+        `Hello ${SITE_DATA.brand.name}, Quick Message:\n` +
+        `Name: ${name}\nEmail: ${email || "N/A"}\nPhone: ${phone || "N/A"}\nMessage: ${msg || "N/A"}`;
+      window.open(buildWhatsAppUrl(text), "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
