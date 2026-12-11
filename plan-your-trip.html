@@ -375,6 +375,20 @@
       color: var(--navy);
       margin-top: 6px;
     }
+    .summary-advance-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(246, 196, 69, 0.14);
+      border: 1px solid rgba(246, 196, 69, 0.35);
+      font-size: 0.8rem;
+      line-height: 1.45;
+    }
+    .summary-advance-box strong {
+      color: var(--gold);
+      display: block;
+      margin-bottom: 2px;
+    }
     .booking-info-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -447,16 +461,16 @@
           <span>Any places, any order, any number of nights</span>
         </div>
         <div class="plan-perk-card">
-          <strong>Rough price up front</strong>
-          <span>For the whole vehicle, final price on WhatsApp</span>
+          <strong>50% to driver before start</strong>
+          <span>Hand 50% of the trip price to the driver before starting</span>
         </div>
         <div class="plan-perk-card">
           <strong>No hidden charges</strong>
           <span>Under 3d per km (LKR) · 3+d per day (USD)</span>
         </div>
         <div class="plan-perk-card">
-          <strong>With dried accommodation</strong>
-          <span>Tick with dried accommodation to reduce tour price</span>
+          <strong>With driver</strong>
+          <span>Tick with driver to adjust tour price</span>
         </div>
       </div>
 
@@ -511,7 +525,7 @@
 
             <div class="grid-2">
               <label class="field">
-                <span>Add a place to stay</span>
+                <span>Select a place to stay</span>
                 <select id="stopSelect"></select>
               </label>
 
@@ -563,8 +577,8 @@
 
               <div class="field" style="justify-content:flex-end;">
                 <label class="checkbox-field">
-                  <input id="withDriedAccommodation" type="checkbox" />
-                  <span><strong>With dried accommodation</strong> — deducts $7/day on 3+ day tours</span>
+                  <input id="withDriverOption" type="checkbox" />
+                  <span><strong>With driver</strong> — deducts $7/day on 3+ day tours</span>
                 </label>
               </div>
             </div>
@@ -611,7 +625,12 @@
               <span class="small muted-light">Rough Trip Price</span>
               <div id="sumPrice" class="summary-price-big">—</div>
               <p id="sumBreakdown" class="small muted-light">Under 3 days per km (LKR) · 3+ days per day (USD)</p>
-              <p id="sumAccomDiscountNote" class="small" style="color:var(--gold); margin-top:4px;"></p>
+              <p id="sumDriverNote" class="small" style="color:var(--gold); margin-top:4px;"></p>
+
+              <div class="summary-advance-box">
+                <strong>Before Trip Starts: 50% to Driver</strong>
+                <span id="sumHalfToDriver">Hand 50% of the total trip price directly to the driver before starting the trip.</span>
+              </div>
             </div>
 
             <a id="waPlannerBtn" class="btn btn-wa full-btn" target="_blank" rel="noopener">
@@ -619,7 +638,7 @@
             </a>
 
             <p class="small muted-light" style="margin-top:10px; text-align:center;">
-              Covers the vehicle, driver, fuel, tolls &amp; parking. With dried accommodation reduces tour price.
+              50% must be handed to the driver before starting the trip. Balance 50% later as agreed.
             </p>
           </div>
         </aside>
@@ -635,8 +654,8 @@
             <p class="card-desc">Use the planner or message us on WhatsApp. No sign-up.</p>
           </div>
           <div class="card">
-            <h3>2. Get your final price</h3>
-            <p class="card-desc">We check the route and dates and reply with the confirmed price.</p>
+            <h3>2. 50% to driver before start</h3>
+            <p class="card-desc">Hand 50% of the trip price to the driver before starting the trip.</p>
           </div>
           <div class="card">
             <h3>3. Meet your driver</h3>
@@ -644,7 +663,7 @@
           </div>
           <div class="card">
             <h3>4. Flexible &amp; clear</h3>
-            <p class="card-desc">Under 3d per km (LKR), 3+d per day (USD), and with dried accommodation discount.</p>
+            <p class="card-desc">Under 3d per km (LKR), 3+d per day (USD), and with driver option.</p>
           </div>
         </div>
 
@@ -652,9 +671,9 @@
           <div class="booking-info-card cream">
             <h3>PAYMENT</h3>
             <ul>
-              <li>• Under 3 days billed per km in LKR</li>
-              <li>• 3+ days billed per day in USD</li>
-              <li>• With dried accommodation reduces tour price</li>
+              <li>• 50% of the trip price must be handed to the driver before the trip starts</li>
+              <li>• Under 3 days billed per km in LKR · 3+ days billed per day in USD</li>
+              <li>• With driver option adjusts tour price</li>
               <li>• Prices are for the whole vehicle, not per person</li>
             </ul>
           </div>
@@ -766,8 +785,130 @@
 
     const VEHICLES_LIST = getVehiclesWithRates();
 
-    /* SIGHTS ON THE WAY for every stay location */
+    const ALL_SL_STAY_LOCATIONS = [
+      "Adam's Peak (Nallathanniya)",
+      "Ahangama",
+      "Ahungalla",
+      "Aluthgama",
+      "Ambalangoda",
+      "Ampara",
+      "Anuradhapura",
+      "Arugam Bay",
+      "Avissawella",
+      "Badulla",
+      "Balangoda",
+      "Balapitiya",
+      "Bandarawela",
+      "Batticaloa",
+      "Belihuloya",
+      "Bentota",
+      "Beruwala",
+      "Bibile",
+      "Bundala",
+      "Chilaw",
+      "Colombo",
+      "Dambulla",
+      "Dehiwala",
+      "Delft Island",
+      "Deniyaya",
+      "Dickwella",
+      "Digana",
+      "Diyaluma",
+      "Dodanduwa",
+      "Ella",
+      "Embilipitiya",
+      "Galle",
+      "Gampaha",
+      "Gampola",
+      "Habarana",
+      "Hambantota",
+      "Haputale",
+      "Hatton",
+      "Hikkaduwa",
+      "Horton Plains",
+      "Induruwa",
+      "Inginiyagala",
+      "Jaffna",
+      "Kalpitiya",
+      "Kalutara",
+      "Kandy",
+      "Katunayake",
+      "Kegalle",
+      "Kilinochchi",
+      "Kitulgala",
+      "Koggala",
+      "Kosgoda",
+      "Kottawa",
+      "Kumana",
+      "Kurunegala",
+      "Mahiyanganaya",
+      "Mannar",
+      "Marawila",
+      "Matale",
+      "Matara",
+      "Mawanella",
+      "Mihintale",
+      "Minneriya",
+      "Mirissa",
+      "Monaragala",
+      "Mount Lavinia",
+      "Mullaitivu",
+      "Negombo",
+      "Nilaveli",
+      "Nugegoda",
+      "Nuwara Eliya",
+      "Ohiya",
+      "Passikudah",
+      "Pelmadulla",
+      "Peradeniya",
+      "Pidurangala",
+      "Pinnawala",
+      "Point Pedro",
+      "Polonnaruwa",
+      "Pottuvil",
+      "Puttalam",
+      "Ratnapura",
+      "Rekawa",
+      "Riverston",
+      "Sigiriya",
+      "Sinharaja",
+      "Talalla",
+      "Tangalle",
+      "Thalpe",
+      "Tissamaharama",
+      "Trincomalee",
+      "Udawalawe",
+      "Unawatuna",
+      "Uppuveli",
+      "Vavuniya",
+      "Wadduwa",
+      "Waikkal",
+      "Weligama",
+      "Wellawaya",
+      "Wilpattu",
+      "Yala",
+      "Yala National Park"
+    ];
+
+    const MERGED_STAY_LOCATIONS = Array.from(new Set([
+      ...ALL_SL_STAY_LOCATIONS,
+      ...((SITE_DATA && Array.isArray(SITE_DATA.locations)) ? SITE_DATA.locations.map(l => l.name) : [])
+    ])).sort((a, b) => a.localeCompare(b));
+
     const SIGHTS_ON_THE_WAY = {
+      "Ahangama": [
+        { name: "Kabalana Surf Point", km: 2 },
+        { name: "Weligama Bay", km: 6 },
+        { name: "Midigama", km: 3 },
+        { name: "Koggala Lake", km: 8 },
+        { name: "Galle Fort", km: 18 }
+      ],
+      "Ahungalla": [
+        { name: "Kosgoda Turtle Hatchery", km: 6 },
+        { name: "Balapitiya Madu River", km: 8 },
+        { name: "Bentota", km: 12 },
+        { name: "Ambalangoda Mask Museum", km: 9 }
+      ],
       "Sigiriya": [
         { name: "Pidurangala Rock", km: 3 },
         { name: "Habarana", km: 12 },
@@ -810,6 +951,12 @@
         { name: "Bundala National Park", km: 28 },
         { name: "Tissamaharama", km: 22 },
         { name: "Kirinda Temple", km: 12 }
+      ],
+      "Yala National Park": [
+        { name: "Palatupana Entrance", km: 6 },
+        { name: "Sithulpawwa Rock Temple", km: 18 },
+        { name: "Kirinda Temple", km: 12 },
+        { name: "Tissamaharama", km: 22 }
       ],
       "Mirissa": [
         { name: "Coconut Tree Hill", km: 2 },
@@ -917,9 +1064,9 @@
       if (SIGHTS_ON_THE_WAY[base]) return SIGHTS_ON_THE_WAY[base];
       return [
         { name: `${base} Viewpoint`, km: 4 },
-        { name: `${base} Local Market`, km: 3 },
-        { name: `${base} Heritage Spot`, km: 8 },
-        { name: `${base} Nature Trail`, km: 14 }
+        { name: `${base} Local Spot`, km: 3 },
+        { name: `${base} Scenic Trail`, km: 9 },
+        { name: `Nearby ${base} Stop`, km: 15 }
       ];
     }
 
@@ -952,7 +1099,7 @@
     const noDropOffCheck = document.getElementById("noDropOffCheck");
     const kmInput = document.getElementById("kmInput");
     const recalcRouteBtn = document.getElementById("recalcRouteBtn");
-    const withDriedAccommodation = document.getElementById("withDriedAccommodation");
+    const withDriverOption = document.getElementById("withDriverOption");
     const dayPlanSummaryBadge = document.getElementById("dayPlanSummaryBadge");
     const dayByDayPlanList = document.getElementById("dayByDayPlanList");
     const vehicleCardsGrid = document.getElementById("vehicleCardsGrid");
@@ -962,7 +1109,8 @@
     const sumStopsText = document.getElementById("sumStopsText");
     const sumPrice = document.getElementById("sumPrice");
     const sumBreakdown = document.getElementById("sumBreakdown");
-    const sumAccomDiscountNote = document.getElementById("sumAccomDiscountNote");
+    const sumDriverNote = document.getElementById("sumDriverNote");
+    const sumHalfToDriver = document.getElementById("sumHalfToDriver");
     const waPlannerBtn = document.getElementById("waPlannerBtn");
 
     const todayStr = new Date().toISOString().slice(0, 10);
@@ -1001,7 +1149,9 @@
       { name: "Anuradhapura, Sri Lanka", sub: "North Central Province", coords: [8.3114, 80.4037] },
       { name: "Polonnaruwa, Sri Lanka", sub: "North Central Province", coords: [7.9403, 81.0188] },
       { name: "Jaffna, Sri Lanka", sub: "Northern Province", coords: [9.6615, 80.0255] },
-      { name: "Kitulgala, Sri Lanka", sub: "Kegalle District, Sabaragamuwa Province", coords: [6.9896, 80.4150] }
+      { name: "Kitulgala, Sri Lanka", sub: "Kegalle District, Sabaragamuwa Province", coords: [6.9896, 80.4150] },
+      { name: "Ahangama, Sri Lanka", sub: "Galle District, Southern Province", coords: [5.9739, 80.3679] },
+      { name: "Ahungalla, Sri Lanka", sub: "Galle District, Southern Province", coords: [6.3119, 80.0369] }
     ];
 
     if (typeof SITE_DATA !== "undefined" && Array.isArray(SITE_DATA.mapPlaces)) {
@@ -1226,7 +1376,7 @@
     attachLocationSearch({ inputEl: endLoc, menuEl: endLocMenu, clearBtnEl: clearEndLocBtn, role: "end" });
 
     stopSelect.innerHTML = `<option value="">— Select a place to stay —</option>` +
-      SITE_DATA.locations.map(loc => `<option value="${loc.name}">${loc.name}</option>`).join("");
+      MERGED_STAY_LOCATIONS.map(loc => `<option value="${loc}">${loc}</option>`).join("");
 
     const QUICK_STOPS = ["Kandy", "Nuwara Eliya", "Ella", "Yala National Park", "Mirissa", "Galle"];
     quickStopChips.innerHTML =
@@ -1457,7 +1607,7 @@
       renderPlanner();
     }
 
-    function computeVehicleEstimate(v, days, km, driedAccom) {
+    function computeVehicleEstimate(v, days, km, withDriver) {
       const safeDays = Math.max(1, Number(days || 1));
       const safeKm = Math.max(0, Number(km || 0));
       const lkrPerUsd = SITE_DATA.currencyRatesFromUSD.LKR || 300;
@@ -1471,12 +1621,12 @@
         };
       }
 
-      const discountPerDay = driedAccom ? 7 : 0;
+      const discountPerDay = withDriver ? 7 : 0;
       const effectiveDayUSD = Math.max(25, v.dayRateUSD - discountPerDay);
       const totalUSD = safeDays * effectiveDayUSD;
       return {
         totalUSD,
-        label: `${safeDays} days × $${effectiveDayUSD}/day` + (driedAccom ? ` ($${v.dayRateUSD} − $7/day dried accom.)` : ""),
+        label: `${safeDays} days × $${effectiveDayUSD}/day` + (withDriver ? ` ($${v.dayRateUSD} − $7/day with driver)` : ""),
         discountUSD: discountPerDay * safeDays
       };
     }
@@ -1486,13 +1636,13 @@
       const totalNights = stays.reduce((acc, s) => acc + s.nights, 0);
       const totalDays = Math.max(1, totalNights > 0 ? totalNights + 1 : 1);
       const kmVal = Number(kmInput.value || 0);
-      const driedAccom = Boolean(withDriedAccommodation.checked);
+      const withDriver = Boolean(withDriverOption.checked);
 
       const bestFit = VEHICLES_LIST.find(v => v.maxPassengers >= pax) || VEHICLES_LIST[VEHICLES_LIST.length - 1];
       bestFitBadge.textContent = `Suggested for ${pax} pax: ${bestFit.category}`;
 
       vehicleCardsGrid.innerHTML = VEHICLES_LIST.map(v => {
-        const est = computeVehicleEstimate(v, totalDays, kmVal, driedAccom);
+        const est = computeVehicleEstimate(v, totalDays, kmVal, withDriver);
         const isSel = v.id === selectedVehicleId;
         return `
           <div class="vehicle-pick-card ${isSel ? "selected" : ""}" data-vid="${v.id}">
@@ -1548,26 +1698,35 @@
         (staysWithLinks ? `Stay Stops:\n${staysWithLinks}\n` : "") +
         `Drop-off: ${endTxt}` + (endLink ? `\nDrop-off Link: ${endLink}` : "") + `\n` +
         `Distance: ${kmVal} km\n` +
-        `With Dried Accommodation: ${driedAccom ? "Yes" : "No"}\n` +
+        `With Driver: ${withDriver ? "Yes" : "No"}\n` +
+        `Payment Rule: 50% to driver before trip starts\n` +
         `Vehicle: ${chosenVehicle ? chosenVehicle.category : "Not selected yet"}`;
 
       if (!chosenVehicle) {
         sumPrice.textContent = "—";
         sumBreakdown.textContent = "Click a vehicle in step 4 to see the rough trip price.";
-        sumAccomDiscountNote.textContent = "";
+        sumDriverNote.textContent = "";
+        sumHalfToDriver.textContent = "50% of the trip price must be handed to the driver before the trip starts.";
         waPlannerBtn.href = buildWhatsAppUrl(waHeaderLines);
         return;
       }
 
-      const est = computeVehicleEstimate(chosenVehicle, totalDays, kmVal, driedAccom);
-      sumPrice.textContent = formatMoneyFromUSD(est.totalUSD, curr);
+      const est = computeVehicleEstimate(chosenVehicle, totalDays, kmVal, withDriver);
+      const halfUSD = est.totalUSD * 0.5;
+      const formattedTotal = formatMoneyFromUSD(est.totalUSD, curr);
+      const formattedHalf = formatMoneyFromUSD(halfUSD, curr);
+
+      sumPrice.textContent = formattedTotal;
       sumBreakdown.textContent = est.label;
-      sumAccomDiscountNote.textContent = (driedAccom && totalDays >= 3)
-        ? `Dried accommodation applied: -$7/day ($${est.discountUSD} saved)`
+      sumDriverNote.textContent = (withDriver && totalDays >= 3)
+        ? `With driver adjustment applied: -$7/day ($${est.discountUSD})`
         : "";
+      sumHalfToDriver.textContent = `Give ${formattedHalf} (50%) to the driver before starting the trip · Remaining 50%: ${formattedHalf}`;
 
       waPlannerBtn.href = buildWhatsAppUrl(
-        waHeaderLines + `\nEstimated Price: ${formatMoneyFromUSD(est.totalUSD, curr)}`
+        waHeaderLines +
+        `\nEstimated Total Price: ${formattedTotal}` +
+        `\n50% Before Trip Starts (to Driver): ${formattedHalf}`
       );
     }
 
@@ -1586,7 +1745,7 @@
     recalcRouteBtn.addEventListener("click", () => syncRouteAndRender(true));
     kmInput.addEventListener("input", () => syncRouteAndRender(false));
     noDropOffCheck.addEventListener("change", () => syncRouteAndRender(true));
-    withDriedAccommodation.addEventListener("change", renderPlanner);
+    withDriverOption.addEventListener("change", renderPlanner);
     currencySelect.addEventListener("change", renderPlanner);
     startDate.addEventListener("change", renderPlanner);
 
