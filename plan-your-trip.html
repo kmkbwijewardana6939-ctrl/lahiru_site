@@ -442,7 +442,7 @@
   </header>
 
   <section class="page-hero-banner">
-    <img src="photo/Location/kitulgala.jpg" onerror="this.src='photo/Location/galle.jpg'" alt="Your Sri Lanka trip day by day" class="page-hero-bg" />
+    <img src="photo/Location/ella.jpg" onerror="this.src='photo/Location/galle.jpg'" alt="Your Sri Lanka trip day by day" class="page-hero-bg" />
     <div class="page-hero-scrim"></div>
     <div class="container page-hero-inner">
       <p class="eyebrow">Plan Your Tour</p>
@@ -469,8 +469,8 @@
           <span>Under 3d per km (LKR) · 3+d per day (USD)</span>
         </div>
         <div class="plan-perk-card">
-          <strong>With driver</strong>
-          <span>Tick with driver to adjust tour price</span>
+          <strong>With driver accommodation</strong>
+          <span>Tick with driver accommodation to adjust tour price</span>
         </div>
       </div>
 
@@ -577,8 +577,8 @@
 
               <div class="field" style="justify-content:flex-end;">
                 <label class="checkbox-field">
-                  <input id="withDriverOption" type="checkbox" />
-                  <span><strong>With driver</strong> — deducts $7/day on 3+ day tours</span>
+                  <input id="withDriverAccommodationOption" type="checkbox" />
+                  <span><strong>With driver accommodation</strong> — deducts $7/day on 3+ day tours</span>
                 </label>
               </div>
             </div>
@@ -625,7 +625,7 @@
               <span class="small muted-light">Rough Trip Price</span>
               <div id="sumPrice" class="summary-price-big">—</div>
               <p id="sumBreakdown" class="small muted-light">Under 3 days per km (LKR) · 3+ days per day (USD)</p>
-              <p id="sumDriverNote" class="small" style="color:var(--gold); margin-top:4px;"></p>
+              <p id="sumDriverAccommodationNote" class="small" style="color:var(--gold); margin-top:4px;"></p>
 
               <div class="summary-advance-box">
                 <strong>Before Trip Starts: 50% to Driver</strong>
@@ -663,7 +663,7 @@
           </div>
           <div class="card">
             <h3>4. Flexible &amp; clear</h3>
-            <p class="card-desc">Under 3d per km (LKR), 3+d per day (USD), and with driver option.</p>
+            <p class="card-desc">Under 3d per km (LKR), 3+d per day (USD), and with driver accommodation option.</p>
           </div>
         </div>
 
@@ -673,7 +673,7 @@
             <ul>
               <li>• 50% of the trip price must be handed to the driver before the trip starts</li>
               <li>• Under 3 days billed per km in LKR · 3+ days billed per day in USD</li>
-              <li>• With driver option adjusts tour price</li>
+              <li>• With driver accommodation option adjusts tour price</li>
               <li>• Prices are for the whole vehicle, not per person</li>
             </ul>
           </div>
@@ -1099,7 +1099,7 @@
     const noDropOffCheck = document.getElementById("noDropOffCheck");
     const kmInput = document.getElementById("kmInput");
     const recalcRouteBtn = document.getElementById("recalcRouteBtn");
-    const withDriverOption = document.getElementById("withDriverOption");
+    const withDriverAccommodationOption = document.getElementById("withDriverAccommodationOption");
     const dayPlanSummaryBadge = document.getElementById("dayPlanSummaryBadge");
     const dayByDayPlanList = document.getElementById("dayByDayPlanList");
     const vehicleCardsGrid = document.getElementById("vehicleCardsGrid");
@@ -1109,7 +1109,7 @@
     const sumStopsText = document.getElementById("sumStopsText");
     const sumPrice = document.getElementById("sumPrice");
     const sumBreakdown = document.getElementById("sumBreakdown");
-    const sumDriverNote = document.getElementById("sumDriverNote");
+    const sumDriverAccommodationNote = document.getElementById("sumDriverAccommodationNote");
     const sumHalfToDriver = document.getElementById("sumHalfToDriver");
     const waPlannerBtn = document.getElementById("waPlannerBtn");
 
@@ -1607,7 +1607,7 @@
       renderPlanner();
     }
 
-    function computeVehicleEstimate(v, days, km, withDriver) {
+    function computeVehicleEstimate(v, days, km, withDriverAccommodation) {
       const safeDays = Math.max(1, Number(days || 1));
       const safeKm = Math.max(0, Number(km || 0));
       const lkrPerUsd = SITE_DATA.currencyRatesFromUSD.LKR || 300;
@@ -1621,12 +1621,12 @@
         };
       }
 
-      const discountPerDay = withDriver ? 7 : 0;
+      const discountPerDay = withDriverAccommodation ? 7 : 0;
       const effectiveDayUSD = Math.max(25, v.dayRateUSD - discountPerDay);
       const totalUSD = safeDays * effectiveDayUSD;
       return {
         totalUSD,
-        label: `${safeDays} days × $${effectiveDayUSD}/day` + (withDriver ? ` ($${v.dayRateUSD} − $7/day with driver)` : ""),
+        label: `${safeDays} days × $${effectiveDayUSD}/day` + (withDriverAccommodation ? ` ($${v.dayRateUSD} − $7/day with driver accommodation)` : ""),
         discountUSD: discountPerDay * safeDays
       };
     }
@@ -1636,13 +1636,13 @@
       const totalNights = stays.reduce((acc, s) => acc + s.nights, 0);
       const totalDays = Math.max(1, totalNights > 0 ? totalNights + 1 : 1);
       const kmVal = Number(kmInput.value || 0);
-      const withDriver = Boolean(withDriverOption.checked);
+      const withDriverAccommodation = Boolean(withDriverAccommodationOption.checked);
 
       const bestFit = VEHICLES_LIST.find(v => v.maxPassengers >= pax) || VEHICLES_LIST[VEHICLES_LIST.length - 1];
       bestFitBadge.textContent = `Suggested for ${pax} pax: ${bestFit.category}`;
 
       vehicleCardsGrid.innerHTML = VEHICLES_LIST.map(v => {
-        const est = computeVehicleEstimate(v, totalDays, kmVal, withDriver);
+        const est = computeVehicleEstimate(v, totalDays, kmVal, withDriverAccommodation);
         const isSel = v.id === selectedVehicleId;
         return `
           <div class="vehicle-pick-card ${isSel ? "selected" : ""}" data-vid="${v.id}">
@@ -1698,28 +1698,28 @@
         (staysWithLinks ? `Stay Stops:\n${staysWithLinks}\n` : "") +
         `Drop-off: ${endTxt}` + (endLink ? `\nDrop-off Link: ${endLink}` : "") + `\n` +
         `Distance: ${kmVal} km\n` +
-        `With Driver: ${withDriver ? "Yes" : "No"}\n` +
+        `With Driver Accommodation: ${withDriverAccommodation ? "Yes" : "No"}\n` +
         `Payment Rule: 50% to driver before trip starts\n` +
         `Vehicle: ${chosenVehicle ? chosenVehicle.category : "Not selected yet"}`;
 
       if (!chosenVehicle) {
         sumPrice.textContent = "—";
         sumBreakdown.textContent = "Click a vehicle in step 4 to see the rough trip price.";
-        sumDriverNote.textContent = "";
+        sumDriverAccommodationNote.textContent = "";
         sumHalfToDriver.textContent = "50% of the trip price must be handed to the driver before the trip starts.";
         waPlannerBtn.href = buildWhatsAppUrl(waHeaderLines);
         return;
       }
 
-      const est = computeVehicleEstimate(chosenVehicle, totalDays, kmVal, withDriver);
+      const est = computeVehicleEstimate(chosenVehicle, totalDays, kmVal, withDriverAccommodation);
       const halfUSD = est.totalUSD * 0.5;
       const formattedTotal = formatMoneyFromUSD(est.totalUSD, curr);
       const formattedHalf = formatMoneyFromUSD(halfUSD, curr);
 
       sumPrice.textContent = formattedTotal;
       sumBreakdown.textContent = est.label;
-      sumDriverNote.textContent = (withDriver && totalDays >= 3)
-        ? `With driver adjustment applied: -$7/day ($${est.discountUSD})`
+      sumDriverAccommodationNote.textContent = (withDriverAccommodation && totalDays >= 3)
+        ? `With driver accommodation adjustment applied: -$7/day ($${est.discountUSD})`
         : "";
       sumHalfToDriver.textContent = `Give ${formattedHalf} (50%) to the driver before starting the trip · Remaining 50%: ${formattedHalf}`;
 
@@ -1745,7 +1745,7 @@
     recalcRouteBtn.addEventListener("click", () => syncRouteAndRender(true));
     kmInput.addEventListener("input", () => syncRouteAndRender(false));
     noDropOffCheck.addEventListener("change", () => syncRouteAndRender(true));
-    withDriverOption.addEventListener("change", renderPlanner);
+    withDriverAccommodationOption.addEventListener("change", renderPlanner);
     currencySelect.addEventListener("change", renderPlanner);
     startDate.addEventListener("change", renderPlanner);
 

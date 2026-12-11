@@ -766,10 +766,17 @@
 
           <small id="liveLocStatus" class="muted small" style="display:block; margin-bottom:10px;"></small>
 
-          <label class="field">
-            <span>Vehicle</span>
-            <select id="dropVehicle"></select>
-          </label>
+          <div class="grid-2">
+            <label class="field">
+              <span>Date</span>
+              <input id="dropDate" type="date" />
+            </label>
+
+            <label class="field">
+              <span>Vehicle</span>
+              <select id="dropVehicle"></select>
+            </label>
+          </div>
 
           <div class="km-row">
             <label class="field grow">
@@ -783,7 +790,7 @@
         <div class="summary-box">
           <span class="muted small">Estimated One-Way Price</span>
           <div id="dropTotal" class="total-price">—</div>
-          <p id="dropRateInfo" class="muted small">Search or select pick-up, drop-off, and vehicle.</p>
+          <p id="dropRateInfo" class="muted small">Select a date, pick-up, drop-off, and vehicle.</p>
           <a id="dropWaBtn" class="btn btn-wa full-btn" target="_blank" rel="noopener">Book Drop on WhatsApp</a>
           <a id="dropPlanLink" href="plan-your-trip.html" class="btn btn-amber full-btn">Open in Plan Your Tour</a>
         </div>
@@ -1150,7 +1157,7 @@
     }
 
     /* =========================================================================
-       ONE-WAY DROP CALCULATOR: AUTO KM + WHATSAPP LOCATION LINKS
+       ONE-WAY DROP CALCULATOR: AUTO KM + DATE + WHATSAPP LOCATION LINKS
        ========================================================================= */
     const dropStartLoc = document.getElementById("dropStartLoc");
     const dropEndLoc = document.getElementById("dropEndLoc");
@@ -1158,6 +1165,7 @@
     const dropEndMenu = document.getElementById("dropEndMenu");
     const clearDropStartBtn = document.getElementById("clearDropStartBtn");
     const clearDropEndBtn = document.getElementById("clearDropEndBtn");
+    const dropDate = document.getElementById("dropDate");
     const dropVehicle = document.getElementById("dropVehicle");
     const dropKm = document.getElementById("dropKm");
     const recalcDropKmBtn = document.getElementById("recalcDropKmBtn");
@@ -1218,6 +1226,8 @@
         });
       }
     }
+
+    dropDate.value = new Date().toISOString().slice(0, 10);
 
     dropVehicle.innerHTML = `<option value="">— Select vehicle —</option>` +
       VEHICLES_LIST.map(v => `<option value="${v.id}">${v.category} (${v.kmRateLKR} LKR/km · $${v.dayRateUSD}/day)</option>`).join("");
@@ -1456,7 +1466,6 @@
       if (seq !== kmCalcSeq) return;
 
       if (c1 && c2) {
-        // Try OSRM road distance first for accurate driving km
         try {
           const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${c1[1]},${c1[0]};${c2[1]},${c2[0]}?overview=false`;
           const r = await fetch(osrmUrl);
@@ -1511,6 +1520,7 @@
       const vid = dropVehicle.value;
       const v = VEHICLES_LIST.find(item => item.id === vid);
       const kmVal = Number(dropKm.value || 0);
+      const dateVal = dropDate.value || "Flexible";
 
       const fromTxt = dropStartLoc.value.trim() || "Selected Pick-up";
       const toTxt = dropEndLoc.value.trim() || "Selected Drop-off";
@@ -1519,9 +1529,10 @@
 
       if (!v || kmVal <= 0) {
         dropTotal.textContent = "—";
-        dropRateInfo.textContent = "Search or select pick-up, drop-off, and vehicle to see the estimate.";
+        dropRateInfo.textContent = `Date: ${dateVal} · Select pick-up, drop-off, and vehicle to see the estimate.`;
         dropWaBtn.href = buildWhatsAppUrl(
           `Hello ${SITE_DATA.brand.name}, I would like a one-way drop quote.\n` +
+          `Date: ${dateVal}\n` +
           `Pick-up: ${fromTxt}\nLink: ${fromLink}\n` +
           `Drop-off: ${toTxt}\nLink: ${toLink}`
         );
@@ -1532,10 +1543,11 @@
       const totalLKR = kmVal * v.kmRateLKR;
       const totalUSD = totalLKR / (SITE_DATA.currencyRatesFromUSD.LKR || 300);
       dropTotal.textContent = formatMoneyFromUSD(totalUSD, curr);
-      dropRateInfo.textContent = `${v.category} · ${kmVal} km × ${v.kmRateLKR} LKR/km (${totalLKR.toLocaleString()} LKR) | 3+ days: $${v.dayRateUSD}/day`;
+      dropRateInfo.textContent = `Date: ${dateVal} · ${v.category} · ${kmVal} km × ${v.kmRateLKR} LKR/km (${totalLKR.toLocaleString()} LKR)`;
 
       dropWaBtn.href = buildWhatsAppUrl(
         `Hello ${SITE_DATA.brand.name}, One-Way Drop Inquiry:\n` +
+        `Date: ${dateVal}\n` +
         `Pick-up: ${fromTxt}\n` +
         `Pick-up Location Link: ${fromLink}\n` +
         `Drop-off: ${toTxt}\n` +
@@ -1549,7 +1561,7 @@
 
     recalcDropKmBtn.addEventListener("click", () => { updateDropKmIfBothSelected(); });
 
-    [dropVehicle, dropKm, currencySelect].forEach(el => {
+    [dropDate, dropVehicle, dropKm, currencySelect].forEach(el => {
       el.addEventListener("change", () => { renderVehicles(); renderDropCalc(); });
       el.addEventListener("input", renderDropCalc);
     });
