@@ -5,6 +5,191 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gallery — LAHIRU TOURS AND TRAVELS</title>
   <link rel="stylesheet" href="style.css" />
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 9990;
+      background: rgba(255, 255, 255, 0.75) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(11, 34, 57, 0.1);
+      box-shadow: 0 8px 24px rgba(11, 34, 57, 0.08);
+    }
+
+    /* Dark Navy Banner Directly Below Header, Small Gap Above Photos */
+    .page-hero-banner {
+      position: relative;
+      overflow: hidden;
+      margin-top: 0 !important;
+      margin-bottom: 24px !important;
+      background: #0b2239;
+    }
+    .page-hero-bg {
+      transition: transform 0.8s ease;
+    }
+    .page-hero-banner:hover .page-hero-bg {
+      transform: scale(1.04);
+    }
+
+    .gal-main-section {
+      padding-top: 0 !important;
+    }
+
+    /* Gallery Cards */
+    #galleryPageGrid {
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+      gap: 18px !important;
+      margin-top: 0 !important;
+    }
+    .gal-photo-card {
+      position: relative;
+      height: 240px;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: zoom-in;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      background: #ffffff;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .gal-photo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(11, 34, 57, 0.15);
+    }
+    .gal-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+    .gal-photo-card:hover img {
+      transform: scale(1.06);
+    }
+    .gal-view-badge {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(11, 34, 57, 0.82);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Bottom Plan Trip Banner */
+    .gal-bottom-plan-box {
+      margin-top: 38px;
+      background: #0b2239;
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 28px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: 0 16px 36px rgba(11, 34, 57, 0.18);
+    }
+    .gal-bottom-plan-box h3 {
+      margin: 0 0 6px;
+      color: #ffffff;
+      font-size: 1.25rem;
+    }
+    .gal-bottom-plan-box p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.9rem;
+    }
+    .gal-bottom-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Lightbox Modal */
+    .gal-lb-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(6, 16, 28, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .gal-lb-backdrop.open {
+      display: flex;
+    }
+    .gal-lb-box {
+      max-width: 900px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+    }
+    .gal-lb-box img {
+      max-width: 100%;
+      max-height: 74vh;
+      object-fit: contain;
+      border-radius: 14px;
+      background: #0b2239;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+    .gal-lb-controls {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: #ffffff;
+      font-size: 0.86rem;
+    }
+    .gal-lb-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .gal-lb-btn:hover {
+      background: #f5b700;
+      color: #0b2239;
+      border-color: #f5b700;
+    }
+    .gal-lb-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(11, 34, 57, 0.85);
+      color: #ffffff;
+      font-size: 1.3rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .gal-lb-close:hover {
+      background: #f5b700;
+      color: #0b2239;
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -36,20 +221,47 @@
   </header>
 
   <section class="page-hero-banner">
-    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80" alt="Sri Lanka coast and travel gallery" class="page-hero-bg" />
+    <img src="https://images.unsplash.com/photo-1546708973-b33954f51132?auto=format&fit=crop&w=1600&q=80" alt="Sri Lanka travel gallery" class="page-hero-bg" />
     <div class="page-hero-scrim"></div>
     <div class="container page-hero-inner">
-      <p class="eyebrow">Moments On The Road</p>
+      <p class="eyebrow">Moments Across Sri Lanka</p>
       <h1>Travel Gallery</h1>
-      <p class="hero-sub">Scenic routes, beaches, hills, and wildlife moments across Sri Lanka.</p>
+      <p class="hero-sub">Tap any photo to view it large, then plan your own trip across Sri Lanka.</p>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section gal-main-section">
     <div class="container">
-      <div id="fullGalleryGrid" class="gallery-grid-clean"></div>
+      <div id="galleryPageGrid" class="grid-4"></div>
+
+      <div class="gal-bottom-plan-box">
+        <div>
+          <h3>Like these places? Plan your trip now</h3>
+          <p>Build your day-by-day route, choose your vehicle, and get an instant estimate.</p>
+        </div>
+        <div class="gal-bottom-actions">
+          <a href="plan-your-trip.html" class="btn btn-amber">Plan Your Trip →</a>
+          <a id="galBottomWaBtn" class="btn btn-wa" target="_blank" rel="noopener">Ask on WhatsApp</a>
+        </div>
+      </div>
     </div>
   </section>
+
+  <div id="galLightbox" class="gal-lb-backdrop" role="dialog" aria-modal="true" aria-label="Photo Viewer">
+    <button type="button" id="galLbClose" class="gal-lb-close" aria-label="Close">×</button>
+    <div class="gal-lb-box">
+      <img id="galLbImg" src="" onerror="this.src=FALLBACK_IMG" alt="Full size gallery photo" />
+      <div class="gal-lb-controls">
+        <button type="button" id="galLbPrev" class="gal-lb-btn">← Prev</button>
+        <span id="galLbCounter">1 / 1</span>
+        <button type="button" id="galLbNext" class="gal-lb-btn">Next →</button>
+      </div>
+      <div class="gal-bottom-actions">
+        <a id="galModalPlanBtn" href="plan-your-trip.html" class="btn btn-amber">Plan Trip With This Vibe →</a>
+        <a id="galModalWaBtn" class="btn btn-wa" target="_blank" rel="noopener">Ask on WhatsApp</a>
+      </div>
+    </div>
+  </div>
 
   <footer class="footer">
     <div class="container footer-4col">
@@ -91,19 +303,58 @@
   <script src="calculator.js"></script>
   <script src="assistant.js"></script>
   <script>
-    document.getElementById("waHeaderBtn").href = buildWhatsAppUrl(`Hello ${SITE_DATA.brand.name}, I would like to book a tour.`);
+    const defaultWaText = `Hello ${SITE_DATA.brand.name}, I saw your gallery photos and would like to plan a Sri Lanka trip.`;
+    document.getElementById("waHeaderBtn").href = buildWhatsAppUrl(defaultWaText);
     document.getElementById("waHeaderBtn").textContent = `WhatsApp · ${SITE_DATA.brand.phoneDisplay}`;
+    document.getElementById("galBottomWaBtn").href = buildWhatsAppUrl(defaultWaText);
+    document.getElementById("galModalWaBtn").href = buildWhatsAppUrl(defaultWaText);
     document.getElementById("fWa").href = buildWhatsAppUrl(`Hello ${SITE_DATA.brand.name}`);
     document.getElementById("fEmail").href = `mailto:${SITE_DATA.brand.email}`;
     document.getElementById("footerVehicleList").innerHTML = SITE_DATA.vehicles.map(v => `
       <li><a href="plan-your-trip.html?vehicle=${encodeURIComponent(v.id)}">${v.category} · $${v.dayRateUSD}/day</a></li>
     `).join("");
 
-    document.getElementById("fullGalleryGrid").innerHTML = SITE_DATA.galleryPhotos.map((src, i) => `
-      <div class="gallery-photo-only">
-        <img src="${src}" onerror="this.src=FALLBACK_IMG" alt="Sri Lanka gallery photo ${i + 1}" loading="lazy" />
+    const photos = SITE_DATA.galleryPhotos || [];
+    const grid = document.getElementById("galleryPageGrid");
+    const lb = document.getElementById("galLightbox");
+    const lbImg = document.getElementById("galLbImg");
+    const lbCounter = document.getElementById("galLbCounter");
+    let currentIdx = 0;
+
+    grid.innerHTML = photos.map((src, idx) => `
+      <div class="gal-photo-card" data-idx="${idx}">
+        <img src="${src}" onerror="this.src=FALLBACK_IMG" alt="Sri Lanka travel photo ${idx + 1}" loading="lazy" />
+        <span class="gal-view-badge">🔍 View Photo</span>
       </div>
     `).join("");
+
+    function showPhoto(idx) {
+      if (!photos.length) return;
+      currentIdx = (idx + photos.length) % photos.length;
+      lbImg.src = photos[currentIdx];
+      lbImg.alt = `Sri Lanka travel photo ${currentIdx + 1}`;
+      lbCounter.textContent = `Photo ${currentIdx + 1} of ${photos.length}`;
+      lb.classList.add("open");
+    }
+
+    grid.querySelectorAll(".gal-photo-card").forEach(card => {
+      card.addEventListener("click", () => showPhoto(Number(card.dataset.idx)));
+    });
+
+    document.getElementById("galLbClose").addEventListener("click", () => lb.classList.remove("open"));
+    document.getElementById("galLbPrev").addEventListener("click", () => showPhoto(currentIdx - 1));
+    document.getElementById("galLbNext").addEventListener("click", () => showPhoto(currentIdx + 1));
+
+    lb.addEventListener("click", e => {
+      if (e.target === lb) lb.classList.remove("open");
+    });
+
+    document.addEventListener("keydown", e => {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") lb.classList.remove("open");
+      if (e.key === "ArrowLeft") showPhoto(currentIdx - 1);
+      if (e.key === "ArrowRight") showPhoto(currentIdx + 1);
+    });
   </script>
 </body>
 </html>

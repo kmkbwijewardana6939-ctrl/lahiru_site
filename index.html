@@ -197,6 +197,38 @@
       to { background-position: 22px 0; }
     }
 
+    /* Dual Rate Split Rows on Vehicle Cards */
+    .rate-split-box {
+      margin-top: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.82rem;
+    }
+    .rate-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .rate-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #475569;
+    }
+    .rate-val-lkr {
+      font-weight: 800;
+      color: #0b2239;
+    }
+    .rate-val-usd {
+      font-weight: 800;
+      color: #b45309;
+    }
+
     /* Smooth Zoom-In on All Home Page Photos */
     .photo-frame,
     .gallery-photo-only,
@@ -256,6 +288,222 @@
       transform: translateY(-5px);
       box-shadow: 0 16px 34px rgba(11, 34, 57, 0.14);
       border-color: rgba(245, 183, 0, 0.65);
+    }
+
+    /* Multi-Photo Controls on Home Experience Cards */
+    #homeExpGrid .photo-frame {
+      position: relative;
+      cursor: zoom-in;
+    }
+    .home-exp-nav {
+      position: absolute;
+      inset: auto 8px 8px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .home-exp-arrows {
+      display: inline-flex;
+      gap: 5px;
+      pointer-events: auto;
+    }
+    .home-exp-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(11, 34, 57, 0.8);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+    .home-exp-btn:hover {
+      background: #f5b700;
+      color: #0b2239;
+    }
+    .home-exp-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(11, 34, 57, 0.72);
+      padding: 4px 8px;
+      border-radius: 999px;
+      pointer-events: auto;
+      backdrop-filter: blur(4px);
+    }
+    .home-exp-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      padding: 0;
+    }
+    .home-exp-dot.active {
+      width: 14px;
+      border-radius: 999px;
+      background: #f5b700;
+    }
+
+    /* Ask WhatsApp Button on Experience Cards */
+    .ask-wa-btn {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .ask-wa-btn:hover {
+      background: #15803d;
+      transform: translateY(-1px);
+    }
+
+    /* Home Experience Multi-Photo Modal */
+    .home-exp-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10003;
+      background: rgba(6, 16, 28, 0.9);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .home-exp-modal-backdrop.open {
+      display: flex;
+    }
+    .home-exp-modal-box {
+      max-width: 820px;
+      width: 100%;
+      background: #0f2942;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 18px;
+      color: #ffffff;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+    .home-exp-modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .home-exp-modal-top h3 {
+      margin: 0;
+      color: #ffffff;
+      font-size: 1.05rem;
+    }
+    .home-exp-modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .home-exp-modal-close:hover {
+      background: #f5b700;
+      color: #0b2239;
+    }
+    .home-exp-modal-img {
+      width: 100%;
+      max-height: 60vh;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      background: #0b2239;
+    }
+    .home-exp-modal-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .home-exp-modal-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .home-exp-modal-btn:hover {
+      background: #f5b700;
+      color: #0b2239;
+    }
+    .home-exp-modal-thumbs {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      overflow-x: auto;
+    }
+    .home-exp-thumb {
+      width: 74px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 8px;
+      opacity: 0.55;
+      border: 2px solid transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .home-exp-thumb.active {
+      opacity: 1;
+      border-color: #f5b700;
+    }
+
+    /* Large Smooth Horizontal Slideshow for Home Travel Gallery */
+    #homeGalleryGrid.home-gallery-slider {
+      display: flex !important;
+      grid-template-columns: none !important;
+      gap: 18px;
+      width: max-content;
+      animation: homeGallerySlideLeft 32s linear infinite;
+    }
+    #homeGalleryGrid.home-gallery-slider:hover {
+      animation-play-state: paused;
+    }
+    @keyframes homeGallerySlideLeft {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+    #homeGalleryGrid.home-gallery-slider .gallery-photo-only {
+      flex: 0 0 420px;
+      height: 280px;
+      border-radius: 16px;
+      box-shadow: 0 12px 28px rgba(11, 34, 57, 0.14);
+    }
+    @media (max-width: 768px) {
+      #homeGalleryGrid.home-gallery-slider .gallery-photo-only {
+        flex: 0 0 300px;
+        height: 210px;
+      }
     }
 
     /* Gentle Scroll Reveal */
@@ -387,7 +635,7 @@
         <span class="title-gold">&amp; TRAVELS</span>
       </h1>
       <p class="hero-sub">
-        Under 3 days per km (LKR) and 3+ days per day (USD) across Sri Lanka.
+        Under 3 days per km (100–150 LKR/km) and 3+ days per day ($55–$100/day) across Sri Lanka.
       </p>
       <div class="hero-cta">
         <a href="plan-your-trip.html" class="btn btn-amber">Plan Your Tour →</a>
@@ -395,8 +643,8 @@
         <a href="destinations.html" class="btn btn-secondary">Explore Destinations</a>
       </div>
       <div class="hero-checks">
-        <span>✓ Under 3 days per km (LKR)</span>
-        <span>✓ 3+ days per day (USD)</span>
+        <span>✓ Under 3 days: Per KM (LKR)</span>
+        <span>✓ 3+ days: Per Day (USD)</span>
         <span>✓ Private driver included</span>
       </div>
       <div id="heroDots" class="hero-dots"></div>
@@ -415,15 +663,15 @@
       <div class="feature-pill-card">
         <span class="feature-icon-box">&lt;3d</span>
         <div>
-          <strong style="font-size:0.9rem; display:block;">Per KM (LKR)</strong>
-          <span class="muted small">Short trips under 3 days</span>
+          <strong style="font-size:0.9rem; display:block;">Under 3 Days (LKR/km)</strong>
+          <span class="muted small">100 LKR to 150 LKR per km</span>
         </div>
       </div>
       <div class="feature-pill-card">
         <span class="feature-icon-box">3+d</span>
         <div>
-          <strong style="font-size:0.9rem; display:block;">Per Day (USD)</strong>
-          <span class="muted small">3+ days rate from $40/day</span>
+          <strong style="font-size:0.9rem; display:block;">3+ Days (USD/day)</strong>
+          <span class="muted small">$55 to $100 per day</span>
         </div>
       </div>
       <div class="feature-pill-card">
@@ -575,7 +823,9 @@
       <div class="travel-accent-badge"><span class="travel-pulse-dot"></span> Memories Along The Way</div>
       <h2>Travel Gallery</h2>
       <div class="route-dash-line"></div>
-      <div id="homeGalleryGrid" class="gallery-grid-clean"></div>
+      <div style="overflow:hidden; border-radius:16px;">
+        <div id="homeGalleryGrid" class="gallery-grid-clean home-gallery-slider"></div>
+      </div>
       <div class="hero-cta center-cta">
         <a href="gallery.html" class="btn btn-outline-dark">Open Full Gallery</a>
       </div>
@@ -586,7 +836,7 @@
   <section class="section alt-bg travel-reveal">
     <div class="container">
       <div class="explore-cta-box">
-        <img src="https://images.unsplash.com/photo-1546708973-b33954f51132?auto=format&fit=crop&w=1400&q=80" alt="Sri Lanka hills" class="explore-cta-bg" />
+        <img src="photo/Location/galle.jpg" alt="Sri Lanka hills" class="explore-cta-bg" />
         <div class="explore-cta-scrim"></div>
         <div class="explore-cta-content">
           <p class="cta-script">Your journey · Our priority</p>
@@ -602,6 +852,26 @@
       </div>
     </div>
   </section>
+
+  <div id="homeExpModal" class="home-exp-modal-backdrop" role="dialog" aria-modal="true" aria-label="Experience Photo Viewer">
+    <div class="home-exp-modal-box">
+      <div class="home-exp-modal-top">
+        <div>
+          <h3 id="homeExpModalTitle">Experience Photos</h3>
+          <small id="homeExpModalSub" class="muted-light"></small>
+        </div>
+        <button type="button" id="homeExpModalClose" class="home-exp-modal-close" aria-label="Close">×</button>
+      </div>
+      <img id="homeExpModalImg" src="" onerror="this.src=FALLBACK_IMG" alt="Experience photo" class="home-exp-modal-img" />
+      <div class="home-exp-modal-controls">
+        <button type="button" id="homeExpModalPrev" class="home-exp-modal-btn">← Prev</button>
+        <span id="homeExpModalCounter" class="small">1 / 3</span>
+        <button type="button" id="homeExpModalNext" class="home-exp-modal-btn">Next →</button>
+      </div>
+      <div id="homeExpModalThumbs" class="home-exp-modal-thumbs"></div>
+      <a id="homeExpModalWaBtn" class="ask-wa-btn" target="_blank" rel="noopener">💬 Ask WhatsApp</a>
+    </div>
+  </div>
 
   <div id="homeLightbox" role="dialog" aria-label="Photo Preview">
     <img id="homeLightboxImg" alt="Sri Lanka travel photo" />
@@ -657,6 +927,52 @@
   <script src="assistant.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
+    const CUSTOM_VEHICLE_RATES = {
+      alto: { kmRateLKR: 100, dayRateUSD: 55 },
+      wagonr: { kmRateLKR: 110, dayRateUSD: 60 },
+      semi: { kmRateLKR: 115, dayRateUSD: 65 },
+      minivan: { kmRateLKR: 115, dayRateUSD: 67 },
+      car: { kmRateLKR: 125, dayRateUSD: 80 },
+      kdh_flat: { kmRateLKR: 145, dayRateUSD: 85 },
+      kdh_high: { kmRateLKR: 150, dayRateUSD: 100 }
+    };
+
+    function getVehiclesWithRates() {
+      return (SITE_DATA.vehicles || []).map((v, idx) => {
+        const key = String(v.id || "").toLowerCase();
+        const cat = String(v.category || "").toLowerCase();
+        let override = CUSTOM_VEHICLE_RATES[key];
+        if (!override) {
+          if (cat.includes("alto")) override = CUSTOM_VEHICLE_RATES.alto;
+          else if (cat.includes("wagon") || cat === "wr") override = CUSTOM_VEHICLE_RATES.wagonr;
+          else if (cat.includes("semi")) override = CUSTOM_VEHICLE_RATES.semi;
+          else if (cat.includes("mini")) override = CUSTOM_VEHICLE_RATES.minivan;
+          else if (cat.includes("car")) override = CUSTOM_VEHICLE_RATES.car;
+          else if (cat.includes("flat")) override = CUSTOM_VEHICLE_RATES.kdh_flat;
+          else if (cat.includes("high") || cat.includes("higroof")) override = CUSTOM_VEHICLE_RATES.kdh_high;
+          else {
+            const fallbackOrder = [
+              CUSTOM_VEHICLE_RATES.alto,
+              CUSTOM_VEHICLE_RATES.wagonr,
+              CUSTOM_VEHICLE_RATES.semi,
+              CUSTOM_VEHICLE_RATES.minivan,
+              CUSTOM_VEHICLE_RATES.car,
+              CUSTOM_VEHICLE_RATES.kdh_flat,
+              CUSTOM_VEHICLE_RATES.kdh_high
+            ];
+            override = fallbackOrder[idx] || { kmRateLKR: v.kmRateLKR, dayRateUSD: v.dayRateUSD };
+          }
+        }
+        return {
+          ...v,
+          kmRateLKR: override.kmRateLKR,
+          dayRateUSD: override.dayRateUSD
+        };
+      });
+    }
+
+    const VEHICLES_LIST = getVehiclesWithRates();
+
     const headerLogoSlot = document.getElementById("headerLogoSlot");
     if (headerLogoSlot && typeof SITE_DATA !== "undefined" && SITE_DATA.assets && SITE_DATA.assets.logoImage) {
       headerLogoSlot.innerHTML = `<img src="${SITE_DATA.assets.logoImage}" onerror="this.remove()" alt="${SITE_DATA.brand.name}" class="header-logo-img" />`;
@@ -747,10 +1063,10 @@
     document.getElementById("fTt").href = SITE_DATA.brand.tiktokUrl;
 
     const HERO_SLIDES = [
-      { src: "https://images.unsplash.com/photo-1586611292717-f828b167408c?auto=format&fit=crop&w=1600&q=80", alt: "Sigiriya rock fortress" },
-      { src: "https://images.unsplash.com/photo-1546708973-b33954f51132?auto=format&fit=crop&w=1600&q=80", alt: "Ella hills and train bridge" },
-      { src: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80", alt: "South coast beaches" },
-      { src: "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1600&q=80", alt: "Sri Lanka wildlife safari" }
+      { src: "photo/Location/kandy.jpg", alt: "Sigiriya rock fortress" },
+      { src: "photo/Location/anuradhapuraya.jpg", alt: "Ella hills and train bridge" },
+      { src: "photo/Location/sigirya.jpeg", alt: "South coast beaches" },
+      { src: "photo/Location/galle.jpg", alt: "Sri Lanka wildlife safari" }
     ];
 
     const heroSlidesEl = document.getElementById("heroSlides");
@@ -780,7 +1096,7 @@
 
     function renderVehicles() {
       const curr = currencySelect.value;
-      vehicleGrid.innerHTML = SITE_DATA.vehicles.map(v => `
+      vehicleGrid.innerHTML = VEHICLES_LIST.map(v => `
         <article class="card">
           <div class="photo-frame">
             <img src="${v.image}" onerror="this.src=FALLBACK_IMG" alt="${v.category}" class="card-img" loading="lazy" />
@@ -788,14 +1104,22 @@
           </div>
           <h3>${v.category}</h3>
           <p class="muted small">${v.models.join(", ")}</p>
-          <p class="price-line"><strong>${formatMoneyFromUSD(v.dayRateUSD, curr)}</strong> / day (3+ days)</p>
-          <p class="muted small">${v.kmRateLKR} LKR / km (under 3 days)</p>
+          <div class="rate-split-box">
+            <div class="rate-row">
+              <span class="rate-tag">Under 3 days (km):</span>
+              <span class="rate-val-lkr">${v.kmRateLKR} LKR / km</span>
+            </div>
+            <div class="rate-row">
+              <span class="rate-tag">3+ days (day):</span>
+              <span class="rate-val-usd">${formatMoneyFromUSD(v.dayRateUSD, curr)} / day</span>
+            </div>
+          </div>
           <a href="plan-your-trip.html?vehicle=${encodeURIComponent(v.id)}" class="plan-vehicle-btn">Plan with Vehicle →</a>
         </article>
       `).join("");
 
-      footerVehicleList.innerHTML = SITE_DATA.vehicles.map(v => `
-        <li><a href="plan-your-trip.html?vehicle=${encodeURIComponent(v.id)}">${v.category} · $${v.dayRateUSD}/day</a></li>
+      footerVehicleList.innerHTML = VEHICLES_LIST.map(v => `
+        <li><a href="plan-your-trip.html?vehicle=${encodeURIComponent(v.id)}">${v.category} · ${v.kmRateLKR} LKR/km | $${v.dayRateUSD}/day</a></li>
       `).join("");
     }
 
@@ -832,7 +1156,7 @@
     dropEndLoc.value = "";
 
     dropVehicle.innerHTML = `<option value="">— Select vehicle —</option>` +
-      SITE_DATA.vehicles.map(v => `<option value="${v.id}">${v.category} (${v.kmRateLKR} LKR/km)</option>`).join("");
+      VEHICLES_LIST.map(v => `<option value="${v.id}">${v.category} (${v.kmRateLKR} LKR/km · $${v.dayRateUSD}/day)</option>`).join("");
     dropVehicle.value = "";
     dropKm.value = "";
 
@@ -951,7 +1275,7 @@
     function renderDropCalc() {
       const curr = currencySelect.value;
       const vid = dropVehicle.value;
-      const v = SITE_DATA.vehicles.find(item => item.id === vid);
+      const v = VEHICLES_LIST.find(item => item.id === vid);
       const kmVal = Number(dropKm.value || 0);
 
       if (!v || kmVal <= 0) {
@@ -965,7 +1289,7 @@
       const totalLKR = kmVal * v.kmRateLKR;
       const totalUSD = totalLKR / (SITE_DATA.currencyRatesFromUSD.LKR || 300);
       dropTotal.textContent = formatMoneyFromUSD(totalUSD, curr);
-      dropRateInfo.textContent = `${v.category} · ${kmVal} km × ${v.kmRateLKR} LKR/km (${totalLKR.toLocaleString()} LKR)`;
+      dropRateInfo.textContent = `${v.category} · ${kmVal} km × ${v.kmRateLKR} LKR/km (${totalLKR.toLocaleString()} LKR) | 3+ days: $${v.dayRateUSD}/day`;
 
       const fromTxt = dropStartLoc.value || "Selected Pick-up";
       const toTxt = dropEndLoc.value || "Selected Drop-off";
@@ -1059,25 +1383,149 @@
       </a>
     `).join("");
 
-    document.getElementById("homeExpGrid").innerHTML = SITE_DATA.experiences.slice(0, 6).map(exp => `
-      <article class="card">
-        <div class="photo-frame">
-          <img src="${exp.image}" onerror="this.src=FALLBACK_IMG" alt="${exp.title}" class="card-img" loading="lazy" />
-          <span class="photo-badge">${exp.category}</span>
-        </div>
-        <h3>${exp.title}</h3>
-        <p class="muted small">${exp.location}</p>
-        <p class="card-desc">${exp.summary}</p>
-      </article>
-    `).join("");
+    // Home Experiences with 2–3 Photo Switcher + Modal Viewer
+    const homeExpGrid = document.getElementById("homeExpGrid");
+    const homeExpSlice = SITE_DATA.experiences.slice(0, 6);
+    const homeExpPhotoIndices = {};
+
+    function getHomeExpPhotos(exp) {
+      if (Array.isArray(exp.images) && exp.images.length >= 2) {
+        return exp.images.slice(0, 3);
+      }
+      const fallbackPool = [
+        exp.image,
+        "photo/Location/ella.jpg",
+        "photo/Location/mirissa.jpg"
+      ].filter(Boolean);
+      return [...new Set(fallbackPool)].slice(0, 3);
+    }
+
+    function renderHomeExperiences() {
+      homeExpGrid.innerHTML = homeExpSlice.map((exp, idx) => {
+        const key = `${idx}-${exp.title}`;
+        if (typeof homeExpPhotoIndices[key] !== "number") homeExpPhotoIndices[key] = 0;
+        const photos = getHomeExpPhotos(exp);
+        const curIdx = homeExpPhotoIndices[key] % photos.length;
+        const curPhoto = photos[curIdx];
+        const waMsg = `Hello ${SITE_DATA.brand.name}, I would like to ask about "${exp.title}" (${exp.location} · ${exp.category}). Please share more details.`;
+
+        return `
+          <article class="card" data-exp-key="${key}">
+            <div class="photo-frame" data-open-home-exp="1">
+              <img src="${curPhoto}" onerror="this.src=FALLBACK_IMG" alt="${exp.title} photo ${curIdx + 1}" class="card-img" loading="lazy" />
+              <span class="photo-badge">${exp.category}</span>
+              <div class="home-exp-nav">
+                <div class="home-exp-dots">
+                  ${photos.map((_, pIdx) => `
+                    <button type="button" class="home-exp-dot ${pIdx === curIdx ? "active" : ""}" data-dot="${pIdx}" aria-label="Photo ${pIdx + 1}"></button>
+                  `).join("")}
+                </div>
+                <div class="home-exp-arrows">
+                  <button type="button" class="home-exp-btn" data-dir="-1" aria-label="Previous photo">‹</button>
+                  <button type="button" class="home-exp-btn" data-dir="1" aria-label="Next photo">›</button>
+                </div>
+              </div>
+            </div>
+            <h3>${exp.title}</h3>
+            <p class="muted small">${exp.location}</p>
+            <p class="card-desc">${exp.summary}</p>
+            <a href="${buildWhatsAppUrl(waMsg)}" class="ask-wa-btn" target="_blank" rel="noopener">💬 Ask WhatsApp</a>
+          </article>
+        `;
+      }).join("");
+
+      homeExpGrid.querySelectorAll(".card").forEach((card, idx) => {
+        const exp = homeExpSlice[idx];
+        const key = card.dataset.expKey;
+        const photos = getHomeExpPhotos(exp);
+
+        card.querySelectorAll(".home-exp-btn").forEach(btn => {
+          btn.addEventListener("click", e => {
+            e.stopPropagation();
+            const dir = Number(btn.dataset.dir);
+            homeExpPhotoIndices[key] = (homeExpPhotoIndices[key] + dir + photos.length) % photos.length;
+            renderHomeExperiences();
+          });
+        });
+
+        card.querySelectorAll(".home-exp-dot").forEach(dot => {
+          dot.addEventListener("click", e => {
+            e.stopPropagation();
+            homeExpPhotoIndices[key] = Number(dot.dataset.dot);
+            renderHomeExperiences();
+          });
+        });
+
+        const frame = card.querySelector(".photo-frame");
+        if (frame) {
+          frame.addEventListener("click", () => {
+            openHomeExpModal(exp, photos, homeExpPhotoIndices[key] || 0);
+          });
+        }
+      });
+    }
+
+    const homeExpModal = document.getElementById("homeExpModal");
+    const homeExpModalTitle = document.getElementById("homeExpModalTitle");
+    const homeExpModalSub = document.getElementById("homeExpModalSub");
+    const homeExpModalImg = document.getElementById("homeExpModalImg");
+    const homeExpModalCounter = document.getElementById("homeExpModalCounter");
+    const homeExpModalThumbs = document.getElementById("homeExpModalThumbs");
+    const homeExpModalWaBtn = document.getElementById("homeExpModalWaBtn");
+
+    let hModalExp = null;
+    let hModalPhotos = [];
+    let hModalIdx = 0;
+
+    function syncHomeExpModal() {
+      if (!hModalExp || !hModalPhotos.length) return;
+      hModalIdx = (hModalIdx + hModalPhotos.length) % hModalPhotos.length;
+      homeExpModalImg.src = hModalPhotos[hModalIdx];
+      homeExpModalCounter.textContent = `Photo ${hModalIdx + 1} of ${hModalPhotos.length}`;
+      homeExpModalThumbs.querySelectorAll(".home-exp-thumb").forEach((th, i) => {
+        th.classList.toggle("active", i === hModalIdx);
+      });
+    }
+
+    function openHomeExpModal(exp, photos, startIdx = 0) {
+      hModalExp = exp;
+      hModalPhotos = photos;
+      hModalIdx = startIdx;
+      homeExpModalTitle.textContent = exp.title;
+      homeExpModalSub.textContent = `${exp.location} · ${exp.category}`;
+      homeExpModalWaBtn.href = buildWhatsAppUrl(
+        `Hello ${SITE_DATA.brand.name}, I would like to ask about "${exp.title}" (${exp.location} · ${exp.category}). Please share more details.`
+      );
+      homeExpModalThumbs.innerHTML = photos.map((src, i) => `
+        <img src="${src}" onerror="this.src=FALLBACK_IMG" alt="${exp.title} thumbnail ${i + 1}" class="home-exp-thumb ${i === hModalIdx ? "active" : ""}" data-tidx="${i}" />
+      `).join("");
+      homeExpModalThumbs.querySelectorAll(".home-exp-thumb").forEach(th => {
+        th.addEventListener("click", () => {
+          hModalIdx = Number(th.dataset.tidx);
+          syncHomeExpModal();
+        });
+      });
+      syncHomeExpModal();
+      homeExpModal.classList.add("open");
+    }
+
+    document.getElementById("homeExpModalClose").addEventListener("click", () => homeExpModal.classList.remove("open"));
+    document.getElementById("homeExpModalPrev").addEventListener("click", () => { hModalIdx -= 1; syncHomeExpModal(); });
+    document.getElementById("homeExpModalNext").addEventListener("click", () => { hModalIdx += 1; syncHomeExpModal(); });
+    homeExpModal.addEventListener("click", e => {
+      if (e.target === homeExpModal) homeExpModal.classList.remove("open");
+    });
 
     const homeGalleryGrid = document.getElementById("homeGalleryGrid");
     const homeLightbox = document.getElementById("homeLightbox");
     const homeLightboxImg = document.getElementById("homeLightboxImg");
 
-    homeGalleryGrid.innerHTML = SITE_DATA.galleryPhotos.slice(0, 8).map((src, idx) => `
+    const baseGalleryPhotos = SITE_DATA.galleryPhotos.slice(0, 8);
+    const loopedGalleryPhotos = [...baseGalleryPhotos, ...baseGalleryPhotos];
+
+    homeGalleryGrid.innerHTML = loopedGalleryPhotos.map((src, idx) => `
       <div class="gallery-photo-only" data-src="${src}">
-        <img src="${src}" onerror="this.src=FALLBACK_IMG" alt="Sri Lanka travel moment ${idx + 1}" loading="lazy" />
+        <img src="${src}" onerror="this.src=FALLBACK_IMG" alt="Sri Lanka travel moment ${(idx % baseGalleryPhotos.length) + 1}" loading="lazy" />
       </div>
     `).join("");
 
@@ -1093,6 +1541,7 @@
     renderVehicles();
     renderDropCalc();
     renderHomePinPreview(activeHomePin);
+    renderHomeExperiences();
   </script>
 </body>
 </html>

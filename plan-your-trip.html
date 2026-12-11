@@ -551,19 +551,57 @@
       ? SITE_DATA.brand
       : { name: "LAHIRU TOURS AND TRAVELS", phoneDisplay: "071 559 0699", email: "lahirutoursandtravel@gmail.com" };
 
+    const UPDATED_RATES = {
+      alto: { kmRateLKR: 100, dayRateUSD: 55 },
+      wagonr: { kmRateLKR: 110, dayRateUSD: 60 },
+      semi: { kmRateLKR: 115, dayRateUSD: 65 },
+      minivan: { kmRateLKR: 115, dayRateUSD: 67 },
+      car: { kmRateLKR: 125, dayRateUSD: 80 },
+      kdh_flat: { kmRateLKR: 145, dayRateUSD: 85 },
+      kdh_high: { kmRateLKR: 150, dayRateUSD: 100 }
+    };
+
     const FALLBACK_VEHICLES = [
-      { id: "alto", category: "Alto", maxPassengers: 3, kmRateLKR: 95, dayRateUSD: 35, image: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80" },
-      { id: "wagon-r", category: "Wagon R", maxPassengers: 3, kmRateLKR: 105, dayRateUSD: 40, image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80" },
-      { id: "semi", category: "Semi", maxPassengers: 4, kmRateLKR: 115, dayRateUSD: 45, image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80" },
-      { id: "mini-van", category: "Mini Van", maxPassengers: 5, kmRateLKR: 120, dayRateUSD: 50, image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80" },
-      { id: "car", category: "Car", maxPassengers: 4, kmRateLKR: 125, dayRateUSD: 55, image: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=800&q=80" },
-      { id: "kdh-flat-roof", category: "KDH Flat Roof", maxPassengers: 9, kmRateLKR: 150, dayRateUSD: 75, image: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=80" },
-      { id: "high-roof", category: "High Roof", maxPassengers: 14, kmRateLKR: 170, dayRateUSD: 90, image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80" }
+      { id: "alto", category: "Alto", maxPassengers: 3, kmRateLKR: 100, dayRateUSD: 55, image: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80" },
+      { id: "wagon-r", category: "Wagon R", maxPassengers: 3, kmRateLKR: 110, dayRateUSD: 60, image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80" },
+      { id: "semi", category: "Semi", maxPassengers: 4, kmRateLKR: 115, dayRateUSD: 65, image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80" },
+      { id: "mini-van", category: "Mini Van", maxPassengers: 5, kmRateLKR: 115, dayRateUSD: 67, image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80" },
+      { id: "car", category: "Car", maxPassengers: 4, kmRateLKR: 125, dayRateUSD: 80, image: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=800&q=80" },
+      { id: "kdh-flat-roof", category: "KDH Flat Roof", maxPassengers: 9, kmRateLKR: 145, dayRateUSD: 85, image: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=80" },
+      { id: "high-roof", category: "High Roof", maxPassengers: 14, kmRateLKR: 150, dayRateUSD: 100, image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80" }
     ];
+
+    function applyUpdatedRates(v, idx) {
+      const key = String(v.id || "").toLowerCase();
+      const cat = String(v.category || "").toLowerCase();
+      let match = UPDATED_RATES[key];
+      if (!match) {
+        if (cat.includes("alto")) match = UPDATED_RATES.alto;
+        else if (cat.includes("wagon") || cat === "wr") match = UPDATED_RATES.wagonr;
+        else if (cat.includes("semi")) match = UPDATED_RATES.semi;
+        else if (cat.includes("mini")) match = UPDATED_RATES.minivan;
+        else if (cat.includes("car")) match = UPDATED_RATES.car;
+        else if (cat.includes("flat")) match = UPDATED_RATES.kdh_flat;
+        else if (cat.includes("high") || cat.includes("higroof")) match = UPDATED_RATES.kdh_high;
+        else {
+          const order = [
+            UPDATED_RATES.alto,
+            UPDATED_RATES.wagonr,
+            UPDATED_RATES.semi,
+            UPDATED_RATES.minivan,
+            UPDATED_RATES.car,
+            UPDATED_RATES.kdh_flat,
+            UPDATED_RATES.kdh_high
+          ];
+          match = order[idx] || { kmRateLKR: v.kmRateLKR, dayRateUSD: v.dayRateUSD };
+        }
+      }
+      return { ...v, kmRateLKR: match.kmRateLKR, dayRateUSD: match.dayRateUSD };
+    }
 
     function getActiveVehicles() {
       if (typeof SITE_DATA !== "undefined" && Array.isArray(SITE_DATA.vehicles) && SITE_DATA.vehicles.length > 0) {
-        return SITE_DATA.vehicles;
+        return SITE_DATA.vehicles.map((v, idx) => applyUpdatedRates(v, idx));
       }
       return FALLBACK_VEHICLES;
     }
@@ -583,15 +621,13 @@
     }
 
     function calcVehicleCost(v, days, km, withDriedAccom) {
-      if (typeof calculateTripEstimate === "function") {
-        const res = calculateTripEstimate({ vehicleId: v.id, days, km, freeDriverStay: withDriedAccom });
-        if (res && typeof res.totalUSD === "number") return res;
-      }
-      const usdRate = 300;
+      const usdRate = (typeof SITE_DATA !== "undefined" && SITE_DATA.currencyRatesFromUSD && SITE_DATA.currencyRatesFromUSD.LKR)
+        ? SITE_DATA.currencyRatesFromUSD.LKR
+        : 300;
       if (days < 3) {
         return { totalUSD: (km * (v.kmRateLKR || 100)) / usdRate };
       }
-      let totalUSD = days * (v.dayRateUSD || 50);
+      let totalUSD = days * (v.dayRateUSD || 55);
       if (withDriedAccom) totalUSD = Math.max(0, totalUSD - (days * 7));
       return { totalUSD };
     }

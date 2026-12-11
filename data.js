@@ -36,7 +36,7 @@ const SITE_DATA = {
       maxPassengers: 3,
       dayRateUSD: 40,
       kmRateLKR: 95,
-      image: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80"
+      image: "photo/Vehicle/alto.png"
     },
     {
       id: "wagonr",
@@ -45,16 +45,16 @@ const SITE_DATA = {
       maxPassengers: 3,
       dayRateUSD: 45,
       kmRateLKR: 105,
-      image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=80"
+      image: "photo/Vehicle/wagonR.png"
     },
     {
       id: "semi",
       category: "Semi-Luxury · Car",
-      models: ["Toyota Axio / Belta"],
+      models: ["Toyota Axio"],
       maxPassengers: 3,
       dayRateUSD: 55,
       kmRateLKR: 125,
-      image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80"
+      image: "photo/Vehicle/axio.png"
     },
     {
       id: "minivan",
@@ -63,7 +63,7 @@ const SITE_DATA = {
       maxPassengers: 5,
       dayRateUSD: 60,
       kmRateLKR: 135,
-      image: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80"
+      image: "photo/Vehicle/minivan.png"
     },
     {
       id: "car",
@@ -72,7 +72,7 @@ const SITE_DATA = {
       maxPassengers: 4,
       dayRateUSD: 65,
       kmRateLKR: 145,
-      image: "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=900&q=80"
+      image: "photo/Vehicle/premise.png"
     },
     {
       id: "kdh-flat",
@@ -81,7 +81,7 @@ const SITE_DATA = {
       maxPassengers: 9,
       dayRateUSD: 85,
       kmRateLKR: 195,
-      image: "https://images.unsplash.com/photo-1464219789935-c2d9d9aba644?auto=format&fit=crop&w=900&q=80"
+      image: "photo/Vehicle/flatroof.png"
     },
     {
       id: "kdh-high",
@@ -90,7 +90,7 @@ const SITE_DATA = {
       maxPassengers: 12,
       dayRateUSD: 100,
       kmRateLKR: 235,
-      image: "https://images.unsplash.com/photo-1570125909238-79569a2c4f67?auto=format&fit=crop&w=900&q=80"
+      image: "photo/Vehicle/kdh.png"
     }
   ],
 
@@ -138,24 +138,24 @@ const SITE_DATA = {
   ],
 
   mapPlaces: [
-    { name: "Anuradhapura", category: "Culture & Heritage", x: 50, y: 18, bestTime: "May – Sep", speciality: "Ancient sacred city with grand stupas, stone ruins, and tranquil heritage atmosphere.", mustDo: ["Sacred city temples", "Ancient stupas & tanks", "Heritage walk"], img: "https://images.unsplash.com/photo-1527004013197-933c4bb611b3?auto=format&fit=crop&w=900&q=80" },
-    { name: "Polonnaruwa", category: "Culture & Heritage", x: 52, y: 37, bestTime: "May – Sep", speciality: "Medieval royal capital filled with carved stone statues, palaces, and peaceful ruins.", mustDo: ["Stone carvings", "Royal palace ruins", "Lakefront breeze"], img: "https://images.unsplash.com/photo-1588598198321-9735fd52df29?auto=format&fit=crop&w=900&q=80" },
-    { name: "Sigiriya", category: "Culture & Heritage", x: 64, y: 52, bestTime: "Jan – Apr", speciality: "Iconic rock fortress rising above lush greenery with ancient water gardens and views.", mustDo: ["Lion Rock climb", "Pidurangala sunrise", "Royal garden walk"], img: "https://images.unsplash.com/photo-1586611292717-f828b167408c?auto=format&fit=crop&w=900&q=80" },
-    { name: "Kandy", category: "Culture & Heritage", x: 37, y: 45, bestTime: "Jan – Apr", speciality: "Cultural hill city around Kandy Lake, home to sacred heritage and botanical gardens.", mustDo: ["Temple of the Tooth", "Kandy Lake walk", "Botanical Gardens"], img: "https://images.unsplash.com/photo-1588598198321-9735fd52df29?auto=format&fit=crop&w=900&q=80" },
-    { name: "Galle", category: "Culture & Heritage", x: 33, y: 83, bestTime: "Nov – Apr", speciality: "Historic coastal fort with cobblestone lanes, ocean ramparts, and lighthouse views.", mustDo: ["Dutch Fort ramparts", "Lighthouse walk", "Sunset coast"], img: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=900&q=80" },
-    { name: "Nuwara Eliya", category: "Hill Country", x: 46, y: 63, bestTime: "Feb – Apr", speciality: "Cool misty highland town surrounded by rolling tea estates, waterfalls, and mountain air.", mustDo: ["Tea plantations", "Gregory Lake", "Misty viewpoints"], img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80" },
-    { name: "Ella", category: "Hill Country", x: 56, y: 72, bestTime: "Jan – May", speciality: "Scenic hill village famous for the Nine Arches Bridge, lush valleys, and mountain trails.", mustDo: ["Nine Arches Bridge", "Little Adam's Peak", "Ravana Falls"], img: "https://images.unsplash.com/photo-1546708973-b33954f51132?auto=format&fit=crop&w=900&q=80" },
-    { name: "Haputale", category: "Hill Country", x: 49, y: 87, bestTime: "Jan – Apr", speciality: "Quiet ridge town offering sweeping views across southern plains and misty tea slopes.", mustDo: ["Ridge viewpoints", "Tea hills", "Cool mountain breeze"], img: "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=900&q=80" },
-    { name: "Mirissa", category: "Beaches", x: 39, y: 76, bestTime: "Nov – Apr", speciality: "Crescent bay with palm-lined shores, golden sunsets, and southern coast charm.", mustDo: ["Coconut Tree Hill", "Bay sunrise & swim", "Coastal views"], img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80" },
-    { name: "Weligama", category: "Beaches", x: 73, y: 65, bestTime: "Nov – Apr", speciality: "Wide sandy bay known for gentle surf waves, palms, and relaxed coastal mornings.", mustDo: ["Weligama Bay waves", "Beach walk", "Coastal relaxation"], img: "https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=900&q=80" },
-    { name: "Trincomalee", category: "Beaches", x: 64, y: 24, bestTime: "May – Sep", speciality: "Northeast coastal town with turquoise coves, clear water, and island reefs.", mustDo: ["Nilaveli & Marble Beach", "Pigeon Island", "Bay views"], img: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80" },
-    { name: "Pasikudah", category: "Beaches", x: 75, y: 42, bestTime: "May – Sep", speciality: "Calm, shallow turquoise bay on the east coast ideal for peaceful swims.", mustDo: ["Calm bay swimming", "Sunrise shore", "East coast breeze"], img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80" },
-    { name: "Yala National Park", category: "Wildlife", x: 61, y: 84, bestTime: "Feb – Jul", speciality: "Flagship wildlife sanctuary blending jungle, lagoons, and coast with rich animal life.", mustDo: ["Safari drive", "Leopard & elephant spotting", "Lagoon birds"], img: "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=900&q=80" },
-    { name: "Udawalawe", category: "Wildlife", x: 54, y: 29, bestTime: "All year", speciality: "Open grasslands and reservoir landscapes renowned for large herds of wild elephants.", mustDo: ["Elephant safari", "Reservoir views", "Open plains"], img: "https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=900&q=80" },
-    { name: "Minneriya", category: "Wildlife", x: 60, y: 41, bestTime: "Jul – Oct", speciality: "Ancient reservoir surrounded by forest where elephants gather along grassy shores.", mustDo: ["Elephant gathering", "Tank shoreline", "Wildlife viewing"], img: "https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=900&q=80" },
-    { name: "Kitulgala", category: "Adventure", x: 35, y: 63, bestTime: "May – Dec", speciality: "Lush rainforest river valley along the Kelani River known for outdoor adventure.", mustDo: ["White-water rafting", "Rainforest trails", "River activities"], img: "https://images.unsplash.com/photo-1530866495561-507c9faab2ed?auto=format&fit=crop&w=900&q=80" },
-    { name: "Arugam Bay", category: "Adventure", x: 77, y: 78, bestTime: "May – Sep", speciality: "Celebrated east-coast surf destination with point breaks, lagoons, and coastal energy.", mustDo: ["Point-break surfing", "Lagoon ride", "Sunset coast"], img: "https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=900&q=80" },
-    { name: "Riverston", category: "Adventure", x: 66, y: 74, bestTime: "Jan – Apr", speciality: "Highland ridge featuring wind-swept peaks, cloud forests, and dramatic views.", mustDo: ["Ridge hike", "Cloud forest walk", "Scenic drive"], img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80" }
+    { name: "Anuradhapura", category: "Culture & Heritage", x: 50, y: 18, bestTime: "May – Sep", speciality: "Ancient sacred city with grand stupas, stone ruins, and tranquil heritage atmosphere.", mustDo: ["Sacred city temples", "Ancient stupas & tanks", "Heritage walk"], img: "photo/Location/anuradhapuraya.jpg" },
+    { name: "Polonnaruwa", category: "Culture & Heritage", x: 52, y: 37, bestTime: "May – Sep", speciality: "Medieval royal capital filled with carved stone statues, palaces, and peaceful ruins.", mustDo: ["Stone carvings", "Royal palace ruins", "Lakefront breeze"], img: "photo/Location/polonnaruwa.jpg" },
+    { name: "Sigiriya", category: "Culture & Heritage", x: 64, y: 52, bestTime: "Jan – Apr", speciality: "Iconic rock fortress rising above lush greenery with ancient water gardens and views.", mustDo: ["Lion Rock climb", "Pidurangala sunrise", "Royal garden walk"], img: "photo/Location/sigirya.jpeg" },
+    { name: "Kandy", category: "Culture & Heritage", x: 37, y: 45, bestTime: "Jan – Apr", speciality: "Cultural hill city around Kandy Lake, home to sacred heritage and botanical gardens.", mustDo: ["Temple of the Tooth", "Kandy Lake walk", "Botanical Gardens"], img: "photo/Location/kandy.jpg" },
+    { name: "Galle", category: "Culture & Heritage", x: 33, y: 83, bestTime: "Nov – Apr", speciality: "Historic coastal fort with cobblestone lanes, ocean ramparts, and lighthouse views.", mustDo: ["Dutch Fort ramparts", "Lighthouse walk", "Sunset coast"], img: "photo/Location/galle.jpg" },
+    { name: "Nuwara Eliya", category: "Hill Country", x: 46, y: 63, bestTime: "Feb – Apr", speciality: "Cool misty highland town surrounded by rolling tea estates, waterfalls, and mountain air.", mustDo: ["Tea plantations", "Gregory Lake", "Misty viewpoints"], img: "photo/Location/nuwaraeliya.jpg" },
+    { name: "Ella", category: "Hill Country", x: 56, y: 72, bestTime: "Jan – May", speciality: "Scenic hill village famous for the Nine Arches Bridge, lush valleys, and mountain trails.", mustDo: ["Nine Arches Bridge", "Little Adam's Peak", "Ravana Falls"], img: "photo/Location/ella.jpg" },
+    { name: "Haputale", category: "Hill Country", x: 49, y: 87, bestTime: "Jan – Apr", speciality: "Quiet ridge town offering sweeping views across southern plains and misty tea slopes.", mustDo: ["Ridge viewpoints", "Tea hills", "Cool mountain breeze"], img: "photo/Location/haputale.jpg" },
+    { name: "Mirissa", category: "Beaches", x: 39, y: 76, bestTime: "Nov – Apr", speciality: "Crescent bay with palm-lined shores, golden sunsets, and southern coast charm.", mustDo: ["Coconut Tree Hill", "Bay sunrise & swim", "Coastal views"], img: "photo/Location/mirissa.jpg" },
+    { name: "Weligama", category: "Beaches", x: 73, y: 65, bestTime: "Nov – Apr", speciality: "Wide sandy bay known for gentle surf waves, palms, and relaxed coastal mornings.", mustDo: ["Weligama Bay waves", "Beach walk", "Coastal relaxation"], img: "photo/Location/weligama.jpg" },
+    { name: "Trincomalee", category: "Beaches", x: 64, y: 24, bestTime: "May – Sep", speciality: "Northeast coastal town with turquoise coves, clear water, and island reefs.", mustDo: ["Nilaveli & Marble Beach", "Pigeon Island", "Bay views"], img: "photo/Location/trincomalee.jpg" },
+    { name: "Pasikudah", category: "Beaches", x: 75, y: 42, bestTime: "May – Sep", speciality: "Calm, shallow turquoise bay on the east coast ideal for peaceful swims.", mustDo: ["Calm bay swimming", "Sunrise shore", "East coast breeze"], img: "photo/Location/Pasikuda.jpg" },
+    { name: "Yala National Park", category: "Wildlife", x: 61, y: 84, bestTime: "Feb – Jul", speciality: "Flagship wildlife sanctuary blending jungle, lagoons, and coast with rich animal life.", mustDo: ["Safari drive", "Leopard & elephant spotting", "Lagoon birds"], img: "photo/Location/yala.jpg" },
+    { name: "Udawalawe", category: "Wildlife", x: 54, y: 29, bestTime: "All year", speciality: "Open grasslands and reservoir landscapes renowned for large herds of wild elephants.", mustDo: ["Elephant safari", "Reservoir views", "Open plains"], img: "photo/Location/udawalawe.jpg" },
+    { name: "Minneriya", category: "Wildlife", x: 60, y: 41, bestTime: "Jul – Oct", speciality: "Ancient reservoir surrounded by forest where elephants gather along grassy shores.", mustDo: ["Elephant gathering", "Tank shoreline", "Wildlife viewing"], img: "photo/Location/minneriya.jpg" },
+    { name: "Kitulgala", category: "Adventure", x: 35, y: 63, bestTime: "May – Dec", speciality: "Lush rainforest river valley along the Kelani River known for outdoor adventure.", mustDo: ["White-water rafting", "Rainforest trails", "River activities"], img: "photo/Location/kitulgala.jpg" },
+    { name: "Arugam Bay", category: "Adventure", x: 77, y: 78, bestTime: "May – Sep", speciality: "Celebrated east-coast surf destination with point breaks, lagoons, and coastal energy.", mustDo: ["Point-break surfing", "Lagoon ride", "Sunset coast"], img: "photo/Location/arugambay.jpg" },
+    { name: "Riverston", category: "Adventure", x: 66, y: 74, bestTime: "Jan – Apr", speciality: "Highland ridge featuring wind-swept peaks, cloud forests, and dramatic views.", mustDo: ["Ridge hike", "Cloud forest walk", "Scenic drive"], img: "photo/Location/riverston.jpg" }
   ],
 
   experiences: [
@@ -164,75 +164,132 @@ const SITE_DATA = {
       location: "Yala National Park",
       category: "Wildlife",
       summary: "Morning or afternoon wildlife drive through coastal scrub, lagoons, and forests.",
-      image: "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=900&q=80"
+      image: "photo/Location/yala.jpg",
+      images: [
+        "photo/yalasafari/1.jpg",
+        "photo/yalasafari/2.jpg",
+        "photo/yalasafari/3.jpg"
+      ]
     },
     {
       title: "Udawalawe Elephant Safari",
       location: "Udawalawe",
       category: "Wildlife",
       summary: "Open grasslands and reservoir views known for wild elephant herds.",
-      image: "https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=900&q=80"
+      image: "photo/Location/udawalawe.jpg",
+      images: [
+        "photo/udawalawasafari/1.jpeg",
+        "photo/udawalawasafari/2.jpeg",
+        "photo/udawalawasafari/3.jpeg"
+      ]
     },
     {
       title: "White-Water Rafting",
       location: "Kitulgala",
       category: "Adventure",
       summary: "Exciting river rapids along the Kelani River surrounded by green rainforest.",
-      image: "https://images.unsplash.com/photo-1530866495561-507c9faab2ed?auto=format&fit=crop&w=900&q=80"
+      image: "photo/Location/kitulgala.jpg",
+      images: [
+        "photo/kitulgalawater/1.jpg",
+        "photo/kitulgalawater/2.jpg",
+        "photo/kitulgalawater/3.jpg"
+      ]
     },
     {
       title: "Mirissa Whale Watching",
       location: "Mirissa",
       category: "Beaches",
       summary: "Early morning boat outing off the south coast to spot whales and dolphins.",
-      image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"
+      image: "photo/Location/mirissa.jpg",
+      images: [
+        "photo/MirissaWhaleWatching/1.jpg",
+        "photo/MirissaWhaleWatching/2.png",
+        "photo/MirissaWhaleWatching/3.jpg"
+      ]
     },
     {
       title: "Surfing Lessons & Waves",
       location: "Weligama & Arugam Bay",
       category: "Beaches",
       summary: "Enjoy rolling waves and coastal surf sessions in welcoming bays.",
-      image: "https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=900&q=80"
+      image: "photo/Location/weligama.jpg",
+      images: [
+        "photo/SurfingLessons&Waves/1.jpg",
+        "photo/SurfingLessons&Waves/2.jpg",
+        "photo/SurfingLessons&Waves/3.jpg"
+      ]
     },
     {
       title: "Snorkeling & Coral Bays",
       location: "Trincomalee & Hikkaduwa",
       category: "Beaches",
       summary: "Clear water snorkeling, marine views, and relaxed coastal time.",
-      image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80"
+      image: "photo/Location/trincomalee.jpg",
+      images: [
+        "photo/Snorkeling&CoraBays/1.jpg",
+        "photo/Snorkeling&CoraBays/2.jpg",
+        "photo/Snorkeling&CoraBays/3.jpg"
+      ]
     },
     {
       title: "Jungle Zip-Line & Trails",
       location: "Kitulgala & Ella",
       category: "Adventure",
       summary: "Canopy thrills, lush valley trails, and active outdoor nature days.",
-      image: "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=900&q=80"
+      image: "photo/Location/riverston.jpg",
+      images: [
+        "photo/JungleZip-Line&Trails/1.jpg",
+        "photo/JungleZip-Line&Trails/2.jpg",
+        "photo/JungleZip-Line&Trails/3.jpg"
+      ]
     },
     {
       title: "Mountain & Sunrise Hikes",
       location: "Ella & Haputale",
       category: "Hill Country",
       summary: "Scenic ridge walks, Little Adam's Peak, and cool highland viewpoints.",
-      image: "https://images.unsplash.com/photo-1546708973-b33954f51132?auto=format&fit=crop&w=900&q=80"
+      image: "photo/Location/ella.jpg",
+      images: [
+        "photo/Mountain&SunriseHikes/1.jpg",
+        "photo/Mountain&SunriseHikes/2.jpg",
+        "photo/Mountain&SunriseHikes/3.jpg"
+      ]
     },
     {
       title: "Ancient Rock & Temple Visits",
       location: "Sigiriya & Kandy",
       category: "Culture & Heritage",
       summary: "Explore historic fortresses, sacred heritage sites, and cultural landmarks.",
-      image: "https://images.unsplash.com/photo-1586611292717-f828b167408c?auto=format&fit=crop&w=900&q=80"
+      image: "photo/Location/sigirya.jpeg",
+      images: [
+        "photo/AncientRock&TempleVisits/1.jpg",
+        "photo/AncientRock&TempleVisits/2.jpg",
+        "photo/AncientRock&TempleVisits/3.jpg"
+      ]
     }
   ],
 
   galleryPhotos: [
-    "https://images.unsplash.com/photo-1546708973-b33954f51132?auto=format&fit=crop&w=900&q=80",
-    "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80",
-    "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
-    "https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=900&q=80",
-    "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=900&q=80",
-    "https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=900&q=80",
-    "https://images.unsplash.com/photo-1586611292717-f828b167408c?auto=format&fit=crop&w=900&q=80",
-    "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=900&q=80"
+    "photo/yalasafari/1.jpg",
+    "photo/yalasafari/2.jpg",
+    "photo/yalasafari/3.jpg",
+    "photo/JungleZip-Line&Trails/1.jpg",
+    "photo/JungleZip-Line&Trails/2.jpg",
+    "photo/JungleZip-Line&Trails/3.jpg",
+    "photo/Snorkeling&CoraBays/1.jpg",
+    "photo/Snorkeling&CoraBays/2.jpg",
+    "photo/Snorkeling&CoraBays/3.jpg",
+    "photo/MirissaWhaleWatching/1.jpg",
+    "photo/MirissaWhaleWatching/2.png",
+    "photo/MirissaWhaleWatching/3.jpg",
+    "photo/kitulgalawater/1.jpg",
+    "photo/kitulgalawater/2.jpg",
+    "photo/kitulgalawater/3.jpg",
+    "photo/Mountain&SunriseHikes/2.jpg",
+    "photo/Mountain&SunriseHikes/3.jpg",
+    "photo/AncientRock&TempleVisits/1.jpg",
+    "photo/AncientRock&TempleVisits/2.jpg",
+    "photo/AncientRock&TempleVisits/3.jpg"
   ]
 };
 
