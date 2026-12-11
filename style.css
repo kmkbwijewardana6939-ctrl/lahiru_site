@@ -785,8 +785,89 @@ h3 { font-size: 1.06rem; font-weight: 700; margin-bottom: 4px; }
 }
 
 /* =========================================
-   ALWAYS-VISIBLE ASSISTANT & FLOATING BUTTON SET
+   MOBILE WELCOME ANIMATION & FIXED ASSISTANT
    ========================================= */
+@keyframes phoneWelcomeRise {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes phoneWelcomeFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-slideshow .hero-inner,
+.page-hero-banner .page-hero-inner,
+.hero-inner,
+.page-hero-inner {
+  animation: phoneWelcomeRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+.hero-slideshow .hero-script,
+.hero-slideshow .eyebrow,
+.page-hero-banner .eyebrow,
+.hero-slideshow h1,
+.page-hero-banner h1,
+.hero-slideshow .hero-sub,
+.page-hero-banner .hero-sub,
+.hero-slideshow .hero-cta,
+.hero-slideshow .hero-checks {
+  animation: phoneWelcomeFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+@media (max-width: 768px) {
+  body {
+    animation: pageWelcomeFade 0.55s ease-out both;
+  }
+
+  .hero-slideshow,
+  .page-hero-banner,
+  .hero-inner,
+  .page-hero-inner,
+  .hero-slideshow .hero-inner,
+  .page-hero-banner .page-hero-inner {
+    opacity: 1 !important;
+  }
+
+  .hero-slideshow .hero-inner,
+  .page-hero-banner .page-hero-inner,
+  .hero-inner,
+  .page-hero-inner {
+    animation: phoneWelcomeRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both !important;
+  }
+
+  .hero-slideshow .hero-script,
+  .hero-slideshow .eyebrow,
+  .page-hero-banner .eyebrow,
+  .hero-slideshow h1,
+  .page-hero-banner h1,
+  .hero-slideshow .hero-sub,
+  .page-hero-banner .hero-sub,
+  .hero-slideshow .hero-cta,
+  .hero-slideshow .hero-checks {
+    animation: phoneWelcomeFadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both !important;
+  }
+
+  .scroll-reveal-ready [data-scroll-reveal],
+  .scroll-reveal-ready .travel-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 .tour-assistant-wrap,
 #tourAssistantWrap,
 .floating-stack-buttons,
@@ -797,7 +878,6 @@ h3 { font-size: 1.06rem; font-weight: 700; margin-bottom: 4px; }
   opacity: 1 !important;
   visibility: visible !important;
   pointer-events: auto !important;
-  transform: none !important;
   clip-path: none !important;
   mask: none !important;
   -webkit-mask: none !important;
@@ -806,48 +886,51 @@ h3 { font-size: 1.06rem; font-weight: 700; margin-bottom: 4px; }
 .tour-assistant-wrap,
 #tourAssistantWrap {
   position: fixed !important;
-  right: 16px !important;
-  bottom: 16px !important;
+  top: auto !important;
+  left: auto !important;
+  right: 12px !important;
+  bottom: 14px !important;
   z-index: 2147483647 !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: flex-end !important;
-  gap: 8px !important;
+  gap: 7px !important;
   max-width: calc(100vw - 24px) !important;
+  margin: 0 !important;
 }
 
 .floating-stack-buttons {
   display: flex !important;
   flex-direction: column !important;
   align-items: flex-end !important;
-  gap: 8px !important;
+  gap: 7px !important;
 }
 
 .assistant-fab {
   display: inline-flex !important;
   align-items: center !important;
-  gap: 9px !important;
+  gap: 8px !important;
   background: var(--navy, #0b2239) !important;
   color: #ffffff !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.2) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.22) !important;
   border-radius: 999px !important;
-  padding: 5px 15px 5px 5px !important;
+  padding: 5px 14px 5px 5px !important;
   font-weight: 800 !important;
-  font-size: 0.82rem !important;
+  font-size: 0.78rem !important;
   cursor: pointer !important;
-  box-shadow: 0 10px 24px rgba(11, 34, 57, 0.28) !important;
+  box-shadow: 0 8px 22px rgba(11, 34, 57, 0.3) !important;
 }
 
 .floating-channel-btn {
   display: inline-flex !important;
   align-items: center !important;
-  gap: 7px !important;
+  gap: 6px !important;
   border-radius: 999px !important;
-  padding: 7px 15px !important;
+  padding: 6px 13px !important;
   font-weight: 700 !important;
-  font-size: 0.8rem !important;
+  font-size: 0.76rem !important;
   color: #ffffff !important;
-  box-shadow: 0 8px 18px rgba(11, 34, 57, 0.22) !important;
+  box-shadow: 0 6px 16px rgba(11, 34, 57, 0.24) !important;
 }
 
 .floating-wa-btn {
@@ -860,11 +943,11 @@ h3 { font-size: 1.06rem; font-weight: 700; margin-bottom: 4px; }
 
 .assistant-panel {
   position: relative !important;
-  width: min(358px, calc(100vw - 32px)) !important;
+  width: min(350px, calc(100vw - 24px)) !important;
   background: #ffffff !important;
   border: 1px solid var(--border, #e3e8ee) !important;
   border-radius: 18px !important;
-  box-shadow: 0 20px 44px rgba(11, 34, 57, 0.22) !important;
+  box-shadow: 0 20px 44px rgba(11, 34, 57, 0.24) !important;
   overflow: hidden !important;
   margin-bottom: 4px !important;
   z-index: 2147483647 !important;
