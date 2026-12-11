@@ -40,7 +40,7 @@ const SITE_DATA = {
     },
     {
       id: "wagonr",
-      category: "Compact · Wagon R",
+      category: "Mini Car",
       models: ["Suzuki Wagon R"],
       maxPassengers: 3,
       dayRateUSD: 45,
@@ -49,16 +49,16 @@ const SITE_DATA = {
     },
     {
       id: "semi",
-      category: "Semi-Luxury · Car",
+      category: "Semi Car",
       models: ["Toyota Axio"],
       maxPassengers: 3,
       dayRateUSD: 55,
       kmRateLKR: 125,
-      image: "photo/Vehicle/axio.png"
+      image: "photo/Vehicle/premise.png"
     },
     {
       id: "minivan",
-      category: "Family · Mini Van",
+      category: "Mini Van",
       models: ["Suzuki Every / NV200"],
       maxPassengers: 5,
       dayRateUSD: 60,
@@ -67,12 +67,12 @@ const SITE_DATA = {
     },
     {
       id: "car",
-      category: "Comfort · Sedan Car",
+      category: "Sedan Car",
       models: ["Toyota Prius / Premise"],
       maxPassengers: 4,
       dayRateUSD: 65,
       kmRateLKR: 145,
-      image: "photo/Vehicle/premise.png"
+      image: "photo/Vehicle/axio.png"
     },
     {
       id: "kdh-flat",
@@ -290,6 +290,7 @@ const SITE_DATA = {
     "photo/AncientRock&TempleVisits/1.jpg",
     "photo/AncientRock&TempleVisits/2.jpg",
     "photo/AncientRock&TempleVisits/3.jpg"
+
   ]
 };
 

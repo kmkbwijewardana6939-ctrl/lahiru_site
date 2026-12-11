@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LAHIRU TOURS AND TRAVELS — Private Sri Lanka Tours &amp; Transfers</title>
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
     /* Home Page Header: Clean Transparent at Top, ~75% White Glass on Scroll */
     #mainTopbar.transparent-top:not(.is-scrolled) {
@@ -545,46 +544,95 @@
       to { transform: scale(1); opacity: 1; }
     }
 
-    /* One-Way Map Pin Box */
-    .oneway-map-box {
-      margin-top: 14px;
-      border: 1.5px solid var(--navy);
-      border-radius: 14px;
-      overflow: hidden;
-      background: #ffffff;
-      display: none;
+    /* Type-to-Search Autocomplete + White Current Location Bar */
+    .loc-autocomplete-wrap {
+      position: relative;
     }
-    .oneway-map-box.open {
+    .loc-input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .loc-input-box input {
+      padding-right: 34px;
+    }
+    .loc-clear-btn {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1;
+      padding: 2px 5px;
+    }
+    .loc-clear-btn:hover {
+      color: var(--navy);
+    }
+    .loc-suggest-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 140;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      box-shadow: 0 16px 36px rgba(11, 34, 57, 0.22);
+      max-height: 290px;
+      overflow-y: auto;
+      margin-top: 4px;
+    }
+    .loc-suggest-menu.open {
       display: block;
     }
-    .oneway-map-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 9px 12px;
-      background: var(--navy);
-      color: #ffffff;
-      font-size: 0.84rem;
-      font-weight: 700;
-      flex-wrap: wrap;
-    }
-    .oneway-map-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 8px 12px;
-      background: var(--surface-alt);
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
-      font-size: 0.82rem;
-    }
-    #oneWayPinMap {
+    .loc-suggest-item {
       width: 100%;
-      height: 250px;
-      z-index: 1;
-      cursor: crosshair;
+      text-align: left;
+      background: #ffffff;
+      border: none;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      color: #0f172a;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      line-height: 1.35;
+    }
+    .loc-suggest-item:last-child {
+      border-bottom: none;
+    }
+    .loc-suggest-item:hover {
+      background: #f1f5f9;
+    }
+    .loc-suggest-main {
+      display: block;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .loc-suggest-sub {
+      display: block;
+      font-size: 0.76rem;
+      color: #475569;
+      margin-top: 1px;
+    }
+    .loc-current-opt {
+      font-weight: 700;
+      color: #ffffff !important;
+      background: #1e293b !important;
+      border-bottom: 1px solid #334155 !important;
+      align-items: center;
+    }
+    .loc-current-opt span {
+      color: #ffffff !important;
+    }
+    .loc-current-opt:hover {
+      background: #0f172a !important;
     }
   </style>
 </head>
@@ -691,32 +739,28 @@
       <h2>One-Way Drop Calculator</h2>
       <div class="route-dash-line"></div>
       <p class="section-sub">
-        Choose your pick-up, drop-off, or pin any spot on the map to calculate distance &amp; one-way transfer estimate.
+        Search any hotel, garden, town, junction, or address in Sri Lanka—or use your current location—to auto-calculate distance &amp; one-way transfer estimate.
       </p>
 
       <div class="card calc-grid">
         <div>
           <div class="grid-2">
-            <div class="field">
-              <div class="field-label-row">
-                <span>Pick-up</span>
-                <div style="display:flex; gap:5px;">
-                  <button type="button" id="livePickupBtn" class="live-loc-btn">📍 Live</button>
-                  <button type="button" id="owPickupMapBtn" class="live-loc-btn">🗺️ Map</button>
-                </div>
+            <div class="field loc-autocomplete-wrap">
+              <span>Pick-up</span>
+              <div class="loc-input-box">
+                <input id="dropStartLoc" type="text" autocomplete="off" placeholder="Search any place in Sri Lanka..." />
+                <button type="button" id="clearDropStartBtn" class="loc-clear-btn" title="Clear" aria-label="Clear pick-up">×</button>
               </div>
-              <select id="dropStartLoc"></select>
+              <div id="dropStartMenu" class="loc-suggest-menu"></div>
             </div>
 
-            <div class="field">
-              <div class="field-label-row">
-                <span>Drop-off</span>
-                <div style="display:flex; gap:5px;">
-                  <button type="button" id="liveDropBtn" class="live-loc-btn">📍 Live</button>
-                  <button type="button" id="owDropMapBtn" class="live-loc-btn">🗺️ Map</button>
-                </div>
+            <div class="field loc-autocomplete-wrap">
+              <span>Drop-off</span>
+              <div class="loc-input-box">
+                <input id="dropEndLoc" type="text" autocomplete="off" placeholder="Search any place in Sri Lanka..." />
+                <button type="button" id="clearDropEndBtn" class="loc-clear-btn" title="Clear" aria-label="Clear drop-off">×</button>
               </div>
-              <select id="dropEndLoc"></select>
+              <div id="dropEndMenu" class="loc-suggest-menu"></div>
             </div>
           </div>
 
@@ -730,28 +774,16 @@
           <div class="km-row">
             <label class="field grow">
               <span>Distance (km)</span>
-              <input id="dropKm" type="number" min="0" placeholder="Enter or auto-calculate km" />
+              <input id="dropKm" type="number" min="0" placeholder="Auto-calculated km" />
             </label>
             <button type="button" id="recalcDropKmBtn" class="btn btn-light">Auto KM</button>
-          </div>
-
-          <div id="oneWayMapBox" class="oneway-map-box">
-            <div class="oneway-map-head">
-              <span id="oneWayMapTitle">Click anywhere on the map to set Pick-up</span>
-              <button type="button" id="closeOneWayMapBtn" style="background:none;border:none;color:#fff;font-size:1.15rem;cursor:pointer;">×</button>
-            </div>
-            <div class="oneway-map-bar">
-              <span id="oneWayPinText" style="font-weight:700; color:var(--navy);">Click on the map to place pin</span>
-              <button type="button" id="confirmOneWayPinBtn" class="btn btn-primary" style="padding:5px 12px; font-size:0.78rem;">✓ Set Pin Location</button>
-            </div>
-            <div id="oneWayPinMap"></div>
           </div>
         </div>
 
         <div class="summary-box">
           <span class="muted small">Estimated One-Way Price</span>
           <div id="dropTotal" class="total-price">—</div>
-          <p id="dropRateInfo" class="muted small">Select pick-up, drop-off, and vehicle.</p>
+          <p id="dropRateInfo" class="muted small">Search or select pick-up, drop-off, and vehicle.</p>
           <a id="dropWaBtn" class="btn btn-wa full-btn" target="_blank" rel="noopener">Book Drop on WhatsApp</a>
           <a id="dropPlanLink" href="plan-your-trip.html" class="btn btn-amber full-btn">Open in Plan Your Tour</a>
         </div>
@@ -925,7 +957,6 @@
   <script src="data.js"></script>
   <script src="calculator.js"></script>
   <script src="assistant.js"></script>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
     const CUSTOM_VEHICLE_RATES = {
       alto: { kmRateLKR: 100, dayRateUSD: 55 },
@@ -963,11 +994,7 @@
             override = fallbackOrder[idx] || { kmRateLKR: v.kmRateLKR, dayRateUSD: v.dayRateUSD };
           }
         }
-        return {
-          ...v,
-          kmRateLKR: override.kmRateLKR,
-          dayRateUSD: override.dayRateUSD
-        };
+        return { ...v, kmRateLKR: override.kmRateLKR, dayRateUSD: override.dayRateUSD };
       });
     }
 
@@ -1005,7 +1032,6 @@
       revealItems.forEach(el => el.classList.add("shown"));
     }
 
-    // Render 3 Rotating Sri Lankan Traditional Designs on Hero Slideshow
     const heroTradLayer = document.getElementById("heroTradLayer");
     if (heroTradLayer) {
       const tradWheel1 = `
@@ -1123,8 +1149,15 @@
       `).join("");
     }
 
+    /* =========================================================================
+       ONE-WAY DROP CALCULATOR: AUTO KM + WHATSAPP LOCATION LINKS
+       ========================================================================= */
     const dropStartLoc = document.getElementById("dropStartLoc");
     const dropEndLoc = document.getElementById("dropEndLoc");
+    const dropStartMenu = document.getElementById("dropStartMenu");
+    const dropEndMenu = document.getElementById("dropEndMenu");
+    const clearDropStartBtn = document.getElementById("clearDropStartBtn");
+    const clearDropEndBtn = document.getElementById("clearDropEndBtn");
     const dropVehicle = document.getElementById("dropVehicle");
     const dropKm = document.getElementById("dropKm");
     const recalcDropKmBtn = document.getElementById("recalcDropKmBtn");
@@ -1132,145 +1165,346 @@
     const dropRateInfo = document.getElementById("dropRateInfo");
     const dropWaBtn = document.getElementById("dropWaBtn");
     const dropPlanLink = document.getElementById("dropPlanLink");
-    const livePickupBtn = document.getElementById("livePickupBtn");
-    const liveDropBtn = document.getElementById("liveDropBtn");
     const liveLocStatus = document.getElementById("liveLocStatus");
 
-    const owPickupMapBtn = document.getElementById("owPickupMapBtn");
-    const owDropMapBtn = document.getElementById("owDropMapBtn");
-    const closeOneWayMapBtn = document.getElementById("closeOneWayMapBtn");
-    const oneWayMapBox = document.getElementById("oneWayMapBox");
-    const oneWayMapTitle = document.getElementById("oneWayMapTitle");
-    const oneWayPinText = document.getElementById("oneWayPinText");
-    const confirmOneWayPinBtn = document.getElementById("confirmOneWayPinBtn");
+    const selectedCoords = { from: null, to: null };
 
-    const owPinnedCoords = { from: null, to: null };
-    let owMapTarget = "from";
-    let owPendingPin = null;
+    const KNOWN_SL_PLACES = [
+      { name: "BIA Arrival Terminal, Katunayake, Sri Lanka", sub: "Bandaranaike International Airport", coords: [7.1808, 79.8841] },
+      { name: "Colombo, Sri Lanka", sub: "Western Province", coords: [6.9271, 79.8612] },
+      { name: "Negombo, Sri Lanka", sub: "Western Province", coords: [7.2008, 79.8737] },
+      { name: "Kandy, Sri Lanka", sub: "Central Province", coords: [7.2906, 80.6337] },
+      { name: "Royal Botanic Gardens, Peradeniya, Kandy, Sri Lanka", sub: "Botanical Garden · Central Province", coords: [7.2740, 80.5960] },
+      { name: "Mawanella, Sri Lanka", sub: "Kegalle District, Sabaragamuwa Province", coords: [7.2467, 80.4536] },
+      { name: "Uthuwankanda, Mawanella, Sri Lanka", sub: "Kegalle District", coords: [7.2467, 80.4536] },
+      { name: "Kegalle, Sri Lanka", sub: "Sabaragamuwa Province", coords: [7.2513, 80.3464] },
+      { name: "Sigiriya, Sri Lanka", sub: "Central Province", coords: [7.9570, 80.7603] },
+      { name: "Dambulla, Sri Lanka", sub: "Central Province", coords: [7.8731, 80.6511] },
+      { name: "Nuwara Eliya, Sri Lanka", sub: "Central Province", coords: [6.9497, 80.7891] },
+      { name: "Hakgala Botanical Garden, Nuwara Eliya, Sri Lanka", sub: "Botanical Garden · Central Province", coords: [6.9228, 80.8211] },
+      { name: "Ella, Sri Lanka", sub: "Uva Province", coords: [6.8667, 81.0466] },
+      { name: "Haputale, Sri Lanka", sub: "Badulla District, Uva Province", coords: [6.7686, 80.9586] },
+      { name: "Yala National Park, Sri Lanka", sub: "Southern / Uva Province", coords: [6.3667, 81.5167] },
+      { name: "Galle, Sri Lanka", sub: "Southern Province", coords: [6.0535, 80.2210] },
+      { name: "Unawatuna, Sri Lanka", sub: "Galle District, Southern Province", coords: [6.0174, 80.2489] },
+      { name: "Mirissa, Sri Lanka", sub: "Matara District, Southern Province", coords: [5.9483, 80.4716] },
+      { name: "Weligama, Sri Lanka", sub: "Matara District, Southern Province", coords: [5.9746, 80.4290] },
+      { name: "Hikkaduwa, Sri Lanka", sub: "Galle District, Southern Province", coords: [6.1408, 80.1028] },
+      { name: "Bentota, Sri Lanka", sub: "Southern Province", coords: [6.4259, 79.9958] },
+      { name: "Tangalle, Sri Lanka", sub: "Hambantota District, Southern Province", coords: [6.0244, 80.7981] },
+      { name: "Arugam Bay, Sri Lanka", sub: "Ampara District, Eastern Province", coords: [6.8402, 81.8369] },
+      { name: "Trincomalee, Sri Lanka", sub: "Eastern Province", coords: [8.5874, 81.2152] },
+      { name: "Anuradhapura, Sri Lanka", sub: "North Central Province", coords: [8.3114, 80.4037] },
+      { name: "Polonnaruwa, Sri Lanka", sub: "North Central Province", coords: [7.9403, 81.0188] },
+      { name: "Jaffna, Sri Lanka", sub: "Northern Province", coords: [9.6615, 80.0255] },
+      { name: "Kitulgala, Sri Lanka", sub: "Kegalle District, Sabaragamuwa Province", coords: [6.9896, 80.4150] }
+    ];
 
-    const locOpts = `<option value="">— Select location —</option>` +
-      SITE_DATA.locations.map(l => `<option value="${l.name}">${l.name}</option>`).join("");
-    dropStartLoc.innerHTML = locOpts;
-    dropEndLoc.innerHTML = locOpts;
-    dropStartLoc.value = "";
-    dropEndLoc.value = "";
+    if (typeof SITE_DATA !== "undefined") {
+      if (Array.isArray(SITE_DATA.mapPlaces)) {
+        SITE_DATA.mapPlaces.forEach(mp => {
+          const full = mp.name.includes("Sri Lanka") ? mp.name : `${mp.name}, Sri Lanka`;
+          if (!KNOWN_SL_PLACES.some(k => k.name.toLowerCase() === full.toLowerCase())) {
+            KNOWN_SL_PLACES.push({ name: full, sub: mp.category || "Sri Lanka", coords: [mp.lat, mp.lng] });
+          }
+        });
+      }
+      if (Array.isArray(SITE_DATA.locations)) {
+        SITE_DATA.locations.forEach(loc => {
+          const full = loc.name.includes("Sri Lanka") ? loc.name : `${loc.name}, Sri Lanka`;
+          if (!KNOWN_SL_PLACES.some(k => k.name.toLowerCase() === full.toLowerCase())) {
+            KNOWN_SL_PLACES.push({ name: full, sub: "Sri Lanka", coords: null });
+          }
+        });
+      }
+    }
 
     dropVehicle.innerHTML = `<option value="">— Select vehicle —</option>` +
       VEHICLES_LIST.map(v => `<option value="${v.id}">${v.category} (${v.kmRateLKR} LKR/km · $${v.dayRateUSD}/day)</option>`).join("");
     dropVehicle.value = "";
     dropKm.value = "";
 
-    const owMap = L.map("oneWayPinMap").setView([7.2906, 80.6337], 8);
-    const owGoogleRoad = L.tileLayer("https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", { maxZoom: 20, attribution: "Google Maps" });
-    const owGoogleSat = L.tileLayer("https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}", { maxZoom: 20, attribution: "Google Maps" });
-    owGoogleRoad.addTo(owMap);
-    L.control.layers({ "Google Map": owGoogleRoad, "Google Satellite": owGoogleSat }).addTo(owMap);
-
-    let owMarker = null;
-
-    function placeOwMarker(lat, lng, label) {
-      if (!owMarker) {
-        owMarker = L.marker([lat, lng], { draggable: true }).addTo(owMap);
-        owMarker.on("dragend", () => {
-          const pos = owMarker.getLatLng();
-          setOwPendingPin(pos.lat, pos.lng);
-        });
-      } else {
-        owMarker.setLatLng([lat, lng]);
+    function makeMapsLink(label, coords) {
+      if (coords && Array.isArray(coords) && coords.length === 2) {
+        return `https://www.google.com/maps/search/?api=1&query=${coords[0]},${coords[1]}`;
       }
-      if (label) owMarker.bindPopup(label).openPopup();
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(label || "Sri Lanka")}`;
     }
 
-    async function setOwPendingPin(lat, lng) {
-      const rLat = Number(lat.toFixed(5));
-      const rLng = Number(lng.toFixed(5));
-      let label = `Spot (${rLat}, ${rLng})`;
-      oneWayPinText.textContent = `Finding road/area... (${rLat}, ${rLng})`;
+    async function searchAllSriLankaPlaces(query) {
+      const q = query.trim();
+      const ql = q.toLowerCase();
+
+      const localMatches = KNOWN_SL_PLACES
+        .filter(p => !ql || p.name.toLowerCase().includes(ql) || p.sub.toLowerCase().includes(ql))
+        .slice(0, 8)
+        .map(p => ({ label: p.name, sub: p.sub, coords: p.coords }));
+
+      if (q.length < 2) {
+        return localMatches;
+      }
+
+      const combined = [];
+
       try {
-        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${rLat}&lon=${rLng}&zoom=17`);
-        if (res.ok) {
-          const j = await res.json();
-          const parts = (j.display_name || "").split(",").slice(0, 2).map(s => s.trim()).filter(Boolean);
-          if (parts.length) label = parts.join(", ");
+        const nomUrl = `https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=lk&addressdetails=1&limit=10&q=${encodeURIComponent(q)}`;
+        const nomRes = await fetch(nomUrl, { headers: { "Accept": "application/json" } });
+        if (nomRes.ok) {
+          const nomArr = await nomRes.json();
+          nomArr.forEach(item => {
+            const parts = (item.display_name || "").split(",").map(s => s.trim()).filter(Boolean);
+            const cleanFull = parts.length ? parts.join(", ") : item.display_name;
+            const title = parts[0] || cleanFull;
+            const subtitle = parts.slice(1, 4).join(", ") || "Sri Lanka";
+            combined.push({
+              label: cleanFull.includes("Sri Lanka") ? cleanFull : `${cleanFull}, Sri Lanka`,
+              title,
+              sub: subtitle,
+              coords: [Number(Number(item.lat).toFixed(5)), Number(Number(item.lon).toFixed(5))]
+            });
+          });
         }
       } catch (_) {}
-      owPendingPin = { label, lat: rLat, lng: rLng };
-      oneWayPinText.textContent = `Pinned: ${label}`;
-      placeOwMarker(rLat, rLng, label);
+
+      try {
+        const phUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(q + " Sri Lanka")}&limit=8`;
+        const phRes = await fetch(phUrl);
+        if (phRes.ok) {
+          const phJson = await phRes.json();
+          const feats = Array.isArray(phJson.features) ? phJson.features : [];
+          feats.forEach(f => {
+            const pr = f.properties || {};
+            const gm = (f.geometry && Array.isArray(f.geometry.coordinates)) ? f.geometry.coordinates : null;
+            if (pr.country && String(pr.country).toLowerCase() !== "sri lanka") return;
+            const namePart = pr.name || pr.street || pr.city || "";
+            const areaParts = [pr.street, pr.district, pr.city, pr.state, "Sri Lanka"]
+              .map(s => (s || "").trim())
+              .filter((v, i, a) => v && v.toLowerCase() !== namePart.toLowerCase() && a.indexOf(v) === i);
+            const fullLabel = [namePart, ...areaParts].filter(Boolean).join(", ");
+            if (fullLabel) {
+              combined.push({
+                label: fullLabel,
+                title: namePart || fullLabel,
+                sub: areaParts.join(", ") || "Sri Lanka",
+                coords: gm ? [Number(Number(gm[1]).toFixed(5)), Number(Number(gm[0]).toFixed(5))] : null
+              });
+            }
+          });
+        }
+      } catch (_) {}
+
+      localMatches.forEach(lm => {
+        const parts = lm.label.split(",").map(s => s.trim());
+        combined.push({
+          label: lm.label,
+          title: parts[0] || lm.label,
+          sub: lm.sub || parts.slice(1).join(", ") || "Sri Lanka",
+          coords: lm.coords
+        });
+      });
+
+      return combined.filter((item, idx, arr) =>
+        arr.findIndex(x => x.label.toLowerCase() === item.label.toLowerCase()) === idx
+      ).slice(0, 10);
     }
 
-    owMap.on("click", e => setOwPendingPin(e.latlng.lat, e.latlng.lng));
+    function attachLocationSearch({ inputEl, menuEl, clearBtnEl, onPick }) {
+      let timer = null;
+      let reqSeq = 0;
 
-    function ensureOption(selectEl, label) {
-      let opt = Array.from(selectEl.options).find(o => o.value === label);
-      if (!opt) {
-        opt = document.createElement("option");
-        opt.value = label;
-        opt.textContent = `📍 ${label}`;
-        selectEl.prepend(opt);
+      async function showMenu(query) {
+        const seq = ++reqSeq;
+        const list = await searchAllSriLankaPlaces(query);
+        if (seq !== reqSeq) return;
+
+        let html = `
+          <button type="button" class="loc-suggest-item loc-current-opt" data-cur="1">
+            <span>◎</span>
+            <span>Use my current location</span>
+          </button>
+        `;
+
+        html += list.map((item, idx) => {
+          const titleTxt = item.title || item.label.split(",")[0];
+          const subTxt = item.sub || item.label.split(",").slice(1).join(", ");
+          return `
+            <button type="button" class="loc-suggest-item" data-idx="${idx}">
+              <span>📍</span>
+              <span>
+                <span class="loc-suggest-main">${titleTxt}</span>
+                <span class="loc-suggest-sub">${subTxt}</span>
+              </span>
+            </button>
+          `;
+        }).join("");
+
+        menuEl.innerHTML = html;
+        menuEl.classList.add("open");
+
+        const curBtn = menuEl.querySelector('[data-cur="1"]');
+        if (curBtn) {
+          curBtn.addEventListener("click", () => {
+            menuEl.classList.remove("open");
+            if (!navigator.geolocation) {
+              liveLocStatus.textContent = "Geolocation is not supported in this browser.";
+              return;
+            }
+            liveLocStatus.textContent = "Detecting your current location...";
+            navigator.geolocation.getCurrentPosition(
+              async pos => {
+                const lat = Number(pos.coords.latitude.toFixed(5));
+                const lng = Number(pos.coords.longitude.toFixed(5));
+                let placeName = `Current Location (${lat}, ${lng}), Sri Lanka`;
+                try {
+                  const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=18`);
+                  if (r.ok) {
+                    const j = await r.json();
+                    const sName = (j.display_name || "").split(",").slice(0, 4).map(s => s.trim()).filter(Boolean).join(", ");
+                    if (sName) placeName = sName;
+                  }
+                } catch (_) {}
+                inputEl.value = placeName;
+                liveLocStatus.textContent = `Current location set: ${placeName}`;
+                await onPick({ label: placeName, coords: [lat, lng] });
+              },
+              () => {
+                liveLocStatus.textContent = "Could not detect current location. Please allow GPS or type a place.";
+              }
+            );
+          });
+        }
+
+        menuEl.querySelectorAll("[data-idx]").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const item = list[Number(btn.dataset.idx)];
+            if (!item) return;
+            inputEl.value = item.label;
+            menuEl.classList.remove("open");
+            await onPick(item);
+          });
+        });
       }
-      selectEl.value = label;
+
+      inputEl.addEventListener("focus", () => showMenu(inputEl.value));
+      inputEl.addEventListener("input", () => {
+        onPick({ label: inputEl.value, coords: null });
+        clearTimeout(timer);
+        timer = setTimeout(() => showMenu(inputEl.value), 140);
+      });
+
+      clearBtnEl.addEventListener("click", () => {
+        inputEl.value = "";
+        onPick({ label: "", coords: null });
+        showMenu("");
+        inputEl.focus();
+      });
+
+      document.addEventListener("click", e => {
+        if (!inputEl.closest(".loc-autocomplete-wrap").contains(e.target)) {
+          menuEl.classList.remove("open");
+        }
+      });
     }
 
-    function openOwMap(target) {
-      owMapTarget = target;
-      oneWayMapTitle.textContent = target === "from"
-        ? "Click anywhere on the map (road, estate, village) for Pick-up"
-        : "Click anywhere on the map (road, estate, village) for Drop-off";
-      oneWayMapBox.classList.add("open");
-      setTimeout(() => owMap.invalidateSize(), 80);
+    function getCoords(name, role) {
+      if (role === "from" && selectedCoords.from) return selectedCoords.from;
+      if (role === "to" && selectedCoords.to) return selectedCoords.to;
+      const clean = String(name || "").toLowerCase();
+      const found = KNOWN_SL_PLACES.find(item =>
+        item.name.toLowerCase() === clean ||
+        clean.includes(item.name.split(",")[0].toLowerCase())
+      );
+      return found ? found.coords : null;
     }
 
-    owPickupMapBtn.addEventListener("click", () => openOwMap("from"));
-    owDropMapBtn.addEventListener("click", () => openOwMap("to"));
-    closeOneWayMapBtn.addEventListener("click", () => oneWayMapBox.classList.remove("open"));
-
-    confirmOneWayPinBtn.addEventListener("click", () => {
-      if (!owPendingPin) return;
-      if (owMapTarget === "from") {
-        owPinnedCoords.from = { ...owPendingPin };
-        ensureOption(dropStartLoc, owPendingPin.label);
-        liveLocStatus.textContent = `Pick-up pin set: ${owPendingPin.label}`;
-      } else {
-        owPinnedCoords.to = { ...owPendingPin };
-        ensureOption(dropEndLoc, owPendingPin.label);
-        liveLocStatus.textContent = `Drop-off pin set: ${owPendingPin.label}`;
-      }
-      updateDropKmIfBothSelected();
-      renderDropCalc();
-    });
-
-    function getOwCoords(name, role) {
-      if (role === "from" && owPinnedCoords.from && owPinnedCoords.from.label === name) {
-        return [owPinnedCoords.from.lat, owPinnedCoords.from.lng];
-      }
-      if (role === "to" && owPinnedCoords.to && owPinnedCoords.to.label === name) {
-        return [owPinnedCoords.to.lat, owPinnedCoords.to.lng];
-      }
-      const p = SITE_DATA.mapPlaces.find(item => item.name === name);
-      return p ? [p.lat, p.lng] : null;
+    async function resolvePlaceCoordsIfMissing(name, role) {
+      const existing = getCoords(name, role);
+      if (existing) return existing;
+      const q = String(name || "").trim();
+      if (!q) return null;
+      try {
+        const res = await fetch(
+          `https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=lk&limit=1&q=${encodeURIComponent(q)}`,
+          { headers: { "Accept": "application/json" } }
+        );
+        if (res.ok) {
+          const arr = await res.json();
+          if (arr && arr[0]) {
+            const c = [Number(Number(arr[0].lat).toFixed(5)), Number(Number(arr[0].lon).toFixed(5))];
+            if (role === "from") selectedCoords.from = c;
+            if (role === "to") selectedCoords.to = c;
+            return c;
+          }
+        }
+      } catch (_) {}
+      return null;
     }
 
-    function getGoogleMapsLink(name, role) {
-      const c = getOwCoords(name, role);
-      if (c) return `https://www.google.com/maps?q=${c[0]},${c[1]}`;
-      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name + ", Sri Lanka")}`;
-    }
+    let kmCalcSeq = 0;
 
-    function updateDropKmIfBothSelected() {
-      if (!dropStartLoc.value || !dropEndLoc.value) return;
-      const c1 = getOwCoords(dropStartLoc.value, "from");
-      const c2 = getOwCoords(dropEndLoc.value, "to");
+    async function updateDropKmIfBothSelected() {
+      const fromName = dropStartLoc.value.trim();
+      const toName = dropEndLoc.value.trim();
+      if (!fromName || !toName) return;
+
+      const seq = ++kmCalcSeq;
+      let c1 = getCoords(fromName, "from");
+      let c2 = getCoords(toName, "to");
+
+      if (!c1) c1 = await resolvePlaceCoordsIfMissing(fromName, "from");
+      if (!c2) c2 = await resolvePlaceCoordsIfMissing(toName, "to");
+      if (seq !== kmCalcSeq) return;
+
       if (c1 && c2) {
+        // Try OSRM road distance first for accurate driving km
+        try {
+          const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${c1[1]},${c1[0]};${c2[1]},${c2[0]}?overview=false`;
+          const r = await fetch(osrmUrl);
+          if (r.ok && seq === kmCalcSeq) {
+            const j = await r.json();
+            if (j && j.routes && j.routes[0] && typeof j.routes[0].distance === "number") {
+              dropKm.value = Math.max(2, Math.round(j.routes[0].distance / 1000));
+              renderDropCalc();
+              return;
+            }
+          }
+        } catch (_) {}
+
+        if (seq !== kmCalcSeq) return;
         const R = 6371;
         const dLat = ((c2[0] - c1[0]) * Math.PI) / 180;
         const dLon = ((c2[1] - c1[1]) * Math.PI) / 180;
         const a = Math.sin(dLat / 2) ** 2 + Math.cos((c1[0] * Math.PI) / 180) * Math.cos((c2[0] * Math.PI) / 180) * Math.sin(dLon / 2) ** 2;
         dropKm.value = Math.max(5, Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 1.28));
+      } else if (typeof estimateDistanceBetweenLocations === "function") {
+        dropKm.value = estimateDistanceBetweenLocations(fromName, toName);
       } else {
-        dropKm.value = estimateDistanceBetweenLocations(dropStartLoc.value, dropEndLoc.value);
+        dropKm.value = 65;
       }
+      renderDropCalc();
     }
+
+    attachLocationSearch({
+      inputEl: dropStartLoc,
+      menuEl: dropStartMenu,
+      clearBtnEl: clearDropStartBtn,
+      onPick: async item => {
+        selectedCoords.from = item.coords;
+        await updateDropKmIfBothSelected();
+        renderDropCalc();
+      }
+    });
+
+    attachLocationSearch({
+      inputEl: dropEndLoc,
+      menuEl: dropEndMenu,
+      clearBtnEl: clearDropEndBtn,
+      onPick: async item => {
+        selectedCoords.to = item.coords;
+        await updateDropKmIfBothSelected();
+        renderDropCalc();
+      }
+    });
 
     function renderDropCalc() {
       const curr = currencySelect.value;
@@ -1278,10 +1512,19 @@
       const v = VEHICLES_LIST.find(item => item.id === vid);
       const kmVal = Number(dropKm.value || 0);
 
+      const fromTxt = dropStartLoc.value.trim() || "Selected Pick-up";
+      const toTxt = dropEndLoc.value.trim() || "Selected Drop-off";
+      const fromLink = makeMapsLink(fromTxt, getCoords(fromTxt, "from"));
+      const toLink = makeMapsLink(toTxt, getCoords(toTxt, "to"));
+
       if (!v || kmVal <= 0) {
         dropTotal.textContent = "—";
-        dropRateInfo.textContent = "Select pick-up, drop-off, and vehicle to see the estimate.";
-        dropWaBtn.href = buildWhatsAppUrl(`Hello ${SITE_DATA.brand.name}, I would like a one-way drop quote.`);
+        dropRateInfo.textContent = "Search or select pick-up, drop-off, and vehicle to see the estimate.";
+        dropWaBtn.href = buildWhatsAppUrl(
+          `Hello ${SITE_DATA.brand.name}, I would like a one-way drop quote.\n` +
+          `Pick-up: ${fromTxt}\nLink: ${fromLink}\n` +
+          `Drop-off: ${toTxt}\nLink: ${toLink}`
+        );
         dropPlanLink.href = "plan-your-trip.html";
         return;
       }
@@ -1291,17 +1534,12 @@
       dropTotal.textContent = formatMoneyFromUSD(totalUSD, curr);
       dropRateInfo.textContent = `${v.category} · ${kmVal} km × ${v.kmRateLKR} LKR/km (${totalLKR.toLocaleString()} LKR) | 3+ days: $${v.dayRateUSD}/day`;
 
-      const fromTxt = dropStartLoc.value || "Selected Pick-up";
-      const toTxt = dropEndLoc.value || "Selected Drop-off";
-      const pickupMapUrl = getGoogleMapsLink(fromTxt, "from");
-      const dropMapUrl = getGoogleMapsLink(toTxt, "to");
-
       dropWaBtn.href = buildWhatsAppUrl(
         `Hello ${SITE_DATA.brand.name}, One-Way Drop Inquiry:\n` +
         `Pick-up: ${fromTxt}\n` +
-        `Pick-up Google Map: ${pickupMapUrl}\n` +
+        `Pick-up Location Link: ${fromLink}\n` +
         `Drop-off: ${toTxt}\n` +
-        `Drop-off Google Map: ${dropMapUrl}\n` +
+        `Drop-off Location Link: ${toLink}\n` +
         `Vehicle: ${v.category}\n` +
         `Distance: ${kmVal} km\n` +
         `Estimated Price: ${formatMoneyFromUSD(totalUSD, curr)}`
@@ -1309,27 +1547,7 @@
       dropPlanLink.href = `plan-your-trip.html?vehicle=${encodeURIComponent(v.id)}`;
     }
 
-    livePickupBtn.addEventListener("click", () => {
-      liveLocStatus.textContent = "Detecting live pick-up location...";
-      detectLiveLocation(
-        loc => { dropStartLoc.value = loc.name; liveLocStatus.textContent = `Live pick-up: ${loc.name}`; updateDropKmIfBothSelected(); renderDropCalc(); },
-        msg => { liveLocStatus.textContent = msg; }
-      );
-    });
-
-    liveDropBtn.addEventListener("click", () => {
-      liveLocStatus.textContent = "Detecting live drop location...";
-      detectLiveLocation(
-        loc => { dropEndLoc.value = loc.name; liveLocStatus.textContent = `Live drop: ${loc.name}`; updateDropKmIfBothSelected(); renderDropCalc(); },
-        msg => { liveLocStatus.textContent = msg; }
-      );
-    });
-
-    [dropStartLoc, dropEndLoc].forEach(el => {
-      el.addEventListener("change", () => { updateDropKmIfBothSelected(); renderDropCalc(); });
-    });
-
-    recalcDropKmBtn.addEventListener("click", () => { updateDropKmIfBothSelected(); renderDropCalc(); });
+    recalcDropKmBtn.addEventListener("click", () => { updateDropKmIfBothSelected(); });
 
     [dropVehicle, dropKm, currencySelect].forEach(el => {
       el.addEventListener("change", () => { renderVehicles(); renderDropCalc(); });
@@ -1383,7 +1601,6 @@
       </a>
     `).join("");
 
-    // Home Experiences with 2–3 Photo Switcher + Modal Viewer
     const homeExpGrid = document.getElementById("homeExpGrid");
     const homeExpSlice = SITE_DATA.experiences.slice(0, 6);
     const homeExpPhotoIndices = {};
