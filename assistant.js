@@ -1,13 +1,24 @@
 (function () {
   function replayWelcomeAnimation() {
-    var targets = document.querySelectorAll(
-      ".hero-slideshow .hero-inner, .page-hero-banner .page-hero-inner, .hero-inner, .page-hero-inner, .hero-slideshow h1, .page-hero-banner h1, .hero-slideshow .hero-sub, .page-hero-banner .hero-sub, .hero-slideshow .hero-cta"
+    var containerTargets = document.querySelectorAll(
+      ".hero-slideshow .hero-inner, .page-hero-banner .page-hero-inner, .hero-inner, .page-hero-inner"
     );
-    targets.forEach(function (el) {
+    containerTargets.forEach(function (el) {
+      el.style.opacity = "1";
+      el.style.overflow = "visible";
+      el.style.animation = "none";
+      void el.offsetHeight;
+      el.style.animation = "kbwWelcomeFull 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both";
+    });
+
+    var itemTargets = document.querySelectorAll(
+      ".hero-slideshow .hero-script, .hero-slideshow .eyebrow, .page-hero-banner .eyebrow, .hero-slideshow h1, .page-hero-banner h1, .hero-slideshow .hero-sub, .page-hero-banner .hero-sub, .hero-slideshow .hero-cta, .hero-slideshow .hero-checks"
+    );
+    itemTargets.forEach(function (el, idx) {
       el.style.opacity = "1";
       el.style.animation = "none";
       void el.offsetHeight;
-      el.style.animation = "";
+      el.style.animation = "kbwWelcomeItem " + (0.65 + idx * 0.04).toFixed(2) + "s cubic-bezier(0.22, 1, 0.36, 1) " + (0.08 + idx * 0.06).toFixed(2) + "s both";
     });
   }
 

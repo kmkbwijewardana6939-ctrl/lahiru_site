@@ -785,68 +785,90 @@ h3 { font-size: 1.06rem; font-weight: 700; margin-bottom: 4px; }
 }
 
 /* =========================================
-   MOBILE WELCOME ANIMATION & FIXED ASSISTANT
+   COMPLETE PHONE & DESKTOP WELCOME ANIMATION
    ========================================= */
-@keyframes phoneWelcomeRise {
+@keyframes kbwWelcomeFull {
   0% {
     opacity: 0;
-    transform: translateY(22px) scale(0.985);
+    transform: translate3d(0, 26px, 0);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
 }
 
-@keyframes phoneWelcomeFadeUp {
+@keyframes kbwWelcomeItem {
   0% {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translate3d(0, 18px, 0);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
+}
+
+.hero-slideshow,
+.page-hero-banner {
+  overflow: visible;
 }
 
 .hero-slideshow .hero-inner,
 .page-hero-banner .page-hero-inner,
 .hero-inner,
 .page-hero-inner {
-  animation: phoneWelcomeRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+  opacity: 1;
+  overflow: visible;
+  animation: kbwWelcomeFull 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
 }
 
 .hero-slideshow .hero-script,
 .hero-slideshow .eyebrow,
-.page-hero-banner .eyebrow,
+.page-hero-banner .eyebrow {
+  opacity: 1;
+  animation: kbwWelcomeItem 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
 .hero-slideshow h1,
-.page-hero-banner h1,
+.page-hero-banner h1 {
+  opacity: 1;
+  animation: kbwWelcomeItem 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
 .hero-slideshow .hero-sub,
-.page-hero-banner .hero-sub,
-.hero-slideshow .hero-cta,
+.page-hero-banner .hero-sub {
+  opacity: 1;
+  animation: kbwWelcomeItem 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+.hero-slideshow .hero-cta {
+  opacity: 1;
+  animation: kbwWelcomeItem 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+}
+
 .hero-slideshow .hero-checks {
-  animation: phoneWelcomeFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+  opacity: 1;
+  animation: kbwWelcomeItem 0.82s cubic-bezier(0.22, 1, 0.36, 1) 0.44s both;
 }
 
 @media (max-width: 768px) {
-  body {
-    animation: pageWelcomeFade 0.55s ease-out both;
-  }
-
   .hero-slideshow,
-  .page-hero-banner,
-  .hero-inner,
-  .page-hero-inner,
-  .hero-slideshow .hero-inner,
-  .page-hero-banner .page-hero-inner {
-    opacity: 1 !important;
+  .page-hero-banner {
+    min-height: auto !important;
+    height: auto !important;
+    overflow: visible !important;
   }
 
   .hero-slideshow .hero-inner,
   .page-hero-banner .page-hero-inner,
   .hero-inner,
   .page-hero-inner {
-    animation: phoneWelcomeRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both !important;
+    opacity: 1 !important;
+    overflow: visible !important;
+    padding-top: 28px !important;
+    padding-bottom: 36px !important;
+    animation: kbwWelcomeFull 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both !important;
   }
 
   .hero-slideshow .hero-script,
@@ -858,16 +880,39 @@ h3 { font-size: 1.06rem; font-weight: 700; margin-bottom: 4px; }
   .page-hero-banner .hero-sub,
   .hero-slideshow .hero-cta,
   .hero-slideshow .hero-checks {
-    animation: phoneWelcomeFadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both !important;
+    opacity: 1 !important;
+    display: flex;
   }
 
-  .scroll-reveal-ready [data-scroll-reveal],
-  .scroll-reveal-ready .travel-reveal {
-    opacity: 1 !important;
-    transform: none !important;
+  .hero-slideshow .hero-script,
+  .hero-slideshow .eyebrow,
+  .page-hero-banner .eyebrow {
+    display: block !important;
+    animation: kbwWelcomeItem 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both !important;
+  }
+
+  .hero-slideshow h1,
+  .page-hero-banner h1 {
+    display: block !important;
+    animation: kbwWelcomeItem 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both !important;
+  }
+
+  .hero-slideshow .hero-sub,
+  .page-hero-banner .hero-sub {
+    display: block !important;
+    animation: kbwWelcomeItem 0.76s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both !important;
+  }
+
+  .hero-slideshow .hero-cta {
+    display: flex !important;
+    animation: kbwWelcomeItem 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both !important;
+  }
+
+  .hero-slideshow .hero-checks {
+    display: flex !important;
+    animation: kbwWelcomeItem 0.84s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both !important;
   }
 }
-
 .tour-assistant-wrap,
 #tourAssistantWrap,
 .floating-stack-buttons,
