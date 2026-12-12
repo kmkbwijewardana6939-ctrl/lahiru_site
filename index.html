@@ -759,6 +759,131 @@
     .ow-text-input.highlight-flight {
       border-color: #f5b700;
     }
+
+    /* Searchable Country Code Picker for One-Way Drop Phone */
+    .ow-phone-picker-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .ow-phone-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+    .ow-flag-prefix {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #0f172a;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .ow-flag-prefix:hover,
+    .ow-flag-prefix:focus-visible {
+      border-color: #0b2239;
+      background: #f1f5f9;
+      outline: none;
+    }
+    .ow-cc-caret {
+      font-size: 0.72rem;
+      color: #475569;
+      line-height: 1;
+    }
+    .ow-cc-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 5px);
+      left: 0;
+      width: min(340px, 86vw);
+      z-index: 160;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      box-shadow: 0 18px 40px rgba(11, 34, 57, 0.24);
+      overflow: hidden;
+    }
+    .ow-cc-dropdown.open {
+      display: block;
+    }
+    .ow-cc-search-box {
+      padding: 8px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .ow-cc-search-input {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.83rem;
+      font-family: inherit;
+      color: #0f172a;
+      background: #ffffff;
+    }
+    .ow-cc-search-input:focus {
+      outline: none;
+      border-color: #0b2239;
+    }
+    .ow-cc-list {
+      max-height: 230px;
+      overflow-y: auto;
+    }
+    .ow-cc-item {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #f1f5f9;
+      background: #ffffff;
+      padding: 8px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      font-size: 0.82rem;
+      color: #0f172a;
+      cursor: pointer;
+    }
+    .ow-cc-item:last-child {
+      border-bottom: none;
+    }
+    .ow-cc-item:hover,
+    .ow-cc-item.selected {
+      background: #f1f5f9;
+    }
+    .ow-cc-item-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .ow-cc-flag {
+      font-size: 1rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .ow-cc-name {
+      font-weight: 600;
+      color: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ow-cc-code {
+      font-weight: 700;
+      color: #b45309;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -913,7 +1038,19 @@
 
           <div class="ow-extra-box">
             <div class="ow-phone-row">
-              <span class="ow-flag-prefix">🇱🇰 +94</span>
+              <div class="ow-phone-picker-wrap" id="dropCountryPickerWrap">
+                <button type="button" id="dropCountryBtn" class="ow-flag-prefix" aria-expanded="false" aria-controls="dropCountryDropdown" title="Choose country code">
+                  <span id="dropSelectedFlag">🇱🇰</span>
+                  <span id="dropSelectedCode">+94</span>
+                  <span class="ow-cc-caret" aria-hidden="true">▾</span>
+                </button>
+                <div id="dropCountryDropdown" class="ow-cc-dropdown" role="dialog" aria-label="Search country code">
+                  <div class="ow-cc-search-box">
+                    <input type="text" id="dropCountrySearch" class="ow-cc-search-input" placeholder="Search country or code (e.g. +94, Japan, +81, UK)..." autocomplete="off" />
+                  </div>
+                  <div id="dropCountryList" class="ow-cc-list"></div>
+                </div>
+              </div>
               <input id="dropPhone" type="tel" class="ow-text-input" placeholder="Enter phone number" />
             </div>
 
@@ -1732,6 +1869,8 @@
       const lkrPerUsd = SITE_DATA.currencyRatesFromUSD.LKR || 300;
 
       const phoneVal = dropPhone.value.trim();
+      const dialCodeVal = selectedDropCountry ? selectedDropCountry.dial : "+94";
+      const dialFlagVal = selectedDropCountry ? selectedDropCountry.flag : "🇱🇰";
       const boardEnabled = Boolean(enableNameBoardToggle.checked);
       const useBelowName = Boolean(selectNameBelowToggle.checked);
       const boardNameVal = nameToDisplayBoard.value.trim();
@@ -1749,7 +1888,7 @@
       const toLink = makeMapsLink(toTxt, getCoords(toTxt, "to"));
 
       const extraDetailsLines = [
-        phoneVal ? `Phone: +94 ${phoneVal}` : "",
+        phoneVal ? `Phone: ${dialFlagVal} ${dialCodeVal} ${phoneVal}` : "",
         firstVal || lastVal ? `Passenger Name: ${[firstVal, lastVal].filter(Boolean).join(" ")}` : "",
         emailVal ? `Email: ${emailVal}` : "",
         boardEnabled ? `Name Board: Enabled (LKR 2,300)` : "Name Board: No",
@@ -2008,7 +2147,141 @@
     });
     homeLightbox.addEventListener("click", () => homeLightbox.classList.remove("open"));
 
-    renderVehicles();
+
+    const WORLD_COUNTRY_CODES = [
+      ["LK", "Sri Lanka", "+94"], ["JP", "Japan", "+81"], ["GB", "United Kingdom", "+44"],
+      ["US", "United States", "+1"], ["CA", "Canada", "+1"], ["AU", "Australia", "+61"],
+      ["IN", "India", "+91"], ["DE", "Germany", "+49"], ["FR", "France", "+33"],
+      ["AE", "United Arab Emirates", "+971"], ["SG", "Singapore", "+65"], ["MY", "Malaysia", "+60"],
+      ["MV", "Maldives", "+960"], ["KR", "South Korea", "+82"], ["CN", "China", "+86"],
+      ["IT", "Italy", "+39"], ["ES", "Spain", "+34"], ["NL", "Netherlands", "+31"],
+      ["CH", "Switzerland", "+41"], ["SE", "Sweden", "+46"], ["NO", "Norway", "+47"],
+      ["DK", "Denmark", "+45"], ["FI", "Finland", "+358"], ["NZ", "New Zealand", "+64"],
+      ["TH", "Thailand", "+66"], ["ID", "Indonesia", "+62"], ["VN", "Vietnam", "+84"],
+      ["PH", "Philippines", "+63"], ["QA", "Qatar", "+974"], ["SA", "Saudi Arabia", "+966"],
+      ["KW", "Kuwait", "+965"], ["OM", "Oman", "+968"], ["BH", "Bahrain", "+973"],
+      ["IL", "Israel", "+972"], ["TR", "Turkey", "+90"], ["RU", "Russia", "+7"],
+      ["BR", "Brazil", "+55"], ["MX", "Mexico", "+52"], ["ZA", "South Africa", "+27"],
+      ["AF", "Afghanistan", "+93"], ["AL", "Albania", "+355"], ["DZ", "Algeria", "+213"],
+      ["AD", "Andorra", "+376"], ["AO", "Angola", "+244"], ["AR", "Argentina", "+54"],
+      ["AM", "Armenia", "+374"], ["AT", "Austria", "+43"], ["AZ", "Azerbaijan", "+994"],
+      ["BD", "Bangladesh", "+880"], ["BY", "Belarus", "+375"], ["BE", "Belgium", "+32"],
+      ["BT", "Bhutan", "+975"], ["BO", "Bolivia", "+591"], ["BA", "Bosnia & Herzegovina", "+387"],
+      ["BW", "Botswana", "+267"], ["BG", "Bulgaria", "+359"], ["KH", "Cambodia", "+855"],
+      ["CM", "Cameroon", "+237"], ["CL", "Chile", "+56"], ["CO", "Colombia", "+57"],
+      ["CR", "Costa Rica", "+506"], ["HR", "Croatia", "+385"], ["CU", "Cuba", "+53"],
+      ["CY", "Cyprus", "+357"], ["CZ", "Czechia", "+420"], ["EG", "Egypt", "+20"],
+      ["EE", "Estonia", "+372"], ["ET", "Ethiopia", "+251"], ["FJ", "Fiji", "+679"],
+      ["GE", "Georgia", "+995"], ["GH", "Ghana", "+233"], ["GR", "Greece", "+30"],
+      ["HK", "Hong Kong", "+852"], ["HU", "Hungary", "+36"], ["IS", "Iceland", "+354"],
+      ["IE", "Ireland", "+353"], ["JM", "Jamaica", "+1-876"], ["JO", "Jordan", "+962"],
+      ["KZ", "Kazakhstan", "+7"], ["KE", "Kenya", "+254"], ["LA", "Laos", "+856"],
+      ["LV", "Latvia", "+371"], ["LB", "Lebanon", "+961"], ["LT", "Lithuania", "+370"],
+      ["LU", "Luxembourg", "+352"], ["MO", "Macao", "+853"], ["MG", "Madagascar", "+261"],
+      ["MW", "Malawi", "+265"], ["MT", "Malta", "+356"], ["MU", "Mauritius", "+230"],
+      ["MD", "Moldova", "+373"], ["MC", "Monaco", "+377"], ["MN", "Mongolia", "+976"],
+      ["MA", "Morocco", "+212"], ["MM", "Myanmar", "+95"], ["NP", "Nepal", "+977"],
+      ["NG", "Nigeria", "+234"], ["PK", "Pakistan", "+92"], ["PA", "Panama", "+507"],
+      ["PE", "Peru", "+51"], ["PL", "Poland", "+48"], ["PT", "Portugal", "+351"],
+      ["RO", "Romania", "+40"], ["RW", "Rwanda", "+250"], ["RS", "Serbia", "+381"],
+      ["SK", "Slovakia", "+421"], ["SI", "Slovenia", "+386"], ["TW", "Taiwan", "+886"],
+      ["TZ", "Tanzania", "+255"], ["TN", "Tunisia", "+216"], ["UG", "Uganda", "+256"],
+      ["UA", "Ukraine", "+380"], ["UY", "Uruguay", "+598"], ["UZ", "Uzbekistan", "+998"],
+      ["VE", "Venezuela", "+58"], ["YE", "Yemen", "+967"], ["ZM", "Zambia", "+260"],
+      ["ZW", "Zimbabwe", "+263"]
+    ].map(([iso, name, dial]) => ({
+      iso,
+      name,
+      dial,
+      flag: iso.toUpperCase().replace(/./g, ch => String.fromCodePoint(127397 + ch.charCodeAt(0)))
+    }));
+
+    let selectedDropCountry = WORLD_COUNTRY_CODES.find(c => c.iso === "LK") || WORLD_COUNTRY_CODES[0];
+    const dropCountryPickerWrap = document.getElementById("dropCountryPickerWrap");
+    const dropCountryBtn = document.getElementById("dropCountryBtn");
+    const dropCountryDropdown = document.getElementById("dropCountryDropdown");
+    const dropCountrySearch = document.getElementById("dropCountrySearch");
+    const dropCountryList = document.getElementById("dropCountryList");
+    const dropSelectedFlag = document.getElementById("dropSelectedFlag");
+    const dropSelectedCode = document.getElementById("dropSelectedCode");
+
+    function renderDropCountryOptions(query = "") {
+      if (!dropCountryList) return;
+      const q = String(query || "").trim().toLowerCase();
+      const qDigits = q.replace(/[^0-9]/g, "");
+      const matches = WORLD_COUNTRY_CODES.filter(item => {
+        if (!q) return true;
+        const dialNoPlus = item.dial.toLowerCase().replace(/^\+/, "");
+        const dialDigits = item.dial.replace(/[^0-9]/g, "");
+        return (
+          item.name.toLowerCase().includes(q) ||
+          item.iso.toLowerCase().includes(q) ||
+          item.dial.toLowerCase().includes(q) ||
+          dialNoPlus.includes(q) ||
+          (qDigits.length > 0 && dialDigits.includes(qDigits))
+        );
+      });
+
+      if (!matches.length) {
+        dropCountryList.innerHTML = `<div style="padding:12px; font-size:0.8rem; color:#64748b; text-align:center;">No country code found</div>`;
+        return;
+      }
+
+      dropCountryList.innerHTML = matches.map((item, idx) => `
+        <button type="button" class="ow-cc-item ${item.iso === selectedDropCountry.iso && item.dial === selectedDropCountry.dial ? "selected" : ""}" data-cidx="${idx}">
+          <span class="ow-cc-item-left">
+            <span class="ow-cc-flag">${item.flag}</span>
+            <span class="ow-cc-name">${item.name}</span>
+          </span>
+          <span class="ow-cc-code">${item.dial}</span>
+        </button>
+      `).join("");
+
+      dropCountryList.querySelectorAll("[data-cidx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const chosen = matches[Number(btn.dataset.cidx)];
+          if (!chosen) return;
+          selectedDropCountry = chosen;
+          if (dropSelectedFlag) dropSelectedFlag.textContent = chosen.flag;
+          if (dropSelectedCode) dropSelectedCode.textContent = chosen.dial;
+          dropCountryDropdown.classList.remove("open");
+          dropCountryBtn.setAttribute("aria-expanded", "false");
+          if (dropCountrySearch) dropCountrySearch.value = "";
+          if (dropPhone) dropPhone.focus();
+          renderDropCalc();
+        });
+      });
+    }
+
+    if (dropCountryBtn && dropCountryDropdown) {
+      dropCountryBtn.addEventListener("click", e => {
+        e.stopPropagation();
+        const willOpen = !dropCountryDropdown.classList.contains("open");
+        dropCountryDropdown.classList.toggle("open", willOpen);
+        dropCountryBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+        if (willOpen) {
+          renderDropCountryOptions(dropCountrySearch ? dropCountrySearch.value : "");
+          setTimeout(() => {
+            if (dropCountrySearch) dropCountrySearch.focus();
+          }, 15);
+        }
+      });
+
+      if (dropCountrySearch) {
+        dropCountrySearch.addEventListener("input", () => {
+          renderDropCountryOptions(dropCountrySearch.value);
+        });
+      }
+
+      document.addEventListener("click", e => {
+        if (dropCountryPickerWrap && !dropCountryPickerWrap.contains(e.target)) {
+          dropCountryDropdown.classList.remove("open");
+          dropCountryBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+        renderVehicles();
     renderDropCalc();
     renderHomePinPreview(activeHomePin);
     renderHomeExperiences();
