@@ -469,8 +469,8 @@
           <span>Under 3d per km (LKR) · 3+d per day (USD)</span>
         </div>
         <div class="plan-perk-card">
-          <strong>With driver accommodation</strong>
-          <span>Tick with driver accommodation to adjust tour price</span>
+          <strong>With dry accommodation $7</strong>
+          <span>$7 per night based on your selected stay nights</span>
         </div>
       </div>
 
@@ -578,7 +578,7 @@
               <div class="field" style="justify-content:flex-end;">
                 <label class="checkbox-field">
                   <input id="withDriverAccommodationOption" type="checkbox" />
-                  <span><strong>With driver accommodation</strong></span>
+                  <span><strong>With dry accommodation $7</strong></span>
                 </label>
               </div>
             </div>
@@ -663,7 +663,7 @@
           </div>
           <div class="card">
             <h3>4. Flexible &amp; clear</h3>
-            <p class="card-desc">Under 3d per km (LKR), 3+d per day (USD), and with driver accommodation option.</p>
+            <p class="card-desc">Under 3d per km (LKR), 3+d per day (USD), and with dry accommodation $7 per night.</p>
           </div>
         </div>
 
@@ -673,7 +673,7 @@
             <ul>
               <li>• 50% of the trip price must be handed to the driver before the trip starts</li>
               <li>• Under 3 days billed per km in LKR · 3+ days billed per day in USD</li>
-              <li>• With driver accommodation option adjusts tour price</li>
+              <li>• With dry accommodation $7 per night based on stay nights</li>
               <li>• Prices are for the whole vehicle, not per person</li>
             </ul>
           </div>
@@ -1607,11 +1607,12 @@
       renderPlanner();
     }
 
-    function computeVehicleEstimate(v, days, km, withDriverAccommodation) {
+    function computeVehicleEstimate(v, days, nights, km, withDriverAccommodation) {
       const safeDays = Math.max(1, Number(days || 1));
+      const safeNights = Math.max(1, Number(nights || 0));
       const safeKm = Math.max(0, Number(km || 0));
       const lkrPerUsd = SITE_DATA.currencyRatesFromUSD.LKR || 300;
-      const accomDeductionUSD = withDriverAccommodation ? 7 : 0;
+      const accomDeductionUSD = withDriverAccommodation ? (7 * safeNights) : 0;
 
       if (safeDays < 3) {
         const baseLKR = safeKm * v.kmRateLKR;
@@ -1619,8 +1620,9 @@
         const finalUSD = Math.max(0, baseUSD - accomDeductionUSD);
         return {
           totalUSD: finalUSD,
-          label: `${safeKm} km × ${v.kmRateLKR} LKR/km (${baseLKR.toLocaleString()} LKR)` + (withDriverAccommodation ? ` − $7 (driver accommodation)` : ""),
-          discountUSD: accomDeductionUSD
+          label: `${safeKm} km × ${v.kmRateLKR} LKR/km (${baseLKR.toLocaleString()} LKR)` + (withDriverAccommodation ? ` − $${accomDeductionUSD} (dry accommodation ${safeNights}n × $7)` : ""),
+          discountUSD: accomDeductionUSD,
+          nightsCount: safeNights
         };
       }
 
@@ -1628,8 +1630,9 @@
       const finalUSD = Math.max(0, baseUSD - accomDeductionUSD);
       return {
         totalUSD: finalUSD,
-        label: `${safeDays} days × $${v.dayRateUSD}/day` + (withDriverAccommodation ? ` − $7 (driver accommodation)` : ""),
-        discountUSD: accomDeductionUSD
+        label: `${safeDays} days × $${v.dayRateUSD}/day` + (withDriverAccommodation ? ` − $${accomDeductionUSD} (dry accommodation ${safeNights}n × $7)` : ""),
+        discountUSD: accomDeductionUSD,
+        nightsCount: safeNights
       };
     }
 
@@ -1644,7 +1647,7 @@
       bestFitBadge.textContent = `Suggested for ${pax} pax: ${bestFit.category}`;
 
       vehicleCardsGrid.innerHTML = VEHICLES_LIST.map(v => {
-        const est = computeVehicleEstimate(v, totalDays, kmVal, withDriverAccommodation);
+        const est = computeVehicleEstimate(v, totalDays, totalNights, kmVal, withDriverAccommodation);
         const isSel = v.id === selectedVehicleId;
         return `
           <div class="vehicle-pick-card ${isSel ? "selected" : ""}" data-vid="${v.id}">
@@ -1692,6 +1695,7 @@
         return `  ${idx + 1}. ${s.name} (${s.nights} ${s.nights === 1 ? "night" : "nights"})${sText} — ${makeMapsLink(s.name, s.coords)}`;
       }).join("\n");
 
+      const safeNightsForMsg = Math.max(1, totalNights);
       const waHeaderLines =
         `Hello ${SITE_DATA.brand.name}, Tour Plan Inquiry:\n` +
         `Start Date: ${startDate.value || "Flexible"}\n` +
@@ -1700,7 +1704,7 @@
         (staysWithLinks ? `Stay Stops:\n${staysWithLinks}\n` : "") +
         `Drop-off: ${endTxt}` + (endLink ? `\nDrop-off Link: ${endLink}` : "") + `\n` +
         `Distance: ${kmVal} km\n` +
-        `With Driver Accommodation: ${withDriverAccommodation ? "Yes" : "No"}\n` +
+        `With Dry Accommodation $7: ${withDriverAccommodation ? `Yes (${safeNightsForMsg}n × $7 = $${7 * safeNightsForMsg})` : "No"}\n` +
         `Payment Rule: 50% to driver before trip starts\n` +
         `Vehicle: ${chosenVehicle ? chosenVehicle.category : "Not selected yet"}`;
 
@@ -1713,7 +1717,7 @@
         return;
       }
 
-      const est = computeVehicleEstimate(chosenVehicle, totalDays, kmVal, withDriverAccommodation);
+      const est = computeVehicleEstimate(chosenVehicle, totalDays, totalNights, kmVal, withDriverAccommodation);
       const halfUSD = est.totalUSD * 0.5;
       const formattedTotal = formatMoneyFromUSD(est.totalUSD, curr);
       const formattedHalf = formatMoneyFromUSD(halfUSD, curr);
@@ -1721,7 +1725,7 @@
       sumPrice.textContent = formattedTotal;
       sumBreakdown.textContent = est.label;
       sumDriverAccommodationNote.textContent = withDriverAccommodation
-        ? `With driver accommodation adjustment applied: -$7`
+        ? `With dry accommodation $7 applied: -$${est.discountUSD} (${est.nightsCount} ${est.nightsCount === 1 ? "night" : "nights"} × $7)`
         : "";
       sumHalfToDriver.textContent = `Give ${formattedHalf} (50%) to the driver before starting the trip · Remaining 50%: ${formattedHalf}`;
 
