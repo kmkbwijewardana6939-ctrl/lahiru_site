@@ -21,7 +21,7 @@ const SITE_DATA = {
 
   currencyRatesFromUSD: {
     USD: 1,
-    LKR: 300,
+    LKR: 332.47,
     EUR: 0.92,
     GBP: 0.79,
     AUD: 1.52,

@@ -406,6 +406,46 @@
     .booking-info-card.navy { background: var(--navy); color: #ffffff; border-color: var(--navy); }
     .booking-info-card ul { list-style: none; font-size: 0.82rem; display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
     .booking-info-card.navy ul { color: rgba(255, 255, 255, 0.88); }
+    .highway-tick-box {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .highway-tick-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      margin: 0;
+    }
+    .highway-tick-input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+    .highway-tick-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .highway-tick-tag.active {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f5b700;
+    }
     @media (max-width: 980px) {
       .plan-perks-grid, .booking-info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -513,6 +553,13 @@
               </div>
             </div>
             <small id="pickupStatus" class="muted small"></small>
+            <div class="highway-tick-box">
+              <label class="highway-tick-label" for="useHighwayToggle">
+                <input id="useHighwayToggle" type="checkbox" class="highway-tick-input" />
+                <span>Travel via Expressway / Highway</span>
+              </label>
+              <span id="highwayStatusBadge" class="highway-tick-tag">Normal Road</span>
+            </div>
           </div>
 
           <!-- STEP 2 -->
@@ -1091,6 +1138,8 @@
     const clearStartLocBtn = document.getElementById("clearStartLocBtn");
     const clearEndLocBtn = document.getElementById("clearEndLocBtn");
     const pickupStatus = document.getElementById("pickupStatus");
+    const useHighwayToggle = document.getElementById("useHighwayToggle");
+    const highwayStatusBadge = document.getElementById("highwayStatusBadge");
     const startDate = document.getElementById("startDate");
     const paxVal = document.getElementById("paxVal");
     const paxMinus = document.getElementById("paxMinus");
@@ -1503,9 +1552,30 @@
       });
     }
 
-    async function legDistanceKm(aName, bName, cA, cB) {
+    function adjustKmForHighway(baseKm, aName, bName, coordA, coordB) {
+      const km = Math.max(2, Number(baseKm || 0));
+      const text = `${String(aName || "")} ${String(bName || "")}`.toLowerCase();
+      const expresswayKeywords = [
+        "katunayake", "bia", "colombo", "negombo", "galle", "matara", "weligama",
+        "mirissa", "unawatuna", "ahangama", "hikkaduwa", "bentota", "ahungalla",
+        "kalutara", "beruwala", "koggala", "tangalle", "hambantota", "kandy",
+        "peradeniya", "kadawatha", "kottawa", "kurunegala", "ja-ela", "jaela"
+      ];
+      let hits = 0;
+      expresswayKeywords.forEach(k => { if (text.includes(k)) hits += 1; });
+      if (coordA && coordB) {
+        const spanKm = Math.hypot((coordB[0] - coordA[0]) * 111, (coordB[1] - coordA[1]) * 111);
+        if (spanKm > 35 && hits >= 1) hits += 1;
+      }
+      if (hits >= 2) return Math.max(2, Math.round(km * 0.84));
+      if (hits === 1 && km >= 45) return Math.max(2, Math.round(km * 0.90));
+      return Math.max(2, Math.round(km * 0.95));
+    }
+
+    async function legDistanceKm(aName, bName, cA, cB, useHighway = false) {
       const coordA = cA || await geocodeSriLankaPlace(aName);
       const coordB = cB || await geocodeSriLankaPlace(bName);
+      let km = 60;
       if (coordA && coordB) {
         try {
           const u = `https://router.project-osrm.org/route/v1/driving/${coordA[1]},${coordA[0]};${coordB[1]},${coordB[0]}?overview=false`;
@@ -1513,20 +1583,20 @@
           if (r.ok) {
             const j = await r.json();
             if (j && j.routes && j.routes[0] && typeof j.routes[0].distance === "number") {
-              return Math.max(2, Math.round(j.routes[0].distance / 1000));
+              km = Math.max(2, Math.round(j.routes[0].distance / 1000));
             }
           }
-        } catch (_) {}
-        const R = 6371;
-        const dLat = ((coordB[0] - coordA[0]) * Math.PI) / 180;
-        const dLon = ((coordB[1] - coordA[1]) * Math.PI) / 180;
-        const a = Math.sin(dLat / 2) ** 2 + Math.cos((coordA[0] * Math.PI) / 180) * Math.cos((coordB[0] * Math.PI) / 180) * Math.sin(dLon / 2) ** 2;
-        return Math.max(5, Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 1.28));
+        } catch (_) {
+          const R = 6371;
+          const dLat = ((coordB[0] - coordA[0]) * Math.PI) / 180;
+          const dLon = ((coordB[1] - coordA[1]) * Math.PI) / 180;
+          const a = Math.sin(dLat / 2) ** 2 + Math.cos((coordA[0] * Math.PI) / 180) * Math.cos((coordB[0] * Math.PI) / 180) * Math.sin(dLon / 2) ** 2;
+          km = Math.max(5, Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 1.28));
+        }
+      } else if (typeof estimateDistanceBetweenLocations === "function") {
+        km = estimateDistanceBetweenLocations(aName, bName);
       }
-      if (typeof estimateDistanceBetweenLocations === "function") {
-        return estimateDistanceBetweenLocations(aName, bName);
-      }
-      return 60;
+      return useHighway ? adjustKmForHighway(km, aName, bName, coordA, coordB) : km;
     }
 
     let routeSyncSeq = 0;
@@ -1535,6 +1605,11 @@
       const seq = ++routeSyncSeq;
       const startName = startLoc.value.trim() || "BIA Arrival Terminal, Katunayake, Sri Lanka";
       const endName = noDropOffCheck.checked ? "" : (endLoc.value.trim() || startName);
+      const useHighway = Boolean(useHighwayToggle && useHighwayToggle.checked);
+      if (highwayStatusBadge) {
+        highwayStatusBadge.textContent = useHighway ? "Highway Route" : "Normal Road";
+        highwayStatusBadge.classList.toggle("active", useHighway);
+      }
 
       if (!plannerCoords.start) plannerCoords.start = await geocodeSriLankaPlace(startName);
       if (endName && !plannerCoords.end) plannerCoords.end = await geocodeSriLankaPlace(endName);
@@ -1548,7 +1623,7 @@
       let prevCoord = plannerCoords.start;
 
       for (const s of stays) {
-        const baseKm = await legDistanceKm(prevName, s.name, prevCoord, s.coords);
+        const baseKm = await legDistanceKm(prevName, s.name, prevCoord, s.coords, useHighway);
         if (seq !== routeSyncSeq) return;
         const extraSightsKm = (s.addedSights || []).reduce((sum, item) => sum + Number(item.km || 0), 0);
         const sightNames = (s.addedSights || []).map(item => item.name);
@@ -1557,20 +1632,21 @@
           to: s.name,
           km: baseKm + extraSightsKm,
           nights: s.nights,
-          sights: sightNames
+          sights: sightNames,
+          viaHighway: useHighway
         });
         prevName = s.name;
         prevCoord = s.coords;
       }
 
       if (endName && stays.length > 0 && prevName.toLowerCase() !== endName.toLowerCase()) {
-        const km = await legDistanceKm(prevName, endName, prevCoord, plannerCoords.end);
+        const km = await legDistanceKm(prevName, endName, prevCoord, plannerCoords.end, useHighway);
         if (seq !== routeSyncSeq) return;
-        legs.push({ from: prevName, to: endName, km, nights: 0, isFinalDrop: true });
+        legs.push({ from: prevName, to: endName, km, nights: 0, isFinalDrop: true, viaHighway: useHighway });
       } else if (endName && stays.length === 0 && startName.toLowerCase() !== endName.toLowerCase()) {
-        const km = await legDistanceKm(startName, endName, plannerCoords.start, plannerCoords.end);
+        const km = await legDistanceKm(startName, endName, plannerCoords.start, plannerCoords.end, useHighway);
         if (seq !== routeSyncSeq) return;
-        legs.push({ from: startName, to: endName, km, nights: 0, isFinalDrop: true });
+        legs.push({ from: startName, to: endName, km, nights: 0, isFinalDrop: true, viaHighway: useHighway });
       }
 
       const computedKm = legs.reduce((sum, l) => sum + l.km, 0);
@@ -1589,7 +1665,8 @@
           const mins = Math.max(15, Math.round((l.km / 42) * 60));
           const hrs = Math.floor(mins / 60);
           const remM = mins % 60;
-          const timeStr = hrs > 0 ? `${hrs}h ${remM}m drive` : `${remM}m drive`;
+          const roadStr = l.viaHighway ? "Via Highway" : "Normal Road";
+          const timeStr = hrs > 0 ? `${hrs}h ${remM}m drive · ${roadStr}` : `${remM}m drive · ${roadStr}`;
           const nightsTag = l.nights > 0 ? ` · Stay ${l.nights} ${l.nights === 1 ? "night" : "nights"}` : (l.isFinalDrop ? " · Drop-off" : "");
           const sightsTag = (l.sights && l.sights.length) ? ` · Sights: ${l.sights.join(", ")}` : "";
           rowsHtml.push(`
@@ -1613,7 +1690,7 @@
       const safeDays = Math.max(1, Number(days || 1));
       const safeNights = Math.max(1, Number(nights || 0));
       const safeKm = Math.max(0, Number(km || 0));
-      const lkrPerUsd = SITE_DATA.currencyRatesFromUSD.LKR || 300;
+      const lkrPerUsd = SITE_DATA.currencyRatesFromUSD.LKR || 332.47;
       const accomDeductionUSD = withDriverAccommodation ? (7 * safeNights) : 0;
 
       if (safeDays < 3) {
@@ -1705,6 +1782,7 @@
         `Pick-up: ${startTxt}\nPick-up Link: ${startLink}\n` +
         (staysWithLinks ? `Stay Stops:\n${staysWithLinks}\n` : "") +
         `Drop-off: ${endTxt}` + (endLink ? `\nDrop-off Link: ${endLink}` : "") + `\n` +
+        `Route Type: ${useHighwayToggle && useHighwayToggle.checked ? "Via Highway / Expressway" : "Normal Road"}\n` +
         `Distance: ${kmVal} km\n` +
         `With Dry Accommodation $7: ${withDriverAccommodation ? `Yes (${safeNightsForMsg}n × $7 = $${7 * safeNightsForMsg})` : "No"}\n` +
         `Payment Rule: 50% to driver before trip starts\n` +
@@ -1753,6 +1831,7 @@
     recalcRouteBtn.addEventListener("click", () => syncRouteAndRender(true));
     kmInput.addEventListener("input", () => syncRouteAndRender(false));
     noDropOffCheck.addEventListener("change", () => syncRouteAndRender(true));
+    if (useHighwayToggle) useHighwayToggle.addEventListener("change", () => syncRouteAndRender(true));
     withDriverAccommodationOption.addEventListener("change", renderPlanner);
     currencySelect.addEventListener("change", renderPlanner);
     startDate.addEventListener("change", renderPlanner);
