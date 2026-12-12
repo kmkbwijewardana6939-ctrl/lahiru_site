@@ -578,7 +578,7 @@
               <div class="field" style="justify-content:flex-end;">
                 <label class="checkbox-field">
                   <input id="withDriverAccommodationOption" type="checkbox" />
-                  <span><strong>With driver accommodation</strong> — deducts $7/day on 3+ day tours</span>
+                  <span><strong>With driver accommodation</strong></span>
                 </label>
               </div>
             </div>
@@ -1579,7 +1579,7 @@
       dayPlanSummaryBadge.textContent = `${totalDays} ${totalDays === 1 ? "day" : "days"} · ${totalNights} ${totalNights === 1 ? "night" : "nights"} · ≈ ${Number(kmInput.value || 0)} km`;
 
       if (!legs.length) {
-        dayByDayPlanList.innerHTML = `<p class="muted small">Add a place in step 2 or set a drop-off to see day-by-day distances and drive times.</p>`;
+        dayByDayPlanList.innerHTML = `<p class="muted small">Add a place in step 2 to see day-by-day distances and drive times.</p>`;
       } else {
         let dayCounter = 1;
         const rowsHtml = [];
@@ -1611,23 +1611,25 @@
       const safeDays = Math.max(1, Number(days || 1));
       const safeKm = Math.max(0, Number(km || 0));
       const lkrPerUsd = SITE_DATA.currencyRatesFromUSD.LKR || 300;
+      const accomDeductionUSD = withDriverAccommodation ? 7 : 0;
 
       if (safeDays < 3) {
-        const totalLKR = safeKm * v.kmRateLKR;
+        const baseLKR = safeKm * v.kmRateLKR;
+        const baseUSD = baseLKR / lkrPerUsd;
+        const finalUSD = Math.max(0, baseUSD - accomDeductionUSD);
         return {
-          totalUSD: totalLKR / lkrPerUsd,
-          label: `${safeKm} km × ${v.kmRateLKR} LKR/km (${totalLKR.toLocaleString()} LKR)`,
-          discountUSD: 0
+          totalUSD: finalUSD,
+          label: `${safeKm} km × ${v.kmRateLKR} LKR/km (${baseLKR.toLocaleString()} LKR)` + (withDriverAccommodation ? ` − $7 (driver accommodation)` : ""),
+          discountUSD: accomDeductionUSD
         };
       }
 
-      const discountPerDay = withDriverAccommodation ? 7 : 0;
-      const effectiveDayUSD = Math.max(25, v.dayRateUSD - discountPerDay);
-      const totalUSD = safeDays * effectiveDayUSD;
+      const baseUSD = safeDays * v.dayRateUSD;
+      const finalUSD = Math.max(0, baseUSD - accomDeductionUSD);
       return {
-        totalUSD,
-        label: `${safeDays} days × $${effectiveDayUSD}/day` + (withDriverAccommodation ? ` ($${v.dayRateUSD} − $7/day with driver accommodation)` : ""),
-        discountUSD: discountPerDay * safeDays
+        totalUSD: finalUSD,
+        label: `${safeDays} days × $${v.dayRateUSD}/day` + (withDriverAccommodation ? ` − $7 (driver accommodation)` : ""),
+        discountUSD: accomDeductionUSD
       };
     }
 
@@ -1718,8 +1720,8 @@
 
       sumPrice.textContent = formattedTotal;
       sumBreakdown.textContent = est.label;
-      sumDriverAccommodationNote.textContent = (withDriverAccommodation && totalDays >= 3)
-        ? `With driver accommodation adjustment applied: -$7/day ($${est.discountUSD})`
+      sumDriverAccommodationNote.textContent = withDriverAccommodation
+        ? `With driver accommodation adjustment applied: -$7`
         : "";
       sumHalfToDriver.textContent = `Give ${formattedHalf} (50%) to the driver before starting the trip · Remaining 50%: ${formattedHalf}`;
 
