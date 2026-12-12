@@ -10,7 +10,7 @@ const SITE_DATA = {
     facebookUrl: "https://www.facebook.com/share/17d57e1tY9/",
     tiktokUrl: "https://www.tiktok.com/@lahiru.tours8?_r=1&_t=ZS-93gL6yT4tE6",
     developerName: "Kaveesha B Wijewardhana",
-    developerUrl: "https://www.facebook.com/share/17d57e1tY9/"
+    developerUrl: "https://www.facebook.com/share/1JYEiBytbK/"
   },
 
   assets: {
