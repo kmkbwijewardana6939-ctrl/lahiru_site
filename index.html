@@ -683,6 +683,82 @@
     .loc-current-opt:hover {
       background: #0f172a !important;
     }
+
+    /* One-Way Drop Extra Fields (Phone, Name Board, Flight, Passenger Details) */
+    .ow-extra-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ow-phone-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ow-flag-prefix {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #0f172a;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ow-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #0f172a;
+      cursor: pointer;
+    }
+    .ow-toggle-sub {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #475569;
+    }
+    .ow-toggle-input {
+      width: 42px;
+      height: 22px;
+      accent-color: #0b2239;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .ow-board-panel {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed #cbd5e1;
+    }
+    .ow-board-panel.open {
+      display: flex;
+    }
+    .ow-text-input {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      color: #0f172a;
+      background: #ffffff;
+    }
+    .ow-text-input.highlight-flight {
+      border-color: #f5b700;
+    }
   </style>
 </head>
 <body>
@@ -833,6 +909,32 @@
               <input id="dropKm" type="number" min="0" placeholder="Auto-calculated km" />
             </label>
             <button type="button" id="recalcDropKmBtn" class="btn btn-light">Auto KM</button>
+          </div>
+
+          <div class="ow-extra-box">
+            <div class="ow-phone-row">
+              <span class="ow-flag-prefix">🇱🇰 +94</span>
+              <input id="dropPhone" type="tel" class="ow-text-input" placeholder="Enter phone number" />
+            </div>
+
+            <label class="ow-toggle-row" for="enableNameBoardToggle">
+              <span>Enable Name Board (LKR 2300)</span>
+              <input id="enableNameBoardToggle" type="checkbox" class="ow-toggle-input" />
+            </label>
+
+            <label class="ow-toggle-row" for="selectNameBelowToggle">
+              <span class="ow-toggle-sub">Select the Name as below mentioned</span>
+              <input id="selectNameBelowToggle" type="checkbox" class="ow-toggle-input" />
+            </label>
+
+            <div id="nameBoardFields" class="ow-board-panel">
+              <input id="nameToDisplayBoard" type="text" class="ow-text-input" placeholder="Name to display on the board..." />
+              <input id="flightNumberInput" type="text" class="ow-text-input highlight-flight" placeholder="Flight Number..." />
+            </div>
+
+            <input id="firstNameInput" type="text" class="ow-text-input" placeholder="First Name" />
+            <input id="lastNameInput" type="text" class="ow-text-input" placeholder="Last Name" />
+            <input id="emailInput" type="email" class="ow-text-input" placeholder="Email" />
           </div>
         </div>
 
@@ -1599,35 +1701,84 @@
       }
     });
 
+    const dropPhone = document.getElementById("dropPhone");
+    const enableNameBoardToggle = document.getElementById("enableNameBoardToggle");
+    const selectNameBelowToggle = document.getElementById("selectNameBelowToggle");
+    const nameBoardFields = document.getElementById("nameBoardFields");
+    const nameToDisplayBoard = document.getElementById("nameToDisplayBoard");
+    const flightNumberInput = document.getElementById("flightNumberInput");
+    const firstNameInput = document.getElementById("firstNameInput");
+    const lastNameInput = document.getElementById("lastNameInput");
+    const emailInput = document.getElementById("emailInput");
+
+    function syncNameBoardVisibility() {
+      const showBoard = Boolean(enableNameBoardToggle && enableNameBoardToggle.checked);
+      if (nameBoardFields) {
+        nameBoardFields.classList.toggle("open", showBoard);
+      }
+      if (showBoard && selectNameBelowToggle && selectNameBelowToggle.checked && nameToDisplayBoard && !nameToDisplayBoard.value.trim()) {
+        const fullName = [firstNameInput.value.trim(), lastNameInput.value.trim()].filter(Boolean).join(" ");
+        if (fullName) nameToDisplayBoard.value = fullName;
+      }
+    }
+
     function renderDropCalc() {
+      syncNameBoardVisibility();
       const curr = currencySelect.value;
       const vid = dropVehicle.value;
       const v = VEHICLES_LIST.find(item => item.id === vid);
       const kmVal = Number(dropKm.value || 0);
       const dateVal = dropDate.value || "Flexible";
+      const lkrPerUsd = SITE_DATA.currencyRatesFromUSD.LKR || 300;
+
+      const phoneVal = dropPhone.value.trim();
+      const boardEnabled = Boolean(enableNameBoardToggle.checked);
+      const useBelowName = Boolean(selectNameBelowToggle.checked);
+      const boardNameVal = nameToDisplayBoard.value.trim();
+      const flightVal = flightNumberInput.value.trim();
+      const firstVal = firstNameInput.value.trim();
+      const lastVal = lastNameInput.value.trim();
+      const emailVal = emailInput.value.trim();
+
+      const boardFeeLKR = boardEnabled ? 2300 : 0;
+      const boardFeeUSD = boardFeeLKR / lkrPerUsd;
 
       const fromTxt = dropStartLoc.value.trim() || "Selected Pick-up";
       const toTxt = dropEndLoc.value.trim() || "Selected Drop-off";
       const fromLink = makeMapsLink(fromTxt, getCoords(fromTxt, "from"));
       const toLink = makeMapsLink(toTxt, getCoords(toTxt, "to"));
 
+      const extraDetailsLines = [
+        phoneVal ? `Phone: +94 ${phoneVal}` : "",
+        firstVal || lastVal ? `Passenger Name: ${[firstVal, lastVal].filter(Boolean).join(" ")}` : "",
+        emailVal ? `Email: ${emailVal}` : "",
+        boardEnabled ? `Name Board: Enabled (LKR 2,300)` : "Name Board: No",
+        boardEnabled && useBelowName ? `Select Name As Below Mentioned: Yes` : "",
+        boardEnabled && boardNameVal ? `Name on Board: ${boardNameVal}` : "",
+        flightVal ? `Flight Number: ${flightVal}` : ""
+      ].filter(Boolean).join("\n");
+
       if (!v || kmVal <= 0) {
-        dropTotal.textContent = "—";
-        dropRateInfo.textContent = `Date: ${dateVal} · Select pick-up, drop-off, and vehicle to see the estimate.`;
+        dropTotal.textContent = boardEnabled ? formatMoneyFromUSD(boardFeeUSD, curr) : "—";
+        dropRateInfo.textContent = `Date: ${dateVal} · Select pick-up, drop-off, and vehicle to see the estimate.` + (boardEnabled ? " (Includes Name Board LKR 2,300)" : "");
         dropWaBtn.href = buildWhatsAppUrl(
           `Hello ${SITE_DATA.brand.name}, I would like a one-way drop quote.\n` +
           `Date: ${dateVal}\n` +
           `Pick-up: ${fromTxt}\nLink: ${fromLink}\n` +
-          `Drop-off: ${toTxt}\nLink: ${toLink}`
+          `Drop-off: ${toTxt}\nLink: ${toLink}` +
+          (extraDetailsLines ? `\n${extraDetailsLines}` : "")
         );
         dropPlanLink.href = "plan-your-trip.html";
         return;
       }
 
-      const totalLKR = kmVal * v.kmRateLKR;
-      const totalUSD = totalLKR / (SITE_DATA.currencyRatesFromUSD.LKR || 300);
+      const tripLKR = kmVal * v.kmRateLKR;
+      const totalLKR = tripLKR + boardFeeLKR;
+      const totalUSD = totalLKR / lkrPerUsd;
       dropTotal.textContent = formatMoneyFromUSD(totalUSD, curr);
-      dropRateInfo.textContent = `Date: ${dateVal} · ${v.category} · ${kmVal} km × ${v.kmRateLKR} LKR/km (${totalLKR.toLocaleString()} LKR)`;
+      dropRateInfo.textContent =
+        `Date: ${dateVal} · ${v.category} · ${kmVal} km × ${v.kmRateLKR} LKR/km (${tripLKR.toLocaleString()} LKR)` +
+        (boardEnabled ? ` + Name Board (2,300 LKR) = ${totalLKR.toLocaleString()} LKR` : ` (${totalLKR.toLocaleString()} LKR)`);
 
       dropWaBtn.href = buildWhatsAppUrl(
         `Hello ${SITE_DATA.brand.name}, One-Way Drop Inquiry:\n` +
@@ -1638,6 +1789,7 @@
         `Drop-off Location Link: ${toLink}\n` +
         `Vehicle: ${v.category}\n` +
         `Distance: ${kmVal} km\n` +
+        (extraDetailsLines ? `${extraDetailsLines}\n` : "") +
         `Estimated Price: ${formatMoneyFromUSD(totalUSD, curr)}`
       );
       dropPlanLink.href = `plan-your-trip.html?vehicle=${encodeURIComponent(v.id)}`;
@@ -1645,7 +1797,12 @@
 
     recalcDropKmBtn.addEventListener("click", () => { updateDropKmIfBothSelected(); });
 
-    [dropDate, dropVehicle, dropKm, currencySelect].forEach(el => {
+    [
+      dropDate, dropVehicle, dropKm, currencySelect,
+      dropPhone, enableNameBoardToggle, selectNameBelowToggle,
+      nameToDisplayBoard, flightNumberInput, firstNameInput, lastNameInput, emailInput
+    ].forEach(el => {
+      if (!el) return;
       el.addEventListener("change", () => { renderVehicles(); renderDropCalc(); });
       el.addEventListener("input", renderDropCalc);
     });
