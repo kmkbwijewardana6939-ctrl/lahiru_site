@@ -684,6 +684,49 @@
       background: #0f172a !important;
     }
 
+    /* Highway / Expressway Tick Box for One-Way Drop Calculator */
+    .highway-tick-box {
+      margin-top: 10px;
+      margin-bottom: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .highway-tick-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      margin: 0;
+    }
+    .highway-tick-input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+    .highway-tick-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .highway-tick-tag.active {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f5b700;
+    }
+
     /* One-Way Drop Extra Fields (Phone, Name Board, Flight, Passenger Details) */
     .ow-extra-box {
       margin-top: 12px;
@@ -1015,6 +1058,14 @@
           </div>
 
           <small id="liveLocStatus" class="muted small" style="display:block; margin-bottom:10px;"></small>
+
+          <div class="highway-tick-box">
+            <label class="highway-tick-label" for="dropUseHighwayToggle">
+              <input id="dropUseHighwayToggle" type="checkbox" class="highway-tick-input" />
+              <span>Travel via Expressway / Highway</span>
+            </label>
+            <span id="dropHighwayStatusBadge" class="highway-tick-tag">Normal Road</span>
+          </div>
 
           <div class="grid-2">
             <label class="field">
@@ -1480,7 +1531,7 @@
     }
 
     /* =========================================================================
-       ONE-WAY DROP CALCULATOR: AUTO KM + DATE + WHATSAPP LOCATION LINKS
+       ONE-WAY DROP CALCULATOR: AUTO KM + HIGHWAY OPTION + DATE + WHATSAPP LINKS
        ========================================================================= */
     const dropStartLoc = document.getElementById("dropStartLoc");
     const dropEndLoc = document.getElementById("dropEndLoc");
@@ -1488,6 +1539,8 @@
     const dropEndMenu = document.getElementById("dropEndMenu");
     const clearDropStartBtn = document.getElementById("clearDropStartBtn");
     const clearDropEndBtn = document.getElementById("clearDropEndBtn");
+    const dropUseHighwayToggle = document.getElementById("dropUseHighwayToggle");
+    const dropHighwayStatusBadge = document.getElementById("dropHighwayStatusBadge");
     const dropDate = document.getElementById("dropDate");
     const dropVehicle = document.getElementById("dropVehicle");
     const dropKm = document.getElementById("dropKm");
@@ -1773,12 +1826,41 @@
       return null;
     }
 
+    function adjustDropKmForHighway(baseKm, aName, bName, coordA, coordB) {
+      const km = Math.max(2, Number(baseKm || 0));
+      const text = `${String(aName || "")} ${String(bName || "")}`.toLowerCase();
+      const expresswayKeywords = [
+        "katunayake", "bia", "colombo", "negombo", "galle", "matara", "weligama",
+        "mirissa", "unawatuna", "ahangama", "hikkaduwa", "bentota", "ahungalla",
+        "kalutara", "beruwala", "koggala", "tangalle", "hambantota", "kandy",
+        "peradeniya", "kadawatha", "kottawa", "kurunegala", "ja-ela", "jaela"
+      ];
+      let hits = 0;
+      expresswayKeywords.forEach(k => { if (text.includes(k)) hits += 1; });
+      if (coordA && coordB) {
+        const spanKm = Math.hypot((coordB[0] - coordA[0]) * 111, (coordB[1] - coordA[1]) * 111);
+        if (spanKm > 35 && hits >= 1) hits += 1;
+      }
+      if (hits >= 2) return Math.max(2, Math.round(km * 0.84));
+      if (hits === 1 && km >= 45) return Math.max(2, Math.round(km * 0.90));
+      return Math.max(2, Math.round(km * 0.95));
+    }
+
     let kmCalcSeq = 0;
 
     async function updateDropKmIfBothSelected() {
+      const useHighway = Boolean(dropUseHighwayToggle && dropUseHighwayToggle.checked);
+      if (dropHighwayStatusBadge) {
+        dropHighwayStatusBadge.textContent = useHighway ? "Highway Route" : "Normal Road";
+        dropHighwayStatusBadge.classList.toggle("active", useHighway);
+      }
+
       const fromName = dropStartLoc.value.trim();
       const toName = dropEndLoc.value.trim();
-      if (!fromName || !toName) return;
+      if (!fromName || !toName) {
+        renderDropCalc();
+        return;
+      }
 
       const seq = ++kmCalcSeq;
       let c1 = getCoords(fromName, "from");
@@ -1788,31 +1870,35 @@
       if (!c2) c2 = await resolvePlaceCoordsIfMissing(toName, "to");
       if (seq !== kmCalcSeq) return;
 
+      let computedKm = 65;
+
       if (c1 && c2) {
+        let gotOsrm = false;
         try {
           const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${c1[1]},${c1[0]};${c2[1]},${c2[0]}?overview=false`;
           const r = await fetch(osrmUrl);
           if (r.ok && seq === kmCalcSeq) {
             const j = await r.json();
             if (j && j.routes && j.routes[0] && typeof j.routes[0].distance === "number") {
-              dropKm.value = Math.max(2, Math.round(j.routes[0].distance / 1000));
-              renderDropCalc();
-              return;
+              computedKm = Math.max(2, Math.round(j.routes[0].distance / 1000));
+              gotOsrm = true;
             }
           }
         } catch (_) {}
 
-        if (seq !== kmCalcSeq) return;
-        const R = 6371;
-        const dLat = ((c2[0] - c1[0]) * Math.PI) / 180;
-        const dLon = ((c2[1] - c1[1]) * Math.PI) / 180;
-        const a = Math.sin(dLat / 2) ** 2 + Math.cos((c1[0] * Math.PI) / 180) * Math.cos((c2[0] * Math.PI) / 180) * Math.sin(dLon / 2) ** 2;
-        dropKm.value = Math.max(5, Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 1.28));
+        if (!gotOsrm) {
+          if (seq !== kmCalcSeq) return;
+          const R = 6371;
+          const dLat = ((c2[0] - c1[0]) * Math.PI) / 180;
+          const dLon = ((c2[1] - c1[1]) * Math.PI) / 180;
+          const a = Math.sin(dLat / 2) ** 2 + Math.cos((c1[0] * Math.PI) / 180) * Math.cos((c2[0] * Math.PI) / 180) * Math.sin(dLon / 2) ** 2;
+          computedKm = Math.max(5, Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 1.28));
+        }
       } else if (typeof estimateDistanceBetweenLocations === "function") {
-        dropKm.value = estimateDistanceBetweenLocations(fromName, toName);
-      } else {
-        dropKm.value = 65;
+        computedKm = estimateDistanceBetweenLocations(fromName, toName);
       }
+
+      dropKm.value = useHighway ? adjustDropKmForHighway(computedKm, fromName, toName, c1, c2) : computedKm;
       renderDropCalc();
     }
 
@@ -1861,11 +1947,18 @@
 
     function renderDropCalc() {
       syncNameBoardVisibility();
+      const useHighway = Boolean(dropUseHighwayToggle && dropUseHighwayToggle.checked);
+      if (dropHighwayStatusBadge) {
+        dropHighwayStatusBadge.textContent = useHighway ? "Highway Route" : "Normal Road";
+        dropHighwayStatusBadge.classList.toggle("active", useHighway);
+      }
+
       const curr = currencySelect.value;
       const vid = dropVehicle.value;
       const v = VEHICLES_LIST.find(item => item.id === vid);
       const kmVal = Number(dropKm.value || 0);
       const dateVal = dropDate.value || "Flexible";
+      const roadTypeLabel = useHighway ? "Via Highway / Expressway" : "Normal Road";
       const lkrPerUsd = SITE_DATA.currencyRatesFromUSD.LKR || 332.47;
 
       const phoneVal = dropPhone.value.trim();
@@ -1899,12 +1992,13 @@
 
       if (!v || kmVal <= 0) {
         dropTotal.textContent = boardEnabled ? formatMoneyFromUSD(boardFeeUSD, curr) : "—";
-        dropRateInfo.textContent = `Date: ${dateVal} · Select pick-up, drop-off, and vehicle to see the estimate.` + (boardEnabled ? " (Includes Name Board LKR 2,300)" : "");
+        dropRateInfo.textContent = `Date: ${dateVal} · ${roadTypeLabel} · Select pick-up, drop-off, and vehicle to see the estimate.` + (boardEnabled ? " (Includes Name Board LKR 2,300)" : "");
         dropWaBtn.href = buildWhatsAppUrl(
           `Hello ${SITE_DATA.brand.name}, I would like a one-way drop quote.\n` +
           `Date: ${dateVal}\n` +
           `Pick-up: ${fromTxt}\nLink: ${fromLink}\n` +
-          `Drop-off: ${toTxt}\nLink: ${toLink}` +
+          `Drop-off: ${toTxt}\nLink: ${toLink}\n` +
+          `Route Type: ${roadTypeLabel}` +
           (extraDetailsLines ? `\n${extraDetailsLines}` : "")
         );
         dropPlanLink.href = "plan-your-trip.html";
@@ -1916,7 +2010,7 @@
       const totalUSD = totalLKR / lkrPerUsd;
       dropTotal.textContent = formatMoneyFromUSD(totalUSD, curr);
       dropRateInfo.textContent =
-        `Date: ${dateVal} · ${v.category} · ${kmVal} km × ${v.kmRateLKR} LKR/km (${tripLKR.toLocaleString()} LKR)` +
+        `Date: ${dateVal} · ${roadTypeLabel} · ${v.category} · ${kmVal} km × ${v.kmRateLKR} LKR/km (${tripLKR.toLocaleString()} LKR)` +
         (boardEnabled ? ` + Name Board (2,300 LKR) = ${totalLKR.toLocaleString()} LKR` : ` (${totalLKR.toLocaleString()} LKR)`);
 
       dropWaBtn.href = buildWhatsAppUrl(
@@ -1926,6 +2020,7 @@
         `Pick-up Location Link: ${fromLink}\n` +
         `Drop-off: ${toTxt}\n` +
         `Drop-off Location Link: ${toLink}\n` +
+        `Route Type: ${roadTypeLabel}\n` +
         `Vehicle: ${v.category}\n` +
         `Distance: ${kmVal} km\n` +
         (extraDetailsLines ? `${extraDetailsLines}\n` : "") +
@@ -1935,6 +2030,9 @@
     }
 
     recalcDropKmBtn.addEventListener("click", () => { updateDropKmIfBothSelected(); });
+    if (dropUseHighwayToggle) {
+      dropUseHighwayToggle.addEventListener("change", () => { updateDropKmIfBothSelected(); });
+    }
 
     [
       dropDate, dropVehicle, dropKm, currencySelect,
@@ -2281,7 +2379,7 @@
       });
     }
 
-        renderVehicles();
+    renderVehicles();
     renderDropCalc();
     renderHomePinPreview(activeHomePin);
     renderHomeExperiences();
