@@ -4,19 +4,68 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Destinations — LAHIRU TOURS AND TRAVELS</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
-  <link rel="apple-touch-icon" href="favicon.png">
+  <meta name="description" content="Explore Sri Lanka tour destinations on an interactive map, browse month-by-month weather and travel tips, and plan your trip with LAHIRU TOURS AND TRAVELS." />
+  <meta name="keywords" content="Sri Lanka destinations, Sri Lanka map, best time to visit Sri Lanka, Sigiriya Ella Galle Kandy, Lahiru Tours and Travels" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://lahirutours.com/destinations.html" />
+
+  <!-- Open Graph / WhatsApp & Facebook Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LAHIRU TOURS AND TRAVELS" />
+  <meta property="og:url" content="https://lahirutours.com/destinations.html" />
+  <meta property="og:title" content="Destinations — LAHIRU TOURS AND TRAVELS" />
+  <meta property="og:description" content="Tap a category filter or marker on the map to explore Sri Lanka destinations and best seasons." />
+  <meta property="og:image" content="https://lahirutours.com/logo.jpg" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Destinations — LAHIRU TOURS AND TRAVELS" />
+  <meta name="twitter:description" content="Tap a category filter or marker on the map to explore Sri Lanka destinations and best seasons." />
+  <meta name="twitter:image" content="https://lahirutours.com/logo.jpg" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .topbar .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .header-logo-img {
+      height: 36px;
+      width: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .brand-text-group {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .dest-card-cta {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
     <div class="container nav-row">
-      <a href="index.html" class="brand">
-        <span class="brand-name">LAHIRU TOURS AND TRAVELS</span>
-        <span class="brand-tag">Your journey · Our priority</span>
+      <a href="index.html" class="brand" aria-label="LAHIRU TOURS AND TRAVELS Home">
+        <span id="headerLogoSlot"></span>
+        <span class="brand-text-group">
+          <span class="brand-name">LAHIRU TOURS AND TRAVELS</span>
+          <span class="brand-tag">Your journey · Our priority</span>
+        </span>
       </a>
 
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Primary Navigation">
         <a href="index.html">Home</a>
         <a href="plan-your-trip.html">Plan Your Trip</a>
         <a href="experiences.html">Experience</a>
@@ -48,9 +97,9 @@
     </div>
   </section>
 
-  <main class="section">
+  <main id="mainContent" class="section">
     <div class="container">
-      <section class="map-explorer-clean">
+      <section class="map-explorer-clean" aria-label="Interactive Sri Lanka Map Explorer">
         <div class="filter-bar" id="mapCategoryBar">
           <button type="button" class="filter-btn active" data-cat="All">All places</button>
           <button type="button" class="filter-btn" data-cat="Culture & Heritage">🏛 Culture &amp; Heritage</button>
@@ -76,7 +125,7 @@
         </div>
       </section>
 
-      <section class="card month-planner-box">
+      <section class="card month-planner-box" aria-label="Month by Month Destination Guide">
         <p class="eyebrow-dark">Plan By Month</p>
         <h2>WHERE TO GO, MONTH BY MONTH</h2>
         <p class="section-sub" style="margin-bottom: 14px;">
@@ -91,7 +140,7 @@
         </div>
       </section>
 
-      <section id="allCategorySections" class="category-sections-stack"></section>
+      <section id="allCategorySections" class="category-sections-stack" aria-label="Destinations by Category"></section>
     </div>
   </main>
 
@@ -144,6 +193,11 @@
   <script src="calculator.js"></script>
   <script src="assistant.js"></script>
   <script>
+    const headerLogoSlot = document.getElementById("headerLogoSlot");
+    if (headerLogoSlot && typeof SITE_DATA !== "undefined" && SITE_DATA.assets && SITE_DATA.assets.logoImage) {
+      headerLogoSlot.innerHTML = `<img src="${SITE_DATA.assets.logoImage}" onerror="this.remove()" alt="${SITE_DATA.brand.name}" class="header-logo-img" />`;
+    }
+
     if (SITE_DATA.assets && SITE_DATA.assets.mapImage) {
       document.getElementById("destMapImg").src = SITE_DATA.assets.mapImage;
     }
@@ -160,6 +214,10 @@
       <li><a href="plan-your-trip.html?vehicle=${encodeURIComponent(v.id)}">${v.category} · $${v.dayRateUSD}/day</a></li>
     `).join("");
 
+    const allMapPlaces = Array.isArray(SITE_DATA.mapPlaces) ? SITE_DATA.mapPlaces : [];
+    const catColors = typeof CAT_COLORS !== "undefined" ? CAT_COLORS : {};
+    const catIcons = typeof CAT_ICONS !== "undefined" ? CAT_ICONS : {};
+
     let activeCat = "All";
     let selectedPlaceName = "Sigiriya";
     const mapCategoryBar = document.getElementById("mapCategoryBar");
@@ -167,15 +225,24 @@
     const mapDetailCard = document.getElementById("mapDetailCard");
 
     function renderMapExplorer() {
-      const filtered = activeCat === "All" ? SITE_DATA.mapPlaces : SITE_DATA.mapPlaces.filter(p => p.category === activeCat);
-      if (!filtered.some(p => p.name === selectedPlaceName) && filtered.length) {
+      const filtered = activeCat === "All"
+        ? allMapPlaces
+        : allMapPlaces.filter(p => p.category === activeCat);
+
+      if (!filtered.length) {
+        mapPinsLayer.innerHTML = "";
+        mapDetailCard.innerHTML = `<div class="map-card-body"><p class="muted small">No destinations found in this category.</p></div>`;
+        return;
+      }
+
+      if (!filtered.some(p => p.name === selectedPlaceName)) {
         selectedPlaceName = filtered[0].name;
       }
 
       mapPinsLayer.innerHTML = filtered.map(place => {
         const isSelected = place.name === selectedPlaceName;
-        const pinColor = CAT_COLORS[place.category] || "#0c3d40";
-        const icon = CAT_ICONS[place.category] || "📍";
+        const pinColor = catColors[place.category] || "#0c3d40";
+        const icon = catIcons[place.category] || "📍";
         return `
           <button
             type="button"
@@ -197,12 +264,12 @@
         });
       });
 
-      const activePlace = SITE_DATA.mapPlaces.find(p => p.name === selectedPlaceName) || filtered[0];
-      const color = CAT_COLORS[activePlace.category] || "#0c3d40";
+      const activePlace = allMapPlaces.find(p => p.name === selectedPlaceName) || filtered[0];
+      const color = catColors[activePlace.category] || "#0c3d40";
       mapDetailCard.innerHTML = `
         <div class="map-card-img-wrap">
           <img src="${activePlace.img}" onerror="this.src=FALLBACK_IMG" alt="${activePlace.name}" />
-          <span class="map-cat-badge" style="background:${color};">${CAT_ICONS[activePlace.category] || ""} ${activePlace.category}</span>
+          <span class="map-cat-badge" style="background:${color};">${catIcons[activePlace.category] || ""} ${activePlace.category}</span>
         </div>
         <div class="map-card-body">
           <h3>${activePlace.name}</h3>
@@ -211,9 +278,12 @@
           <div class="map-must-do">
             <span class="must-do-title">WHY IT'S SPECIAL</span>
             <ul>
-              ${activePlace.mustDo.map(item => `<li>✓ ${item}</li>`).join("")}
+              ${(activePlace.mustDo || []).map(item => `<li>✓ ${item}</li>`).join("")}
             </ul>
           </div>
+          <a href="plan-your-trip.html?to=${encodeURIComponent(activePlace.name)}" class="btn btn-amber dest-card-cta">
+            Plan Trip to ${activePlace.name} →
+          </a>
         </div>
       `;
     }
@@ -228,19 +298,19 @@
     });
 
     const MONTHS_GUIDE = [
-  { m: "JAN", name: "January", season: "DRY & SUNNY COAST + COOL HILLS", note: "Clear skies across the south and west coast and pleasant mornings in the hills.", regions: [{ r: "West & South Coast", s: "Great weather" }, { r: "Hill Country", s: "Pleasant & crisp" }, { r: "Cultural Triangle", s: "Dry & bright" }, { r: "East Coast", s: "Cooler / showers" }], places: [{ name: "Galle", tag: "Culture & Heritage", why: "Sunny fort walks, historic ramparts, and ocean views in clear January weather.", img: "photo/Location/galle.jpg" }, { name: "Ella", tag: "Hill Country", why: "Clear mountain viewpoints, Nine Arches Bridge, and cool hill breezes.", img: "photo/Location/ella.jpg" }, { name: "Sigiriya", tag: "Culture & Heritage", why: "Dry rock climb conditions and sweeping views over the central plains.", img: "photo/Location/sigirya.jpeg" }] },
-  { m: "FEB", name: "February", season: "PEAK SOUTHERN & HILL SEASON", note: "Warm beach days in the south, clear highland skies, and active wildlife.", regions: [{ r: "West & South Coast", s: "Great weather" }, { r: "Hill Country", s: "Great weather" }, { r: "Cultural Triangle", s: "Dry & warm" }, { r: "East Coast", s: "Settling" }], places: [{ name: "Mirissa", tag: "Beaches", why: "Calm southern bay waters, golden sunsets, and coastal scenery.", img: "photo/Location/mirissa.jpg" }, { name: "Nuwara Eliya", tag: "Hill Country", why: "Fresh highland air, emerald tea gardens, and mountain views.", img: "photo/Location/nuwaraeliya.jpg" }, { name: "Yala National Park", tag: "Wildlife", why: "Dryer trails make spotting wildlife across Yala rewarding.", img: "photo/Location/yala.jpg" }] },
-  { m: "MAR", name: "March", season: "WARM TROPICAL DAYS", note: "Bright sunshine along southern beaches and scenic hill journeys.", regions: [{ r: "West & South Coast", s: "Sunny & warm" }, { r: "Hill Country", s: "Good mornings" }, { r: "Cultural Triangle", s: "Warm & dry" }, { r: "East Coast", s: "Warming up" }], places: [{ name: "Weligama", tag: "Beaches", why: "Great bay waves, sandy coast, and relaxed southern mornings.", img: "photo/Location/weligama.jpg" }, { name: "Ella", tag: "Hill Country", why: "Lush green hills, bridges, and refreshing mountain scenery.", img: "photo/Location/ella.jpg" }, { name: "Kandy", tag: "Culture & Heritage", why: "Rich cultural heritage around Kandy Lake and green hills.", img: "photo/Location/kandy.jpg" }] },
-  { m: "APR", name: "April", season: "FESTIVE & TRANSITION MONTH", note: "Warm coastal days, lively island energy, and green hill landscapes.", regions: [{ r: "West & South Coast", s: "Warm & sunny" }, { r: "Hill Country", s: "Lush & green" }, { r: "Cultural Triangle", s: "Warm" }, { r: "East Coast", s: "Improving" }], places: [{ name: "Kandy", tag: "Culture & Heritage", why: "Vibrant cultural heart of Sri Lanka with historic heritage.", img: "photo/Location/kandy.jpg" }, { name: "Nuwara Eliya", tag: "Hill Country", why: "Cool highland retreat with tea hills and misty valleys.", img: "photo/Location/nuwaraeliya.jpg" }, { name: "Galle", tag: "Culture & Heritage", why: "Lively fort streets, coastal walls, and ocean breeze.", img: "photo/Location/galle.jpg" }] },
-  { m: "MAY", name: "May", season: "EAST COAST & ANCIENT CITIES SHINE", note: "Sunniest weather shifts toward the east coast and ancient heritage sites.", regions: [{ r: "East Coast", s: "Great weather" }, { r: "Cultural Triangle", s: "Good weather" }, { r: "Hill Country", s: "Mixed / green" }, { r: "West & South Coast", s: "Showers" }], places: [{ name: "Trincomalee", tag: "Beaches", why: "Clear northeast bays, reefs, and sunny eastern shores.", img: "photo/Location/trincomalee.jpg" }, { name: "Polonnaruwa", tag: "Culture & Heritage", why: "Ancient royal ruins and carvings in a peaceful setting.", img: "photo/Location/polonnaruwa.jpg" }, { name: "Kitulgala", tag: "Adventure", why: "River valley and lush rainforest scenery for outdoor adventure.", img: "photo/Location/kitulgala.jpg" }] },
-  { m: "JUN", name: "June", season: "EAST COAST & WILDLIFE SEASON", note: "Ideal eastern beach conditions and active wildlife viewing.", regions: [{ r: "East Coast", s: "Great weather" }, { r: "Wildlife", s: "Active sightings" }, { r: "Cultural Triangle", s: "Warm" }, { r: "West & South Coast", s: "Showers / breezy" }], places: [{ name: "Trincomalee", tag: "Beaches", why: "Calm eastern waters and bright beach days.", img: "photo/Location/trincomalee.jpg" }, { name: "Arugam Bay", tag: "Adventure", why: "Prime east-coast surf swells and relaxed coastal vibe.", img: "photo/Location/arugambay.jpg" }, { name: "Udawalawe", tag: "Wildlife", why: "Wide open plains with frequent wild elephant sightings.", img: "photo/Location/udawalawe.jpg" }] },
-  { m: "JUL", name: "July", season: "EASTERN BAYS & HERITAGE", note: "Sunny east coast, wildlife parks, and cultural heritage.", regions: [{ r: "East Coast", s: "Great weather" }, { r: "Wildlife", s: "Great weather" }, { r: "Cultural Triangle", s: "Festive & warm" }, { r: "West & South Coast", s: "Showers" }], places: [{ name: "Arugam Bay", tag: "Adventure", why: "Classic east-coast waves, lagoon scenery, and beaches.", img: "photo/Location/arugambay.jpg" }, { name: "Pasikudah", tag: "Beaches", why: "Calm, shallow eastern bay waters and peaceful shores.", img: "photo/Location/Pasikuda.jpg" }, { name: "Yala National Park", tag: "Wildlife", why: "Rich wildlife across jungle, lagoons, and coastal tracks.", img: "photo/Location/yala.jpg" }] },
-  { m: "AUG", name: "August", season: "SUMMER TRAVEL & ELEPHANT GATHERINGS", note: "Great east coast days and memorable wildlife gatherings.", regions: [{ r: "East Coast", s: "Great weather" }, { r: "Cultural Triangle", s: "Great weather" }, { r: "Hill Country", s: "Lush & misty" }, { r: "West & South Coast", s: "Mixed / showers" }], places: [{ name: "Minneriya", tag: "Wildlife", why: "Seasonal elephant gatherings along the reservoir shores.", img: "photo/Location/minneriya.jpg" }, { name: "Trincomalee", tag: "Beaches", why: "Sunny eastern bays and clear coastal waters.", img: "photo/Location/trincomalee.jpg" }, { name: "Ella", tag: "Hill Country", why: "Green hills, waterfalls, and cool highland walks.", img: "photo/Location/ella.jpg" }] },
-  { m: "SEP", name: "September", season: "EASTERN & ANCIENT HEARTLAND", note: "Warm sunny weather on the east coast and ancient cities.", regions: [{ r: "East Coast", s: "Good weather" }, { r: "Cultural Triangle", s: "Good weather" }, { r: "Hill Country", s: "Green & scenic" }, { r: "West & South Coast", s: "Transition" }], places: [{ name: "Anuradhapura", tag: "Culture & Heritage", why: "Ancient monuments and sacred heritage in dry weather.", img: "photo/Location/anuradhapuraya.jpg" }, { name: "Arugam Bay", tag: "Adventure", why: "East-coast surf swells and relaxed beach days.", img: "photo/Location/arugambay.jpg" }, { name: "Kandy", tag: "Culture & Heritage", why: "Historic hill capital with cultural landmarks.", img: "photo/Location/kandy.jpg" }] },
-  { m: "OCT", name: "October", season: "INTER-MONSOON TRANSITION", note: "Fresh green landscapes and flexible routes across Sri Lanka.", regions: [{ r: "Hill Country", s: "Lush & misty" }, { r: "Cultural Triangle", s: "Mixed / showers" }, { r: "West & South Coast", s: "Transition" }, { r: "East Coast", s: "Transition" }], places: [{ name: "Kandy", tag: "Culture & Heritage", why: "Cultural sights, lake scenery, and highland charm.", img: "photo/Location/kandy.jpg" }, { name: "Haputale", tag: "Hill Country", why: "Dramatic ridge views and cool mountain breezes.", img: "photo/Location/haputale.jpg" }, { name: "Udawalawe", tag: "Wildlife", why: "Open plains where wild elephants are frequently seen.", img: "photo/Location/udawalawe.jpg" }] },
-  { m: "NOV", name: "November", season: "SOUTH & WEST COAST SEASON RETURNS", note: "Sunshine returns to the south and west coast.", regions: [{ r: "West & South Coast", s: "Improving / sunny" }, { r: "Hill Country", s: "Good mornings" }, { r: "Cultural Triangle", s: "Mixed" }, { r: "East Coast", s: "Rainy season" }], places: [{ name: "Galle", tag: "Culture & Heritage", why: "Historic coastal fort, ocean breeze, and heritage.", img: "photo/Location/galle.jpg" }, { name: "Mirissa", tag: "Beaches", why: "Southern bay sunshine, coastal palms, and relaxation.", img: "photo/Location/mirissa.jpg" }, { name: "Ella", tag: "Hill Country", why: "Scenic hills, bridges, and highland walks.", img: "photo/Location/ella.jpg" }] },
-  { m: "DEC", name: "December", season: "FESTIVE HIGH SEASON", note: "Sunny southern beaches, festive vibes, and crisp hill-country days.", regions: [{ r: "West & South Coast", s: "Great weather" }, { r: "Hill Country", s: "Great weather" }, { r: "Cultural Triangle", s: "Mixed / showers" }, { r: "East Coast", s: "Rainy season" }], places: [{ name: "Galle", tag: "Culture & Heritage", why: "Historic Dutch fort with lanes, cafes, and ocean ramparts.", img: "photo/Location/galle.jpg" }, { name: "Mirissa", tag: "Beaches", why: "Sunny bay beaches, coastal viewpoints, and warm waters.", img: "photo/Location/mirissa.jpg" }, { name: "Ella", tag: "Hill Country", why: "Cool highland air, Nine Arches Bridge, and mountain views.", img: "photo/Location/ella.jpg" }] }
-];
+      { m: "JAN", name: "January", season: "DRY & SUNNY COAST + COOL HILLS", note: "Clear skies across the south and west coast and pleasant mornings in the hills.", regions: [{ r: "West & South Coast", s: "Great weather" }, { r: "Hill Country", s: "Pleasant & crisp" }, { r: "Cultural Triangle", s: "Dry & bright" }, { r: "East Coast", s: "Cooler / showers" }], places: [{ name: "Galle", tag: "Culture & Heritage", why: "Sunny fort walks, historic ramparts, and ocean views in clear January weather.", img: "photo/Location/galle.jpg" }, { name: "Ella", tag: "Hill Country", why: "Clear mountain viewpoints, Nine Arches Bridge, and cool hill breezes.", img: "photo/Location/ella.jpg" }, { name: "Sigiriya", tag: "Culture & Heritage", why: "Dry rock climb conditions and sweeping views over the central plains.", img: "photo/Location/sigirya.jpeg" }] },
+      { m: "FEB", name: "February", season: "PEAK SOUTHERN & HILL SEASON", note: "Warm beach days in the south, clear highland skies, and active wildlife.", regions: [{ r: "West & South Coast", s: "Great weather" }, { r: "Hill Country", s: "Great weather" }, { r: "Cultural Triangle", s: "Dry & warm" }, { r: "East Coast", s: "Settling" }], places: [{ name: "Mirissa", tag: "Beaches", why: "Calm southern bay waters, golden sunsets, and coastal scenery.", img: "photo/Location/mirissa.jpg" }, { name: "Nuwara Eliya", tag: "Hill Country", why: "Fresh highland air, emerald tea gardens, and mountain views.", img: "photo/Location/nuwaraeliya.jpg" }, { name: "Yala National Park", tag: "Wildlife", why: "Dryer trails make spotting wildlife across Yala rewarding.", img: "photo/Location/yala.jpg" }] },
+      { m: "MAR", name: "March", season: "WARM TROPICAL DAYS", note: "Bright sunshine along southern beaches and scenic hill journeys.", regions: [{ r: "West & South Coast", s: "Sunny & warm" }, { r: "Hill Country", s: "Good mornings" }, { r: "Cultural Triangle", s: "Warm & dry" }, { r: "East Coast", s: "Warming up" }], places: [{ name: "Weligama", tag: "Beaches", why: "Great bay waves, sandy coast, and relaxed southern mornings.", img: "photo/Location/weligama.jpg" }, { name: "Ella", tag: "Hill Country", why: "Lush green hills, bridges, and refreshing mountain scenery.", img: "photo/Location/ella.jpg" }, { name: "Kandy", tag: "Culture & Heritage", why: "Rich cultural heritage around Kandy Lake and green hills.", img: "photo/Location/kandy.jpg" }] },
+      { m: "APR", name: "April", season: "FESTIVE & TRANSITION MONTH", note: "Warm coastal days, lively island energy, and green hill landscapes.", regions: [{ r: "West & South Coast", s: "Warm & sunny" }, { r: "Hill Country", s: "Lush & green" }, { r: "Cultural Triangle", s: "Warm" }, { r: "East Coast", s: "Improving" }], places: [{ name: "Kandy", tag: "Culture & Heritage", why: "Vibrant cultural heart of Sri Lanka with historic heritage.", img: "photo/Location/kandy.jpg" }, { name: "Nuwara Eliya", tag: "Hill Country", why: "Cool highland retreat with tea hills and misty valleys.", img: "photo/Location/nuwaraeliya.jpg" }, { name: "Galle", tag: "Culture & Heritage", why: "Lively fort streets, coastal walls, and ocean breeze.", img: "photo/Location/galle.jpg" }] },
+      { m: "MAY", name: "May", season: "EAST COAST & ANCIENT CITIES SHINE", note: "Sunniest weather shifts toward the east coast and ancient heritage sites.", regions: [{ r: "East Coast", s: "Great weather" }, { r: "Cultural Triangle", s: "Good weather" }, { r: "Hill Country", s: "Mixed / green" }, { r: "West & South Coast", s: "Showers" }], places: [{ name: "Trincomalee", tag: "Beaches", why: "Clear northeast bays, reefs, and sunny eastern shores.", img: "photo/Location/trincomalee.jpg" }, { name: "Polonnaruwa", tag: "Culture & Heritage", why: "Ancient royal ruins and carvings in a peaceful setting.", img: "photo/Location/polonnaruwa.jpg" }, { name: "Kitulgala", tag: "Adventure", why: "River valley and lush rainforest scenery for outdoor adventure.", img: "photo/Location/kitulgala.jpg" }] },
+      { m: "JUN", name: "June", season: "EAST COAST & WILDLIFE SEASON", note: "Ideal eastern beach conditions and active wildlife viewing.", regions: [{ r: "East Coast", s: "Great weather" }, { r: "Wildlife", s: "Active sightings" }, { r: "Cultural Triangle", s: "Warm" }, { r: "West & South Coast", s: "Showers / breezy" }], places: [{ name: "Trincomalee", tag: "Beaches", why: "Calm eastern waters and bright beach days.", img: "photo/Location/trincomalee.jpg" }, { name: "Arugam Bay", tag: "Adventure", why: "Prime east-coast surf swells and relaxed coastal vibe.", img: "photo/Location/arugambay.jpg" }, { name: "Udawalawe", tag: "Wildlife", why: "Wide open plains with frequent wild elephant sightings.", img: "photo/Location/udawalawe.jpg" }] },
+      { m: "JUL", name: "July", season: "EASTERN BAYS & HERITAGE", note: "Sunny east coast, wildlife parks, and cultural heritage.", regions: [{ r: "East Coast", s: "Great weather" }, { r: "Wildlife", s: "Great weather" }, { r: "Cultural Triangle", s: "Festive & warm" }, { r: "West & South Coast", s: "Showers" }], places: [{ name: "Arugam Bay", tag: "Adventure", why: "Classic east-coast waves, lagoon scenery, and beaches.", img: "photo/Location/arugambay.jpg" }, { name: "Pasikudah", tag: "Beaches", why: "Calm, shallow eastern bay waters and peaceful shores.", img: "photo/Location/Pasikuda.jpg" }, { name: "Yala National Park", tag: "Wildlife", why: "Rich wildlife across jungle, lagoons, and coastal tracks.", img: "photo/Location/yala.jpg" }] },
+      { m: "AUG", name: "August", season: "SUMMER TRAVEL & ELEPHANT GATHERINGS", note: "Great east coast days and memorable wildlife gatherings.", regions: [{ r: "East Coast", s: "Great weather" }, { r: "Cultural Triangle", s: "Great weather" }, { r: "Hill Country", s: "Lush & misty" }, { r: "West & South Coast", s: "Mixed / showers" }], places: [{ name: "Minneriya", tag: "Wildlife", why: "Seasonal elephant gatherings along the reservoir shores.", img: "photo/Location/minneriya.jpg" }, { name: "Trincomalee", tag: "Beaches", why: "Sunny eastern bays and clear coastal waters.", img: "photo/Location/trincomalee.jpg" }, { name: "Ella", tag: "Hill Country", why: "Green hills, waterfalls, and cool highland walks.", img: "photo/Location/ella.jpg" }] },
+      { m: "SEP", name: "September", season: "EASTERN & ANCIENT HEARTLAND", note: "Warm sunny weather on the east coast and ancient cities.", regions: [{ r: "East Coast", s: "Good weather" }, { r: "Cultural Triangle", s: "Good weather" }, { r: "Hill Country", s: "Green & scenic" }, { r: "West & South Coast", s: "Transition" }], places: [{ name: "Anuradhapura", tag: "Culture & Heritage", why: "Ancient monuments and sacred heritage in dry weather.", img: "photo/Location/anuradhapuraya.jpg" }, { name: "Arugam Bay", tag: "Adventure", why: "East-coast surf swells and relaxed beach days.", img: "photo/Location/arugambay.jpg" }, { name: "Kandy", tag: "Culture & Heritage", why: "Historic hill capital with cultural landmarks.", img: "photo/Location/kandy.jpg" }] },
+      { m: "OCT", name: "October", season: "INTER-MONSOON TRANSITION", note: "Fresh green landscapes and flexible routes across Sri Lanka.", regions: [{ r: "Hill Country", s: "Lush & misty" }, { r: "Cultural Triangle", s: "Mixed / showers" }, { r: "West & South Coast", s: "Transition" }, { r: "East Coast", s: "Transition" }], places: [{ name: "Kandy", tag: "Culture & Heritage", why: "Cultural sights, lake scenery, and highland charm.", img: "photo/Location/kandy.jpg" }, { name: "Haputale", tag: "Hill Country", why: "Dramatic ridge views and cool mountain breezes.", img: "photo/Location/haputale.jpg" }, { name: "Udawalawe", tag: "Wildlife", why: "Open plains where wild elephants are frequently seen.", img: "photo/Location/udawalawe.jpg" }] },
+      { m: "NOV", name: "November", season: "SOUTH & WEST COAST SEASON RETURNS", note: "Sunshine returns to the south and west coast.", regions: [{ r: "West & South Coast", s: "Improving / sunny" }, { r: "Hill Country", s: "Good mornings" }, { r: "Cultural Triangle", s: "Mixed" }, { r: "East Coast", s: "Rainy season" }], places: [{ name: "Galle", tag: "Culture & Heritage", why: "Historic coastal fort, ocean breeze, and heritage.", img: "photo/Location/galle.jpg" }, { name: "Mirissa", tag: "Beaches", why: "Southern bay sunshine, coastal palms, and relaxation.", img: "photo/Location/mirissa.jpg" }, { name: "Ella", tag: "Hill Country", why: "Scenic hills, bridges, and highland walks.", img: "photo/Location/ella.jpg" }] },
+      { m: "DEC", name: "December", season: "FESTIVE HIGH SEASON", note: "Sunny southern beaches, festive vibes, and crisp hill-country days.", regions: [{ r: "West & South Coast", s: "Great weather" }, { r: "Hill Country", s: "Great weather" }, { r: "Cultural Triangle", s: "Mixed / showers" }, { r: "East Coast", s: "Rainy season" }], places: [{ name: "Galle", tag: "Culture & Heritage", why: "Historic Dutch fort with lanes, cafes, and ocean ramparts.", img: "photo/Location/galle.jpg" }, { name: "Mirissa", tag: "Beaches", why: "Sunny bay beaches, coastal viewpoints, and warm waters.", img: "photo/Location/mirissa.jpg" }, { name: "Ella", tag: "Hill Country", why: "Cool highland air, Nine Arches Bridge, and mountain views.", img: "photo/Location/ella.jpg" }] }
+    ];
 
     let activeMonth = new Date().getMonth();
     const monthTabs = document.getElementById("monthTabs");
@@ -290,12 +360,13 @@
     const CATEGORIES_ORDER = ["Culture & Heritage", "Hill Country", "Beaches", "Wildlife", "Adventure"];
 
     allCategorySections.innerHTML = CATEGORIES_ORDER.map(catName => {
-      const items = SITE_DATA.mapPlaces.filter(p => p.category === catName);
+      const items = allMapPlaces.filter(p => p.category === catName);
+      if (!items.length) return "";
       return `
         <section class="category-block">
           <div class="cat-heading-bar">
-            <span class="cat-accent-bar" style="background:${CAT_COLORS[catName] || "#0c3d40"};"></span>
-            <h2>${CAT_ICONS[catName] || ""} ${catName.toUpperCase()}</h2>
+            <span class="cat-accent-bar" style="background:${catColors[catName] || "#0c3d40"};"></span>
+            <h2>${catIcons[catName] || ""} ${catName.toUpperCase()}</h2>
           </div>
           <div class="grid-3">
             ${items.map(place => `
@@ -306,7 +377,10 @@
                 </div>
                 <h3>${place.name}</h3>
                 <p class="card-desc">${place.speciality}</p>
-                <p class="muted small">Highlights: ${place.mustDo.join(" · ")}</p>
+                <p class="muted small">Highlights: ${(place.mustDo || []).join(" · ")}</p>
+                <a href="plan-your-trip.html?to=${encodeURIComponent(place.name)}" class="btn btn-light dest-card-cta">
+                  Plan Trip to ${place.name} →
+                </a>
               </article>
             `).join("")}
           </div>

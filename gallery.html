@@ -4,14 +4,36 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gallery — LAHIRU TOURS AND TRAVELS</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
-  <link rel="apple-touch-icon" href="favicon.png">
+  <meta name="description" content="Explore Sri Lanka travel photos captured across scenic destinations, wildlife, beaches, and adventures with LAHIRU TOURS AND TRAVELS." />
+  <meta name="keywords" content="Sri Lanka travel gallery, Sri Lanka destinations photos, Lahiru Tours and Travels gallery, Sri Lanka tour photos" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://lahirutours.com/gallery.html" />
+
+  <!-- Open Graph / WhatsApp & Facebook Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LAHIRU TOURS AND TRAVELS" />
+  <meta property="og:url" content="https://lahirutours.com/gallery.html" />
+  <meta property="og:title" content="Gallery — LAHIRU TOURS AND TRAVELS" />
+  <meta property="og:description" content="Tap any Sri Lanka travel photo to view full size and plan your own custom trip." />
+  <meta property="og:image" content="https://lahirutours.com/logo.jpg" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gallery — LAHIRU TOURS AND TRAVELS" />
+  <meta name="twitter:description" content="Tap any Sri Lanka travel photo to view full size and plan your own custom trip." />
+  <meta name="twitter:image" content="https://lahirutours.com/logo.jpg" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
   <link rel="stylesheet" href="style.css" />
   <style>
     html,
     body {
       margin: 0;
       padding: 0;
+    }
+    body.lb-open {
+      overflow: hidden;
     }
     header.topbar {
       position: sticky;
@@ -22,6 +44,24 @@
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(11, 34, 57, 0.1);
       box-shadow: 0 8px 24px rgba(11, 34, 57, 0.08);
+    }
+    .topbar .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .header-logo-img {
+      height: 36px;
+      width: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .brand-text-group {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
     }
 
     /* Dark Navy Banner Directly Below Header, Small Gap Above Photos */
@@ -85,6 +125,7 @@
       padding: 5px 10px;
       border-radius: 999px;
       backdrop-filter: blur(4px);
+      pointer-events: none;
     }
 
     /* Bottom Plan Trip Banner */
@@ -196,11 +237,14 @@
 <body>
   <header class="topbar">
     <div class="container nav-row">
-      <a href="index.html" class="brand">
-        <span class="brand-name">LAHIRU TOURS AND TRAVELS</span>
-        <span class="brand-tag">Your journey · Our priority</span>
+      <a href="index.html" class="brand" aria-label="LAHIRU TOURS AND TRAVELS Home">
+        <span id="headerLogoSlot"></span>
+        <span class="brand-text-group">
+          <span class="brand-name">LAHIRU TOURS AND TRAVELS</span>
+          <span class="brand-tag">Your journey · Our priority</span>
+        </span>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Primary Navigation">
         <a href="index.html">Home</a>
         <a href="plan-your-trip.html">Plan Your Tour</a>
         <a href="experiences.html">Experience</a>
@@ -222,32 +266,34 @@
     </div>
   </header>
 
-  <section class="page-hero-banner">
-    <img src="photo/JungleZip-Line&Trails/3.jpg" alt="Sri Lanka travel gallery" class="page-hero-bg" />
-    <div class="page-hero-scrim"></div>
-    <div class="container page-hero-inner">
-      <p class="eyebrow">Moments Across Sri Lanka</p>
-      <h1>Travel Gallery</h1>
-      <p class="hero-sub">Tap any photo to view it large, then plan your own trip across Sri Lanka.</p>
-    </div>
-  </section>
+  <main id="mainContent">
+    <section class="page-hero-banner">
+      <img src="photo/JungleZip-Line&Trails/3.jpg" onerror="this.src='photo/Location/galle.jpg'" alt="Sri Lanka travel gallery" class="page-hero-bg" />
+      <div class="page-hero-scrim"></div>
+      <div class="container page-hero-inner">
+        <p class="eyebrow">Moments Across Sri Lanka</p>
+        <h1>Travel Gallery</h1>
+        <p class="hero-sub">Tap any photo to view it large, then plan your own trip across Sri Lanka.</p>
+      </div>
+    </section>
 
-  <section class="section gal-main-section">
-    <div class="container">
-      <div id="galleryPageGrid" class="grid-4"></div>
+    <section class="section gal-main-section" aria-label="Photo Gallery">
+      <div class="container">
+        <div id="galleryPageGrid" class="grid-4"></div>
 
-      <div class="gal-bottom-plan-box">
-        <div>
-          <h3>Like these places? Plan your trip now</h3>
-          <p>Build your day-by-day route, choose your vehicle, and get an instant estimate.</p>
-        </div>
-        <div class="gal-bottom-actions">
-          <a href="plan-your-trip.html" class="btn btn-amber">Plan Your Trip →</a>
-          <a id="galBottomWaBtn" class="btn btn-wa" target="_blank" rel="noopener">Ask on WhatsApp</a>
+        <div class="gal-bottom-plan-box">
+          <div>
+            <h3>Like these places? Plan your trip now</h3>
+            <p>Build your day-by-day route, choose your vehicle, and get an instant estimate.</p>
+          </div>
+          <div class="gal-bottom-actions">
+            <a href="plan-your-trip.html" class="btn btn-amber">Plan Your Trip →</a>
+            <a id="galBottomWaBtn" class="btn btn-wa" target="_blank" rel="noopener">Ask on WhatsApp</a>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <div id="galLightbox" class="gal-lb-backdrop" role="dialog" aria-modal="true" aria-label="Photo Viewer">
     <button type="button" id="galLbClose" class="gal-lb-close" aria-label="Close">×</button>
@@ -293,6 +339,8 @@
           <li><a href="tel:+94715590699">071 559 0699</a></li>
           <li><a id="fWa" target="_blank" rel="noopener">wa.me/94715590699</a></li>
           <li><a id="fEmail">lahirutoursandtravel@gmail.com</a></li>
+          <li><a id="fFb" target="_blank" rel="noopener">Facebook · Lahiru Tours And Travel</a></li>
+          <li><a id="fTt" target="_blank" rel="noopener">TikTok · @lahiru.tours8</a></li>
         </ul>
       </div>
     </div>
@@ -305,6 +353,11 @@
   <script src="calculator.js"></script>
   <script src="assistant.js"></script>
   <script>
+    const headerLogoSlot = document.getElementById("headerLogoSlot");
+    if (headerLogoSlot && typeof SITE_DATA !== "undefined" && SITE_DATA.assets && SITE_DATA.assets.logoImage) {
+      headerLogoSlot.innerHTML = `<img src="${SITE_DATA.assets.logoImage}" onerror="this.remove()" alt="${SITE_DATA.brand.name}" class="header-logo-img" />`;
+    }
+
     const defaultWaText = `Hello ${SITE_DATA.brand.name}, I saw your gallery photos and would like to plan a Sri Lanka trip.`;
     document.getElementById("waHeaderBtn").href = buildWhatsAppUrl(defaultWaText);
     document.getElementById("waHeaderBtn").textContent = `WhatsApp · ${SITE_DATA.brand.phoneDisplay}`;
@@ -312,6 +365,8 @@
     document.getElementById("galModalWaBtn").href = buildWhatsAppUrl(defaultWaText);
     document.getElementById("fWa").href = buildWhatsAppUrl(`Hello ${SITE_DATA.brand.name}`);
     document.getElementById("fEmail").href = `mailto:${SITE_DATA.brand.email}`;
+    document.getElementById("fFb").href = SITE_DATA.brand.facebookUrl;
+    document.getElementById("fTt").href = SITE_DATA.brand.tiktokUrl;
     document.getElementById("footerVehicleList").innerHTML = SITE_DATA.vehicles.map(v => `
       <li><a href="plan-your-trip.html?vehicle=${encodeURIComponent(v.id)}">${v.category} · $${v.dayRateUSD}/day</a></li>
     `).join("");
@@ -321,14 +376,20 @@
     const lb = document.getElementById("galLightbox");
     const lbImg = document.getElementById("galLbImg");
     const lbCounter = document.getElementById("galLbCounter");
+    const lbCloseBtn = document.getElementById("galLbClose");
     let currentIdx = 0;
+    let lastFocusedCard = null;
 
-    grid.innerHTML = photos.map((src, idx) => `
-      <div class="gal-photo-card" data-idx="${idx}">
-        <img src="${src}" onerror="this.src=FALLBACK_IMG" alt="Sri Lanka travel photo ${idx + 1}" loading="lazy" />
-        <span class="gal-view-badge">🔍 View Photo</span>
-      </div>
-    `).join("");
+    if (!photos.length) {
+      grid.innerHTML = `<p class="muted small">No gallery photos available right now.</p>`;
+    } else {
+      grid.innerHTML = photos.map((src, idx) => `
+        <div class="gal-photo-card" data-idx="${idx}" tabindex="0" role="button" aria-label="View Sri Lanka travel photo ${idx + 1}">
+          <img src="${src}" onerror="this.src=FALLBACK_IMG" alt="Sri Lanka travel photo ${idx + 1}" loading="lazy" />
+          <span class="gal-view-badge">🔍 View Photo</span>
+        </div>
+      `).join("");
+    }
 
     function showPhoto(idx) {
       if (!photos.length) return;
@@ -337,23 +398,43 @@
       lbImg.alt = `Sri Lanka travel photo ${currentIdx + 1}`;
       lbCounter.textContent = `Photo ${currentIdx + 1} of ${photos.length}`;
       lb.classList.add("open");
+      document.body.classList.add("lb-open");
+      lbCloseBtn.focus();
+    }
+
+    function closeLightbox() {
+      lb.classList.remove("open");
+      document.body.classList.remove("lb-open");
+      if (lastFocusedCard && typeof lastFocusedCard.focus === "function") {
+        lastFocusedCard.focus();
+      }
     }
 
     grid.querySelectorAll(".gal-photo-card").forEach(card => {
-      card.addEventListener("click", () => showPhoto(Number(card.dataset.idx)));
+      card.addEventListener("click", () => {
+        lastFocusedCard = card;
+        showPhoto(Number(card.dataset.idx));
+      });
+      card.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          lastFocusedCard = card;
+          showPhoto(Number(card.dataset.idx));
+        }
+      });
     });
 
-    document.getElementById("galLbClose").addEventListener("click", () => lb.classList.remove("open"));
+    lbCloseBtn.addEventListener("click", closeLightbox);
     document.getElementById("galLbPrev").addEventListener("click", () => showPhoto(currentIdx - 1));
     document.getElementById("galLbNext").addEventListener("click", () => showPhoto(currentIdx + 1));
 
     lb.addEventListener("click", e => {
-      if (e.target === lb) lb.classList.remove("open");
+      if (e.target === lb) closeLightbox();
     });
 
     document.addEventListener("keydown", e => {
       if (!lb.classList.contains("open")) return;
-      if (e.key === "Escape") lb.classList.remove("open");
+      if (e.key === "Escape") closeLightbox();
       if (e.key === "ArrowLeft") showPhoto(currentIdx - 1);
       if (e.key === "ArrowRight") showPhoto(currentIdx + 1);
     });

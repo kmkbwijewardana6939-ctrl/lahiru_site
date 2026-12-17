@@ -4,10 +4,47 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact Us — LAHIRU TOURS AND TRAVELS</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
-  <link rel="apple-touch-icon" href="favicon.png">
+  <meta name="description" content="Contact LAHIRU TOURS AND TRAVELS on WhatsApp, phone, or email to plan your custom Sri Lanka tour, vehicle rental, or airport transfer." />
+  <meta name="keywords" content="Contact Lahiru Tours and Travels, Sri Lanka tour inquiry, WhatsApp Sri Lanka driver, Mawanella tours" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://lahirutours.com/contact.html" />
+
+  <!-- Open Graph / WhatsApp & Facebook Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LAHIRU TOURS AND TRAVELS" />
+  <meta property="og:url" content="https://lahirutours.com/contact.html" />
+  <meta property="og:title" content="Contact Us — LAHIRU TOURS AND TRAVELS" />
+  <meta property="og:description" content="Tell us about your Sri Lanka trip and get a quick response on WhatsApp or email." />
+  <meta property="og:image" content="https://lahirutours.com/logo.jpg" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Contact Us — LAHIRU TOURS AND TRAVELS" />
+  <meta name="twitter:description" content="Tell us about your Sri Lanka trip and get a quick response on WhatsApp or email." />
+  <meta name="twitter:image" content="https://lahirutours.com/logo.jpg" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
   <link rel="stylesheet" href="style.css" />
   <style>
+    .topbar .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .header-logo-img {
+      height: 36px;
+      width: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .brand-text-group {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
     .contact-page-wrap {
       background: #f6f2e8;
       padding: 36px 0 64px;
@@ -193,6 +230,12 @@
       align-items: center;
       gap: 8px;
     }
+    .qm-feedback {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      min-height: 18px;
+    }
     .map-loc-card {
       background: #ffffff;
       border: 1px solid var(--border);
@@ -252,12 +295,15 @@
 <body>
   <header class="topbar">
     <div class="container nav-row">
-      <a href="index.html" class="brand">
-        <span class="brand-name">LAHIRU TOURS AND TRAVELS</span>
-        <span class="brand-tag">Your journey · Our priority</span>
+      <a href="index.html" class="brand" aria-label="LAHIRU TOURS AND TRAVELS Home">
+        <span id="headerLogoSlot"></span>
+        <span class="brand-text-group">
+          <span class="brand-name">LAHIRU TOURS AND TRAVELS</span>
+          <span class="brand-tag">Your journey · Our priority</span>
+        </span>
       </a>
 
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Primary Navigation">
         <a href="index.html">Home</a>
         <a href="plan-your-trip.html">Plan Your Tour</a>
         <a href="experiences.html">Experience</a>
@@ -297,7 +343,7 @@
     </div>
   </section>
 
-  <main class="contact-page-wrap">
+  <main id="mainContent" class="contact-page-wrap">
     <div class="container">
       <div class="contact-main-grid">
         <!-- LEFT: TRIP PLANNER FORM -->
@@ -434,6 +480,7 @@
               <textarea id="qmMsg" placeholder="Where would you like to go, dates, number of travellers..."></textarea>
             </div>
             <button type="button" id="qmSendBtn" class="btn btn-primary full-btn">✈ Send message</button>
+            <div id="qmFeedback" class="qm-feedback" role="status" aria-live="polite"></div>
           </div>
 
           <div class="map-loc-card">
@@ -507,6 +554,11 @@
   <script src="calculator.js"></script>
   <script src="assistant.js"></script>
   <script>
+    const headerLogoSlot = document.getElementById("headerLogoSlot");
+    if (headerLogoSlot && typeof SITE_DATA !== "undefined" && SITE_DATA.assets && SITE_DATA.assets.logoImage) {
+      headerLogoSlot.innerHTML = `<img src="${SITE_DATA.assets.logoImage}" onerror="this.remove()" alt="${SITE_DATA.brand.name}" class="header-logo-img" />`;
+    }
+
     const BRAND = (typeof SITE_DATA !== "undefined" && SITE_DATA.brand)
       ? SITE_DATA.brand
       : { name: "LAHIRU TOURS AND TRAVELS", phoneDisplay: "071 559 0699", email: "lahirutoursandtravel@gmail.com", facebookUrl: "https://facebook.com", tiktokUrl: "https://tiktok.com" };
@@ -518,6 +570,7 @@
 
     document.getElementById("waHeaderBtn").href = waLink(`Hello ${BRAND.name}, I would like to plan a tour.`);
     document.getElementById("waHeaderBtn").textContent = `WhatsApp · ${BRAND.phoneDisplay}`;
+    document.getElementById("sidePhoneText").textContent = BRAND.phoneDisplay || "071 559 0699";
     document.getElementById("sideWaCard").href = waLink(`Hello ${BRAND.name}`);
     document.getElementById("sideFbCard").href = BRAND.facebookUrl || "https://facebook.com";
     document.getElementById("sideTtCard").href = BRAND.tiktokUrl || "https://tiktok.com";
@@ -583,8 +636,9 @@
     function syncTripPlannerLinks() {
       const summary = buildPlannerSummaryText();
       document.getElementById("tpSendWaBtn").href = waLink(summary);
+      const safeBody = encodeURIComponent(summary.slice(0, 1400));
       document.getElementById("tpSendEmailBtn").href =
-        `mailto:${encodeURIComponent(BRAND.email)}?subject=${encodeURIComponent("Trip Planner Request — " + BRAND.name)}&body=${encodeURIComponent(summary)}`;
+        `mailto:${encodeURIComponent(BRAND.email)}?subject=${encodeURIComponent("Trip Planner Request — " + BRAND.name)}&body=${safeBody}`;
     }
 
     ["tpName", "tpCountry", "tpEmail", "tpWhatsapp", "tpArrivalDate", "tpDays", "tpTravellers", "tpVehicle", "tpItinerary", "tpNotes"].forEach(id => {
@@ -593,14 +647,22 @@
       el.addEventListener("change", syncTripPlannerLinks);
     });
 
+    const qmFeedback = document.getElementById("qmFeedback");
     document.getElementById("qmSendBtn").addEventListener("click", () => {
-      const qName = document.getElementById("qmName").value.trim() || "Guest";
+      const qName = document.getElementById("qmName").value.trim();
       const qEmail = document.getElementById("qmEmail").value.trim() || "Not specified";
       const qPhone = document.getElementById("qmPhone").value.trim() || "Not specified";
-      const qMsg = document.getElementById("qmMsg").value.trim() || "Inquiry";
+      const qMsg = document.getElementById("qmMsg").value.trim();
+
+      if (!qName && !qMsg) {
+        qmFeedback.textContent = "Please enter your name or message before sending.";
+        return;
+      }
+
       const msgText =
         `Hello ${BRAND.name}, Quick Message:\n` +
-        `Name: ${qName}\nEmail: ${qEmail}\nPhone/WhatsApp: ${qPhone}\nMessage: ${qMsg}`;
+        `Name: ${qName || "Guest"}\nEmail: ${qEmail}\nPhone/WhatsApp: ${qPhone}\nMessage: ${qMsg || "Inquiry"}`;
+      qmFeedback.textContent = "Opening WhatsApp with your message...";
       window.open(waLink(msgText), "_blank", "noopener");
     });
 

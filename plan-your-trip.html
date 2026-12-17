@@ -4,10 +4,48 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Plan Your Tour — LAHIRU TOURS AND TRAVELS</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
-  <link rel="apple-touch-icon" href="favicon.png">
+  <meta name="description" content="Plan your custom day-by-day Sri Lanka tour with LAHIRU TOURS AND TRAVELS. Choose stays, sights on the way, and vehicles with transparent LKR/km and USD/day rates." />
+  <meta name="keywords" content="Plan Sri Lanka tour, custom Sri Lanka itinerary, private driver Sri Lanka, Lahiru Tours and Travels, Sri Lanka tour calculator" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://lahirutours.com/plan-your-trip.html" />
+
+  <!-- Open Graph / WhatsApp & Facebook Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LAHIRU TOURS AND TRAVELS" />
+  <meta property="og:url" content="https://lahirutours.com/plan-your-trip.html" />
+  <meta property="og:title" content="Plan Your Tour — LAHIRU TOURS AND TRAVELS" />
+  <meta property="og:description" content="Build your day-by-day Sri Lanka route with live distance, drive times, and vehicle pricing. Your journey · Our priority." />
+  <meta property="og:image" content="https://lahirutours.com/logo.jpg" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Plan Your Tour — LAHIRU TOURS AND TRAVELS" />
+  <meta name="twitter:description" content="Build your day-by-day Sri Lanka route with live distance, drive times, and vehicle pricing." />
+  <meta name="twitter:image" content="https://lahirutours.com/logo.jpg" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
   <link rel="stylesheet" href="style.css" />
   <style>
+    .topbar .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .header-logo-img {
+      height: 36px;
+      width: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .brand-text-group {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
     .plan-perks-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -357,6 +395,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      cursor: pointer;
     }
     .vehicle-pick-card .vehicle-pick-img {
       width: 100%;
@@ -417,11 +456,14 @@
 <body>
   <header class="topbar">
     <div class="container nav-row">
-      <a href="index.html" class="brand">
-        <span class="brand-name">LAHIRU TOURS AND TRAVELS</span>
-        <span class="brand-tag">Your journey · Our priority</span>
+      <a href="index.html" class="brand" aria-label="LAHIRU TOURS AND TRAVELS Home">
+        <span id="headerLogoSlot"></span>
+        <span class="brand-text-group">
+          <span class="brand-name">LAHIRU TOURS AND TRAVELS</span>
+          <span class="brand-tag">Your journey · Our priority</span>
+        </span>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Primary Navigation">
         <a href="index.html">Home</a>
         <a href="plan-your-trip.html" class="active-link">Plan Your Tour</a>
         <a href="experiences.html">Experience</a>
@@ -443,265 +485,267 @@
     </div>
   </header>
 
-  <section class="page-hero-banner">
-    <img src="photo/Location/kitulgala.jpg" onerror="this.src='photo/Location/galle.jpg'" alt="Your Sri Lanka trip day by day" class="page-hero-bg" />
-    <div class="page-hero-scrim"></div>
-    <div class="container page-hero-inner">
-      <p class="eyebrow">Plan Your Tour</p>
-      <h1>Your Sri Lanka Trip, Day by Day</h1>
-      <p class="hero-sub">
-        Tell us where you want to stay and for how many nights. You see your daily route, drive times and the total price straight away. Then send the plan to us and we confirm it.
-      </p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="plan-perks-grid">
-        <div class="plan-perk-card">
-          <strong>Your own plan</strong>
-          <span>Any places, any order, any number of nights</span>
-        </div>
-        <div class="plan-perk-card">
-          <strong>50% to driver before start</strong>
-          <span>Hand 50% of the trip price to the driver before starting</span>
-        </div>
-        <div class="plan-perk-card">
-          <strong>No hidden charges</strong>
-          <span>Under 3d per km (LKR) · 3+d per day (USD)</span>
-        </div>
-        <div class="plan-perk-card">
-          <strong>With driver accommodation $7</strong>
-          <span>$7 per night based on your selected stay nights</span>
-        </div>
+  <main id="mainContent">
+    <section class="page-hero-banner">
+      <img src="photo/Location/kitulgala.jpg" onerror="this.src='photo/Location/galle.jpg'" alt="Your Sri Lanka trip day by day" class="page-hero-bg" />
+      <div class="page-hero-scrim"></div>
+      <div class="container page-hero-inner">
+        <p class="eyebrow">Plan Your Tour</p>
+        <h1>Your Sri Lanka Trip, Day by Day</h1>
+        <p class="hero-sub">
+          Tell us where you want to stay and for how many nights. You see your daily route, drive times and the total price straight away. Then send the plan to us and we confirm it.
+        </p>
       </div>
+    </section>
 
-      <div class="planner-page-layout">
-        <div class="planner-steps-col">
-          <!-- STEP 1 -->
-          <div class="step-card">
-            <div class="step-head">
-              <div class="step-title-wrap">
-                <span class="step-num-badge">1</span>
-                <h3>ARRIVAL &amp; TRAVELLERS</h3>
-              </div>
-              <span class="step-note">Pick-up from &amp; group size</span>
-            </div>
-
-            <div class="grid-3">
-              <div class="field loc-autocomplete-wrap">
-                <span>Pick-up from</span>
-                <div class="loc-input-box">
-                  <input id="startLoc" type="text" autocomplete="off" value="BIA Arrival Terminal, Katunayake, Sri Lanka" placeholder="Search any place in Sri Lanka..." />
-                  <button type="button" id="clearStartLocBtn" class="loc-clear-btn" title="Clear" aria-label="Clear pick-up">×</button>
-                </div>
-                <div id="startLocMenu" class="loc-suggest-menu"></div>
-              </div>
-
-              <label class="field">
-                <span>First day</span>
-                <input id="startDate" type="date" />
-              </label>
-
-              <div class="field">
-                <span>Travellers</span>
-                <div class="stepper-box">
-                  <button type="button" id="paxMinus" class="stepper-btn">−</button>
-                  <span id="paxVal" class="stepper-val">2</span>
-                  <button type="button" id="paxPlus" class="stepper-btn">+</button>
-                </div>
-              </div>
-            </div>
-            <small id="pickupStatus" class="muted small"></small>
+    <section class="section" aria-label="Tour Planner">
+      <div class="container">
+        <div class="plan-perks-grid">
+          <div class="plan-perk-card">
+            <strong>Your own plan</strong>
+            <span>Any places, any order, any number of nights</span>
           </div>
-
-          <!-- STEP 2 -->
-          <div class="step-card">
-            <div class="step-head">
-              <div class="step-title-wrap">
-                <span class="step-num-badge">2</span>
-                <h3>WHERE DO YOU WANT TO STAY?</h3>
-              </div>
-              <span class="step-note">Choose a place, then set the nights</span>
-            </div>
-
-            <div class="grid-2">
-              <label class="field">
-                <span>Select a place to stay</span>
-                <select id="stopSelect"></select>
-              </label>
-
-              <div class="field" style="justify-content:flex-end;">
-                <span class="small muted">Select a place to see nearby Sights on the Way</span>
-              </div>
-            </div>
-
-            <div id="quickStopChips" class="quick-chips-row"></div>
-            <div id="stayItemsList" class="stay-items-list"></div>
-
-            <div class="grid-2" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
-              <div class="field loc-autocomplete-wrap">
-                <span>Drop-off at the end of the trip</span>
-                <div class="loc-input-box">
-                  <input id="endLoc" type="text" autocomplete="off" value="BIA Arrival Terminal, Katunayake, Sri Lanka" placeholder="Search any place in Sri Lanka..." />
-                  <button type="button" id="clearEndLocBtn" class="loc-clear-btn" title="Clear" aria-label="Clear drop-off">×</button>
-                </div>
-                <div id="endLocMenu" class="loc-suggest-menu"></div>
-              </div>
-
-              <div class="field" style="justify-content:flex-end;">
-                <label class="checkbox-field">
-                  <input id="noDropOffCheck" type="checkbox" />
-                  <span>No drop-off needed</span>
-                </label>
-              </div>
-            </div>
+          <div class="plan-perk-card">
+            <strong>50% to driver before start</strong>
+            <span>Hand 50% of the trip price to the driver before starting</span>
           </div>
-
-          <!-- STEP 3 -->
-          <div class="step-card">
-            <div class="step-head">
-              <div class="step-title-wrap">
-                <span class="step-num-badge">3</span>
-                <h3>YOUR DAY-BY-DAY PLAN</h3>
-              </div>
-              <span id="dayPlanSummaryBadge" class="step-note">0 days · 0 nights · ≈ 0 km</span>
-            </div>
-
-            <div class="grid-2">
-              <div class="km-row">
-                <label class="field grow">
-                  <span>Total Route Distance (km)</span>
-                  <input id="kmInput" type="number" min="0" value="0" />
-                </label>
-                <button type="button" id="recalcRouteBtn" class="btn btn-light">Auto KM</button>
-              </div>
-
-              <div class="field" style="justify-content:flex-end;">
-                <label class="checkbox-field">
-                  <input id="withDriverAccommodationOption" type="checkbox" />
-                  <span><strong>With driver accommodation $7</strong></span>
-                </label>
-              </div>
-            </div>
-
-            <div id="dayByDayPlanList" class="day-plan-list">
-              <p class="muted small">Add a place in step 2 to see day-by-day distances and drive times.</p>
-            </div>
-
-            <p class="muted small" style="margin-top:10px;">
-              Road distances and drive times are approximate. Your driver will suggest the best stops on the way.
-            </p>
+          <div class="plan-perk-card">
+            <strong>No hidden charges</strong>
+            <span>Under 3d per km (LKR) · 3+d per day (USD)</span>
           </div>
-
-          <!-- STEP 4 -->
-          <div class="step-card">
-            <div class="step-head">
-              <div class="step-title-wrap">
-                <span class="step-num-badge">4</span>
-                <h3>YOUR VEHICLE</h3>
-              </div>
-              <span id="bestFitBadge" class="step-note">Click any vehicle to select</span>
-            </div>
-
-            <div id="vehicleCardsGrid" class="vehicle-cards-grid"></div>
+          <div class="plan-perk-card">
+            <strong>With driver accommodation $7</strong>
+            <span>$7 per night based on your selected stay nights</span>
           </div>
         </div>
 
-        <!-- SUMMARY SIDEBAR -->
-        <aside class="planner-sidebar-sticky">
-          <div class="planner-summary-dark">
-            <div class="summary-top-bar">
-              <strong id="sumVehicleName">Select vehicle</strong>
-              <span id="sumPaxDays">2 pax · 0 days</span>
+        <div class="planner-page-layout">
+          <div class="planner-steps-col">
+            <!-- STEP 1 -->
+            <div class="step-card">
+              <div class="step-head">
+                <div class="step-title-wrap">
+                  <span class="step-num-badge">1</span>
+                  <h3>ARRIVAL &amp; TRAVELLERS</h3>
+                </div>
+                <span class="step-note">Pick-up from &amp; group size</span>
+              </div>
+
+              <div class="grid-3">
+                <div class="field loc-autocomplete-wrap">
+                  <label for="startLoc">Pick-up from</label>
+                  <div class="loc-input-box">
+                    <input id="startLoc" type="text" autocomplete="off" value="BIA Arrival Terminal, Katunayake, Sri Lanka" placeholder="Search any place in Sri Lanka..." />
+                    <button type="button" id="clearStartLocBtn" class="loc-clear-btn" title="Clear" aria-label="Clear pick-up">×</button>
+                  </div>
+                  <div id="startLocMenu" class="loc-suggest-menu"></div>
+                </div>
+
+                <label class="field">
+                  <span>First day</span>
+                  <input id="startDate" type="date" />
+                </label>
+
+                <div class="field">
+                  <span>Travellers</span>
+                  <div class="stepper-box">
+                    <button type="button" id="paxMinus" class="stepper-btn" aria-label="Decrease travellers">−</button>
+                    <span id="paxVal" class="stepper-val">2</span>
+                    <button type="button" id="paxPlus" class="stepper-btn" aria-label="Increase travellers">+</button>
+                  </div>
+                </div>
+              </div>
+              <small id="pickupStatus" class="muted small" role="status" aria-live="polite"></small>
             </div>
 
-            <div id="sumRoutePreview" class="summary-empty-box">
-              <strong>Your Route</strong>
-              <p class="small muted-light" id="sumStopsText" style="margin-top:4px;">
-                Pick where you want to stay in step 2. Your route, days and rough price show up here.
+            <!-- STEP 2 -->
+            <div class="step-card">
+              <div class="step-head">
+                <div class="step-title-wrap">
+                  <span class="step-num-badge">2</span>
+                  <h3>WHERE DO YOU WANT TO STAY?</h3>
+                </div>
+                <span class="step-note">Choose a place, then set the nights</span>
+              </div>
+
+              <div class="grid-2">
+                <label class="field">
+                  <span>Select a place to stay</span>
+                  <select id="stopSelect"></select>
+                </label>
+
+                <div class="field" style="justify-content:flex-end;">
+                  <span class="small muted">Select a place to see nearby Sights on the Way</span>
+                </div>
+              </div>
+
+              <div id="quickStopChips" class="quick-chips-row"></div>
+              <div id="stayItemsList" class="stay-items-list"></div>
+
+              <div class="grid-2" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+                <div class="field loc-autocomplete-wrap">
+                  <label for="endLoc">Drop-off at the end of the trip</label>
+                  <div class="loc-input-box">
+                    <input id="endLoc" type="text" autocomplete="off" value="BIA Arrival Terminal, Katunayake, Sri Lanka" placeholder="Search any place in Sri Lanka..." />
+                    <button type="button" id="clearEndLocBtn" class="loc-clear-btn" title="Clear" aria-label="Clear drop-off">×</button>
+                  </div>
+                  <div id="endLocMenu" class="loc-suggest-menu"></div>
+                </div>
+
+                <div class="field" style="justify-content:flex-end;">
+                  <label class="checkbox-field">
+                    <input id="noDropOffCheck" type="checkbox" />
+                    <span>No drop-off needed</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="step-card">
+              <div class="step-head">
+                <div class="step-title-wrap">
+                  <span class="step-num-badge">3</span>
+                  <h3>YOUR DAY-BY-DAY PLAN</h3>
+                </div>
+                <span id="dayPlanSummaryBadge" class="step-note">0 days · 0 nights · ≈ 0 km</span>
+              </div>
+
+              <div class="grid-2">
+                <div class="km-row">
+                  <label class="field grow">
+                    <span>Total Route Distance (km)</span>
+                    <input id="kmInput" type="number" min="0" value="0" />
+                  </label>
+                  <button type="button" id="recalcRouteBtn" class="btn btn-light">Auto KM</button>
+                </div>
+
+                <div class="field" style="justify-content:flex-end;">
+                  <label class="checkbox-field">
+                    <input id="withDriverAccommodationOption" type="checkbox" />
+                    <span><strong>With driver accommodation $7</strong></span>
+                  </label>
+                </div>
+              </div>
+
+              <div id="dayByDayPlanList" class="day-plan-list">
+                <p class="muted small">Add a place in step 2 to see day-by-day distances and drive times.</p>
+              </div>
+
+              <p class="muted small" style="margin-top:10px;">
+                Road distances and drive times are approximate. Your driver will suggest the best stops on the way.
               </p>
             </div>
 
-            <div class="summary-price-box">
-              <span class="small muted-light">Rough Trip Price</span>
-              <div id="sumPrice" class="summary-price-big">—</div>
-              <p id="sumBreakdown" class="small muted-light">Under 3 days per km (LKR) · 3+ days per day (USD)</p>
-              <p id="sumDriverAccommodationNote" class="small" style="color:var(--gold); margin-top:4px;"></p>
-
-              <div class="summary-advance-box">
-                <strong>Before Trip Starts: 50% to Driver</strong>
-                <span id="sumHalfToDriver">Hand 50% of the total trip price directly to the driver before starting the trip.</span>
+            <!-- STEP 4 -->
+            <div class="step-card">
+              <div class="step-head">
+                <div class="step-title-wrap">
+                  <span class="step-num-badge">4</span>
+                  <h3>YOUR VEHICLE</h3>
+                </div>
+                <span id="bestFitBadge" class="step-note">Click any vehicle to select</span>
               </div>
+
+              <div id="vehicleCardsGrid" class="vehicle-cards-grid"></div>
+            </div>
+          </div>
+
+          <!-- SUMMARY SIDEBAR -->
+          <aside class="planner-sidebar-sticky">
+            <div class="planner-summary-dark">
+              <div class="summary-top-bar">
+                <strong id="sumVehicleName">Select vehicle</strong>
+                <span id="sumPaxDays">2 pax · 0 days</span>
+              </div>
+
+              <div id="sumRoutePreview" class="summary-empty-box">
+                <strong>Your Route</strong>
+                <p class="small muted-light" id="sumStopsText" style="margin-top:4px;">
+                  Pick where you want to stay in step 2. Your route, days and rough price show up here.
+                </p>
+              </div>
+
+              <div class="summary-price-box">
+                <span class="small muted-light">Rough Trip Price</span>
+                <div id="sumPrice" class="summary-price-big">—</div>
+                <p id="sumBreakdown" class="small muted-light">Under 3 days per km (LKR) · 3+ days per day (USD)</p>
+                <p id="sumDriverAccommodationNote" class="small" style="color:var(--gold); margin-top:4px;"></p>
+
+                <div class="summary-advance-box">
+                  <strong>Before Trip Starts: 50% to Driver</strong>
+                  <span id="sumHalfToDriver">Hand 50% of the total trip price directly to the driver before starting the trip.</span>
+                </div>
+              </div>
+
+              <a id="waPlannerBtn" class="btn btn-wa full-btn" target="_blank" rel="noopener">
+                Send Plan on WhatsApp
+              </a>
+
+              <p class="small muted-light" style="margin-top:10px; text-align:center;">
+                50% must be handed to the driver before starting the trip. Balance 50% later as agreed.
+              </p>
+            </div>
+          </aside>
+        </div>
+
+        <!-- HOW BOOKING WORKS -->
+        <div class="step-card" style="margin-top:28px;">
+          <p class="eyebrow-dark">HOW BOOKING WORKS</p>
+          <h2>NO DEPOSIT, NO SURPRISES</h2>
+          <div class="grid-4" style="margin-top:14px;">
+            <div class="card">
+              <h3>1. Send your plan</h3>
+              <p class="card-desc">Use the planner or message us on WhatsApp. No sign-up.</p>
+            </div>
+            <div class="card">
+              <h3>2. 50% to driver before start</h3>
+              <p class="card-desc">Hand 50% of the trip price to the driver before starting the trip.</p>
+            </div>
+            <div class="card">
+              <h3>3. Meet your driver</h3>
+              <p class="card-desc">Your private driver meets you at the airport or your hotel.</p>
+            </div>
+            <div class="card">
+              <h3>4. Flexible &amp; clear</h3>
+              <p class="card-desc">Under 3d per km (LKR), 3+d per day (USD), and with driver accommodation $7 per night.</p>
+            </div>
+          </div>
+
+          <div class="booking-info-grid">
+            <div class="booking-info-card cream">
+              <h3>PAYMENT</h3>
+              <ul>
+                <li>• 50% of the trip price must be handed to the driver before the trip starts</li>
+                <li>• Under 3 days billed per km in LKR · 3+ days billed per day in USD</li>
+                <li>• With driver accommodation $7 per night based on stay nights</li>
+                <li>• Prices are for the whole vehicle, not per person</li>
+              </ul>
             </div>
 
-            <a id="waPlannerBtn" class="btn btn-wa full-btn" target="_blank" rel="noopener">
-              Send Plan on WhatsApp
-            </a>
+            <div class="booking-info-card cream">
+              <h3>CANCELLATION &amp; CHANGES</h3>
+              <ul>
+                <li>• No fees for adjusting your route or stops</li>
+                <li>• Message us on WhatsApp if your plans change</li>
+                <li>• Direct coordination with Lahiru Tours</li>
+              </ul>
+            </div>
 
-            <p class="small muted-light" style="margin-top:10px; text-align:center;">
-              50% must be handed to the driver before starting the trip. Balance 50% later as agreed.
-            </p>
-          </div>
-        </aside>
-      </div>
-
-      <!-- HOW BOOKING WORKS -->
-      <div class="step-card" style="margin-top:28px;">
-        <p class="eyebrow-dark">HOW BOOKING WORKS</p>
-        <h2>NO DEPOSIT, NO SURPRISES</h2>
-        <div class="grid-4" style="margin-top:14px;">
-          <div class="card">
-            <h3>1. Send your plan</h3>
-            <p class="card-desc">Use the planner or message us on WhatsApp. No sign-up.</p>
-          </div>
-          <div class="card">
-            <h3>2. 50% to driver before start</h3>
-            <p class="card-desc">Hand 50% of the trip price to the driver before starting the trip.</p>
-          </div>
-          <div class="card">
-            <h3>3. Meet your driver</h3>
-            <p class="card-desc">Your private driver meets you at the airport or your hotel.</p>
-          </div>
-          <div class="card">
-            <h3>4. Flexible &amp; clear</h3>
-            <p class="card-desc">Under 3d per km (LKR), 3+d per day (USD), and with dry accommodation $7 per night.</p>
-          </div>
-        </div>
-
-        <div class="booking-info-grid">
-          <div class="booking-info-card cream">
-            <h3>PAYMENT</h3>
-            <ul>
-              <li>• 50% of the trip price must be handed to the driver before the trip starts</li>
-              <li>• Under 3 days billed per km in LKR · 3+ days billed per day in USD</li>
-              <li>• With dry accommodation $7 per night based on stay nights</li>
-              <li>• Prices are for the whole vehicle, not per person</li>
-            </ul>
-          </div>
-
-          <div class="booking-info-card cream">
-            <h3>CANCELLATION &amp; CHANGES</h3>
-            <ul>
-              <li>• No fees for adjusting your route or stops</li>
-              <li>• Message us on WhatsApp if your plans change</li>
-              <li>• Direct coordination with Lahiru Tours</li>
-            </ul>
-          </div>
-
-          <div class="booking-info-card navy">
-            <h3>WHO WE ARE</h3>
-            <ul>
-              <li>• LAHIRU TOURS AND TRAVELS</li>
-              <li>• Your journey · Our priority</li>
-              <li>• Phone &amp; WhatsApp: 071 559 0699</li>
-              <li>• Email: lahirutoursandtravel@gmail.com</li>
-            </ul>
+            <div class="booking-info-card navy">
+              <h3>WHO WE ARE</h3>
+              <ul>
+                <li>• LAHIRU TOURS AND TRAVELS</li>
+                <li>• Your journey · Our priority</li>
+                <li>• Phone &amp; WhatsApp: 071 559 0699</li>
+                <li>• Email: lahirutoursandtravel@gmail.com</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer class="footer">
     <div class="container footer-4col">
@@ -745,6 +789,11 @@
   <script src="calculator.js"></script>
   <script src="assistant.js"></script>
   <script>
+    const headerLogoSlot = document.getElementById("headerLogoSlot");
+    if (headerLogoSlot && typeof SITE_DATA !== "undefined" && SITE_DATA.assets && SITE_DATA.assets.logoImage) {
+      headerLogoSlot.innerHTML = `<img src="${SITE_DATA.assets.logoImage}" onerror="this.remove()" alt="${SITE_DATA.brand.name}" class="header-logo-img" />`;
+    }
+
     const CUSTOM_VEHICLE_RATES = {
       alto: { kmRateLKR: 100, dayRateUSD: 55 },
       wagonr: { kmRateLKR: 110, dayRateUSD: 60 },
@@ -1435,7 +1484,7 @@
                 <span class="stay-nights-label">${s.nights} ${s.nights === 1 ? "night" : "nights"}</span>
                 <button type="button" class="stay-nights-btn" data-act="inc" data-idx="${idx}" aria-label="Increase nights">+</button>
               </div>
-              <button type="button" class="stay-remove-btn" data-act="rem" data-idx="${idx}" title="Remove place">🗑</button>
+              <button type="button" class="stay-remove-btn" data-act="rem" data-idx="${idx}" title="Remove place" aria-label="Remove place">🗑</button>
             </div>
 
             <div class="sights-way-box">
@@ -1623,7 +1672,7 @@
         const finalUSD = Math.max(0, baseUSD - accomDeductionUSD);
         return {
           totalUSD: finalUSD,
-          label: `${safeKm} km × ${v.kmRateLKR} LKR/km (${baseLKR.toLocaleString()} LKR)` + (withDriverAccommodation ? ` − $${accomDeductionUSD} (dry accommodation ${safeNights}n × $7)` : ""),
+          label: `${safeKm} km × ${v.kmRateLKR} LKR/km (${baseLKR.toLocaleString()} LKR)` + (withDriverAccommodation ? ` − $${accomDeductionUSD} (driver accommodation ${safeNights}n × $7)` : ""),
           discountUSD: accomDeductionUSD,
           nightsCount: safeNights
         };
@@ -1633,7 +1682,7 @@
       const finalUSD = Math.max(0, baseUSD - accomDeductionUSD);
       return {
         totalUSD: finalUSD,
-        label: `${safeDays} days × $${v.dayRateUSD}/day` + (withDriverAccommodation ? ` − $${accomDeductionUSD} (dry accommodation ${safeNights}n × $7)` : ""),
+        label: `${safeDays} days × $${v.dayRateUSD}/day` + (withDriverAccommodation ? ` − $${accomDeductionUSD} (driver accommodation ${safeNights}n × $7)` : ""),
         discountUSD: accomDeductionUSD,
         nightsCount: safeNights
       };
@@ -1655,7 +1704,7 @@
         return `
           <div class="vehicle-pick-card ${isSel ? "selected" : ""}" data-vid="${v.id}">
             <div>
-              <img src="${v.image}" onerror="this.src=FALLBACK_IMG" alt="${v.category}" class="vehicle-pick-img" />
+              <img src="${v.image}" onerror="this.src=FALLBACK_IMG" alt="${v.category} - ${v.models.join(", ")}" class="vehicle-pick-img" />
               <strong>${v.category}</strong>
               <div class="vehicle-pick-pax">Up to ${v.maxPassengers} pax · ${v.kmRateLKR} LKR/km | $${v.dayRateUSD}/day</div>
             </div>
@@ -1707,7 +1756,7 @@
         (staysWithLinks ? `Stay Stops:\n${staysWithLinks}\n` : "") +
         `Drop-off: ${endTxt}` + (endLink ? `\nDrop-off Link: ${endLink}` : "") + `\n` +
         `Distance: ${kmVal} km\n` +
-        `With Dry Accommodation $7: ${withDriverAccommodation ? `Yes (${safeNightsForMsg}n × $7 = $${7 * safeNightsForMsg})` : "No"}\n` +
+        `With Driver Accommodation $7: ${withDriverAccommodation ? `Yes (${safeNightsForMsg}n × $7 = $${7 * safeNightsForMsg})` : "No"}\n` +
         `Payment Rule: 50% to driver before trip starts\n` +
         `Vehicle: ${chosenVehicle ? chosenVehicle.category : "Not selected yet"}`;
 
@@ -1728,7 +1777,7 @@
       sumPrice.textContent = formattedTotal;
       sumBreakdown.textContent = est.label;
       sumDriverAccommodationNote.textContent = withDriverAccommodation
-        ? `With dry accommodation $7 applied: -$${est.discountUSD} (${est.nightsCount} ${est.nightsCount === 1 ? "night" : "nights"} × $7)`
+        ? `With driver accommodation $7 applied: -$${est.discountUSD} (${est.nightsCount} ${est.nightsCount === 1 ? "night" : "nights"} × $7)`
         : "";
       sumHalfToDriver.textContent = `Give ${formattedHalf} (50%) to the driver before starting the trip · Remaining 50%: ${formattedHalf}`;
 

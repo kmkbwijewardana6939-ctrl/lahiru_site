@@ -11,13 +11,71 @@
 
   <!-- Open Graph / WhatsApp & Facebook Link Preview -->
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LAHIRU TOURS AND TRAVELS" />
   <meta property="og:url" content="https://lahirutours.com/" />
   <meta property="og:title" content="LAHIRU TOURS AND TRAVELS — Private Sri Lanka Tours &amp; Transfers" />
   <meta property="og:description" content="Your journey · Our priority. Under 3 days per km (100–150 LKR/km) and 3+ days per day ($55–$100/day) across Sri Lanka with a private driver." />
   <meta property="og:image" content="https://lahirutours.com/logo.jpg" />
-   
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
-  <link rel="apple-touch-icon" href="favicon.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LAHIRU TOURS AND TRAVELS — Private Sri Lanka Tours &amp; Transfers" />
+  <meta name="twitter:description" content="Private Sri Lanka tours and point-to-point transfers. Under 3 days per km (LKR) and 3+ days per day (USD)." />
+  <meta name="twitter:image" content="https://lahirutours.com/logo.jpg" />
+
+  <!-- Structured Data (JSON-LD) for Search Engines -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "TravelAgency",
+          "@id": "https://lahirutours.com/#travelagency",
+          "name": "LAHIRU TOURS AND TRAVELS",
+          "slogan": "Your journey · Our priority",
+          "url": "https://lahirutours.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://lahirutours.com/logo.jpg"
+          },
+          "image": "https://lahirutours.com/logo.jpg",
+          "telephone": "+94715590699",
+          "email": "lahirutoursandtravel@gmail.com",
+          "priceRange": "$$",
+          "currenciesAccepted": "USD, LKR, EUR, GBP, AUD, INR",
+          "areaServed": {
+            "@type": "Country",
+            "name": "Sri Lanka"
+          },
+          "sameAs": [
+            "https://wa.me/94715590699",
+            "https://www.facebook.com/share/14Z1v6X2V2V/",
+            "https://www.tiktok.com/@lahiru.tours8"
+          ],
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+94715590699",
+            "contactType": "customer service",
+            "availableLanguage": ["English", "Sinhala"]
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://lahirutours.com/#website",
+          "url": "https://lahirutours.com/",
+          "name": "LAHIRU TOURS AND TRAVELS",
+          "description": "Private Sri Lanka tours, one-way drop calculator, vehicles, and destinations.",
+          "publisher": {
+            "@id": "https://lahirutours.com/#travelagency"
+          },
+          "inLanguage": "en"
+        }
+      ]
+    }
+  </script>
+
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
   <link rel="stylesheet" href="style.css" />
   <style>
     /* Home Page Header: Clean Transparent at Top, ~75% White Glass on Scroll */
@@ -891,7 +949,7 @@
 
   <header id="mainTopbar" class="topbar transparent-top">
     <div class="container nav-row">
-      <a href="index.html" class="brand">
+      <a href="index.html" class="brand" aria-label="LAHIRU TOURS AND TRAVELS Home">
         <span id="headerLogoSlot"></span>
         <span class="brand-text-group">
           <span class="brand-name">LAHIRU TOURS AND TRAVELS</span>
@@ -899,7 +957,7 @@
         </span>
       </a>
 
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Primary Navigation">
         <a href="index.html" class="active-link">Home</a>
         <a href="plan-your-trip.html">Plan Your Tour</a>
         <a href="experiences.html">Experience</a>
@@ -922,298 +980,300 @@
     </div>
   </header>
 
-  <section id="heroSection" class="hero-slideshow">
-    <div id="heroSlides"></div>
-    <div class="hero-scrim"></div>
-    <div id="heroTradLayer" class="hero-trad-layer" aria-hidden="true"></div>
-    <div class="container hero-inner">
-      <p class="hero-script">Your journey · Our priority</p>
-      <h1>
-        LAHIRU TOURS
-        <span class="title-gold">&amp; TRAVELS</span>
-      </h1>
-      <p class="hero-sub">
-        Under 3 days per km (100–150 LKR/km) and 3+ days per day ($55–$100/day) across Sri Lanka.
-      </p>
-      <div class="hero-cta">
-        <a href="plan-your-trip.html" class="btn btn-amber">Plan Your Tour →</a>
-        <a href="#oneWayDropSection" class="btn btn-secondary">One-Way Drop Calculator</a>
-        <a href="destinations.html" class="btn btn-secondary">Explore Destinations</a>
-      </div>
-      <div class="hero-checks">
-        <span>✓ Under 3 days: Per KM (LKR)</span>
-        <span>✓ 3+ days: Per Day (USD)</span>
-        <span>✓ Private driver included</span>
-      </div>
-      <div id="heroDots" class="hero-dots"></div>
-    </div>
-  </section>
-
-  <section class="feature-strip">
-    <div class="container feature-strip-grid">
-      <div class="feature-pill-card">
-        <span class="feature-icon-box">7</span>
-        <div>
-          <strong style="font-size:0.9rem; display:block;">7 Vehicle Tiers</strong>
-          <span class="muted small">Alto to KDH High Roof</span>
+  <main id="mainContent">
+    <section id="heroSection" class="hero-slideshow" aria-label="Featured Sri Lanka Destinations">
+      <div id="heroSlides"></div>
+      <div class="hero-scrim"></div>
+      <div id="heroTradLayer" class="hero-trad-layer" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <p class="hero-script">Your journey · Our priority</p>
+        <h1>
+          LAHIRU TOURS
+          <span class="title-gold">&amp; TRAVELS</span>
+        </h1>
+        <p class="hero-sub">
+          Under 3 days per km (100–150 LKR/km) and 3+ days per day ($55–$100/day) across Sri Lanka.
+        </p>
+        <div class="hero-cta">
+          <a href="plan-your-trip.html" class="btn btn-amber">Plan Your Tour →</a>
+          <a href="#oneWayDropSection" class="btn btn-secondary">One-Way Drop Calculator</a>
+          <a href="destinations.html" class="btn btn-secondary">Explore Destinations</a>
         </div>
-      </div>
-      <div class="feature-pill-card">
-        <span class="feature-icon-box">&lt;3d</span>
-        <div>
-          <strong style="font-size:0.9rem; display:block;">Under 3 Days (LKR/km)</strong>
-          <span class="muted small">100 LKR to 150 LKR per km</span>
+        <div class="hero-checks">
+          <span>✓ Under 3 days: Per KM (LKR)</span>
+          <span>✓ 3+ days: Per Day (USD)</span>
+          <span>✓ Private driver included</span>
         </div>
+        <div id="heroDots" class="hero-dots"></div>
       </div>
-      <div class="feature-pill-card">
-        <span class="feature-icon-box">3+d</span>
-        <div>
-          <strong style="font-size:0.9rem; display:block;">3+ Days (USD/day)</strong>
-          <span class="muted small">$55 to $100 per day</span>
-        </div>
-      </div>
-      <div class="feature-pill-card">
-        <span class="feature-icon-box">24/7</span>
-        <div>
-          <strong style="font-size:0.9rem; display:block;">Islandwide Support</strong>
-          <span class="muted small">Custom routes &amp; transfers</span>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 1. One-Way Drop Calculator (ABOVE Our Vehicles) -->
-  <section id="oneWayDropSection" class="section alt-bg travel-reveal">
-    <div class="container">
-      <div class="travel-accent-badge"><span class="travel-pulse-dot"></span> Point-to-Point Route Planner</div>
-      <h2>One-Way Drop Calculator</h2>
-      <div class="route-dash-line"></div>
-      <p class="section-sub">
-        Search any hotel, garden, town, junction, or address in Sri Lanka—or use your current location—to auto-calculate distance &amp; one-way transfer estimate.
-      </p>
-
-      <div class="card calc-grid">
-        <div>
-          <div class="grid-2">
-            <div class="field loc-autocomplete-wrap">
-              <span>Pick-up</span>
-              <div class="loc-input-box">
-                <input id="dropStartLoc" type="text" autocomplete="off" placeholder="Search any place in Sri Lanka..." />
-                <button type="button" id="clearDropStartBtn" class="loc-clear-btn" title="Clear" aria-label="Clear pick-up">×</button>
-              </div>
-              <div id="dropStartMenu" class="loc-suggest-menu"></div>
-            </div>
-
-            <div class="field loc-autocomplete-wrap">
-              <span>Drop-off</span>
-              <div class="loc-input-box">
-                <input id="dropEndLoc" type="text" autocomplete="off" placeholder="Search any place in Sri Lanka..." />
-                <button type="button" id="clearDropEndBtn" class="loc-clear-btn" title="Clear" aria-label="Clear drop-off">×</button>
-              </div>
-              <div id="dropEndMenu" class="loc-suggest-menu"></div>
-            </div>
+    <section class="feature-strip" aria-label="Service Highlights">
+      <div class="container feature-strip-grid">
+        <div class="feature-pill-card">
+          <span class="feature-icon-box">7</span>
+          <div>
+            <strong style="font-size:0.9rem; display:block;">7 Vehicle Tiers</strong>
+            <span class="muted small">Alto to KDH High Roof</span>
           </div>
-
-          <small id="liveLocStatus" class="muted small" style="display:block; margin-bottom:10px;"></small>
-
-          <div class="grid-2">
-            <label class="field">
-              <span>Date</span>
-              <input id="dropDate" type="date" />
-            </label>
-
-            <label class="field">
-              <span>Vehicle</span>
-              <select id="dropVehicle"></select>
-            </label>
+        </div>
+        <div class="feature-pill-card">
+          <span class="feature-icon-box">&lt;3d</span>
+          <div>
+            <strong style="font-size:0.9rem; display:block;">Under 3 Days (LKR/km)</strong>
+            <span class="muted small">100 LKR to 150 LKR per km</span>
           </div>
-
-          <div class="km-row">
-            <label class="field grow">
-              <span>Distance (km)</span>
-              <input id="dropKm" type="number" min="0" placeholder="Auto-calculated km" />
-            </label>
-            <button type="button" id="recalcDropKmBtn" class="btn btn-light">Auto KM</button>
+        </div>
+        <div class="feature-pill-card">
+          <span class="feature-icon-box">3+d</span>
+          <div>
+            <strong style="font-size:0.9rem; display:block;">3+ Days (USD/day)</strong>
+            <span class="muted small">$55 to $100 per day</span>
           </div>
+        </div>
+        <div class="feature-pill-card">
+          <span class="feature-icon-box">24/7</span>
+          <div>
+            <strong style="font-size:0.9rem; display:block;">Islandwide Support</strong>
+            <span class="muted small">Custom routes &amp; transfers</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="ow-extra-box">
-            <div class="ow-phone-row">
-              <div class="ow-phone-picker-wrap" id="dropCountryPickerWrap">
-                <button type="button" id="dropCountryBtn" class="ow-flag-prefix" aria-expanded="false" aria-controls="dropCountryDropdown" title="Choose country code">
-                  <span id="dropSelectedFlag">🇱🇰</span>
-                  <span id="dropSelectedCode">+94</span>
-                  <span class="ow-cc-caret" aria-hidden="true">▾</span>
-                </button>
-                <div id="dropCountryDropdown" class="ow-cc-dropdown" role="dialog" aria-label="Search country code">
-                  <div class="ow-cc-search-box">
-                    <input type="text" id="dropCountrySearch" class="ow-cc-search-input" placeholder="Search country or code (e.g. +94, Japan, +81, UK)..." autocomplete="off" />
-                  </div>
-                  <div id="dropCountryList" class="ow-cc-list"></div>
+    <!-- 1. One-Way Drop Calculator (ABOVE Our Vehicles) -->
+    <section id="oneWayDropSection" class="section alt-bg travel-reveal" aria-labelledby="oneWayDropHeading">
+      <div class="container">
+        <div class="travel-accent-badge"><span class="travel-pulse-dot"></span> Point-to-Point Route Planner</div>
+        <h2 id="oneWayDropHeading">One-Way Drop Calculator</h2>
+        <div class="route-dash-line"></div>
+        <p class="section-sub">
+          Search any hotel, garden, town, junction, or address in Sri Lanka—or use your current location—to auto-calculate distance &amp; one-way transfer estimate.
+        </p>
+
+        <div class="card calc-grid">
+          <div>
+            <div class="grid-2">
+              <div class="field loc-autocomplete-wrap">
+                <label for="dropStartLoc">Pick-up</label>
+                <div class="loc-input-box">
+                  <input id="dropStartLoc" type="text" autocomplete="off" placeholder="Search any place in Sri Lanka..." />
+                  <button type="button" id="clearDropStartBtn" class="loc-clear-btn" title="Clear" aria-label="Clear pick-up">×</button>
                 </div>
+                <div id="dropStartMenu" class="loc-suggest-menu"></div>
               </div>
-              <input id="dropPhone" type="tel" class="ow-text-input" placeholder="Enter phone number" />
+
+              <div class="field loc-autocomplete-wrap">
+                <label for="dropEndLoc">Drop-off</label>
+                <div class="loc-input-box">
+                  <input id="dropEndLoc" type="text" autocomplete="off" placeholder="Search any place in Sri Lanka..." />
+                  <button type="button" id="clearDropEndBtn" class="loc-clear-btn" title="Clear" aria-label="Clear drop-off">×</button>
+                </div>
+                <div id="dropEndMenu" class="loc-suggest-menu"></div>
+              </div>
             </div>
 
-            <label class="ow-toggle-row" for="enableNameBoardToggle">
-              <span>Enable Name Board (LKR 2300)</span>
-              <input id="enableNameBoardToggle" type="checkbox" class="ow-toggle-input" />
-            </label>
+            <small id="liveLocStatus" class="muted small" role="status" aria-live="polite" style="display:block; margin-bottom:10px;"></small>
 
-            <label class="ow-toggle-row" for="selectNameBelowToggle">
-              <span class="ow-toggle-sub">Select the Name as below mentioned</span>
-              <input id="selectNameBelowToggle" type="checkbox" class="ow-toggle-input" />
-            </label>
+            <div class="grid-2">
+              <label class="field">
+                <span>Date</span>
+                <input id="dropDate" type="date" />
+              </label>
 
-            <div id="nameBoardFields" class="ow-board-panel">
-              <input id="nameToDisplayBoard" type="text" class="ow-text-input" placeholder="Name to display on the board..." />
-              <input id="flightNumberInput" type="text" class="ow-text-input highlight-flight" placeholder="Flight Number..." />
+              <label class="field">
+                <span>Vehicle</span>
+                <select id="dropVehicle"></select>
+              </label>
             </div>
 
-            <input id="firstNameInput" type="text" class="ow-text-input" placeholder="First Name" />
-            <input id="lastNameInput" type="text" class="ow-text-input" placeholder="Last Name" />
-            <input id="emailInput" type="email" class="ow-text-input" placeholder="Email" />
+            <div class="km-row">
+              <label class="field grow">
+                <span>Distance (km)</span>
+                <input id="dropKm" type="number" min="0" placeholder="Auto-calculated km" />
+              </label>
+              <button type="button" id="recalcDropKmBtn" class="btn btn-light">Auto KM</button>
+            </div>
+
+            <div class="ow-extra-box">
+              <div class="ow-phone-row">
+                <div class="ow-phone-picker-wrap" id="dropCountryPickerWrap">
+                  <button type="button" id="dropCountryBtn" class="ow-flag-prefix" aria-expanded="false" aria-controls="dropCountryDropdown" title="Choose country code">
+                    <span id="dropSelectedFlag">🇱🇰</span>
+                    <span id="dropSelectedCode">+94</span>
+                    <span class="ow-cc-caret" aria-hidden="true">▾</span>
+                  </button>
+                  <div id="dropCountryDropdown" class="ow-cc-dropdown" role="dialog" aria-label="Search country code">
+                    <div class="ow-cc-search-box">
+                      <input type="text" id="dropCountrySearch" class="ow-cc-search-input" placeholder="Search country or code (e.g. +94, Japan, +81, UK)..." autocomplete="off" />
+                    </div>
+                    <div id="dropCountryList" class="ow-cc-list"></div>
+                  </div>
+                </div>
+                <input id="dropPhone" type="tel" class="ow-text-input" placeholder="Enter phone number" aria-label="Phone number" />
+              </div>
+
+              <label class="ow-toggle-row" for="enableNameBoardToggle">
+                <span>Enable Name Board (LKR 2300)</span>
+                <input id="enableNameBoardToggle" type="checkbox" class="ow-toggle-input" />
+              </label>
+
+              <label class="ow-toggle-row" for="selectNameBelowToggle">
+                <span class="ow-toggle-sub">Select the Name as below mentioned</span>
+                <input id="selectNameBelowToggle" type="checkbox" class="ow-toggle-input" />
+              </label>
+
+              <div id="nameBoardFields" class="ow-board-panel">
+                <input id="nameToDisplayBoard" type="text" class="ow-text-input" placeholder="Name to display on the board..." aria-label="Name to display on the board" />
+                <input id="flightNumberInput" type="text" class="ow-text-input highlight-flight" placeholder="Flight Number..." aria-label="Flight Number" />
+              </div>
+
+              <input id="firstNameInput" type="text" class="ow-text-input" placeholder="First Name" aria-label="First Name" />
+              <input id="lastNameInput" type="text" class="ow-text-input" placeholder="Last Name" aria-label="Last Name" />
+              <input id="emailInput" type="email" class="ow-text-input" placeholder="Email" aria-label="Email" />
+            </div>
           </div>
-        </div>
 
-        <div class="summary-box">
-          <span class="muted small">Estimated One-Way Price</span>
-          <div id="dropTotal" class="total-price">—</div>
-          <p id="dropRateInfo" class="muted small">Select a date, pick-up, drop-off, and vehicle.</p>
-          <a id="dropWaBtn" class="btn btn-wa full-btn" target="_blank" rel="noopener">Book Drop on WhatsApp</a>
-          <a id="dropPlanLink" href="plan-your-trip.html" class="btn btn-amber full-btn">Open in Plan Your Tour</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. Our Vehicles (BELOW One-Way Drop Calculator) -->
-  <section class="section travel-reveal">
-    <div class="container">
-      <div class="travel-accent-badge"><span class="travel-pulse-dot"></span> Road Ready Fleet</div>
-      <h2>7 Vehicle Tiers for Any Group</h2>
-      <div class="route-dash-line"></div>
-      <p class="section-sub">
-        Under 3 days billed per km in LKR · 3+ days billed per day in USD.
-      </p>
-      <div id="vehicleGrid" class="grid-4"></div>
-    </div>
-  </section>
-
-  <!-- 3. Explore Sri Lanka Map -->
-  <section class="section alt-bg travel-reveal">
-    <div class="container">
-      <div class="travel-accent-badge"><span class="travel-pulse-dot"></span> Island Trail Map</div>
-      <h2>Explore Sri Lanka</h2>
-      <div class="route-dash-line"></div>
-      <p class="section-sub">Click any icon pin on the map to preview the destination.</p>
-
-      <div class="home-map-clean">
-        <div class="sl-map-stage-clean">
-          <img id="homeSlMapImg" class="sl-map-transparent" alt="Map of Sri Lanka" />
-          <div id="homeMapPins" class="map-pins-layer"></div>
-        </div>
-
-        <div id="homePinPreview" class="home-pin-preview"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. Top Destinations Marquee Strip -->
-  <section class="section strip-section travel-reveal">
-    <div class="container">
-      <div class="travel-accent-badge"><span class="travel-pulse-dot"></span> Scenic Stops</div>
-      <h2>Top Destinations Across Sri Lanka</h2>
-      <div class="route-dash-line"></div>
-    </div>
-    <div class="marquee-wrap">
-      <div id="destinationStrip" class="marquee-track"></div>
-    </div>
-  </section>
-
-  <!-- 5. Experiences -->
-  <section class="section alt-bg travel-reveal">
-    <div class="container">
-      <div class="travel-accent-badge"><span class="travel-pulse-dot"></span> Journey Highlights</div>
-      <h2>Experiences &amp; Adventures</h2>
-      <div class="route-dash-line"></div>
-      <p class="section-sub">Safaris, surfing, rafting, highland trails, and cultural landmarks.</p>
-      <div id="homeExpGrid" class="grid-3"></div>
-      <div class="hero-cta center-cta">
-        <a href="experiences.html" class="btn btn-primary">View All Experiences</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. Gallery -->
-  <section class="section travel-reveal">
-    <div class="container">
-      <div class="travel-accent-badge"><span class="travel-pulse-dot"></span> Memories Along The Way</div>
-      <h2>Travel Gallery</h2>
-      <div class="route-dash-line"></div>
-      <div style="overflow:hidden; border-radius:16px;">
-        <div id="homeGalleryGrid" class="gallery-grid-clean home-gallery-slider"></div>
-      </div>
-      <div class="hero-cta center-cta">
-        <a href="gallery.html" class="btn btn-outline-dark">Open Full Gallery</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Google Reviews Section (Before Ready To Plan Your Trip) -->
-  <section id="googleReviewsSection" class="section travel-reveal">
-    <div class="container">
-      <div class="travel-accent-badge"><span class="travel-pulse-dot"></span> Traveller Feedback</div>
-      <h2>Google Reviews</h2>
-      <div class="route-dash-line"></div>
-      <p class="section-sub">
-        Travelled with us? We’d love to hear from you.
-      </p>
-
-      <!-- Auto-populated review cards container (can be filled via API/widget) -->
-      <div id="googleReviewsList" class="grid-3"></div>
-
-      <div class="hero-cta center-cta" style="margin-top:24px;">
-        <a
-          href="https://maps.app.goo.gl/cF1f4a4EHqgF7Mux6?g_st=aw"
-          target="_blank"
-          rel="noopener"
-          class="google-review-btn"
-        >
-          <span class="google-review-g" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20">
-              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.87z"/>
-              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.01c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.26v3.1C3.23 21.31 7.29 24 12 24z"/>
-              <path fill="#FBBC05" d="M5.28 14.28c-.24-.72-.38-1.49-.38-2.28s.14-1.56.38-2.28V6.62H1.26A11.97 11.97 0 0 0 0 12c0 1.93.46 3.75 1.26 5.38l4.02-3.1z"/>
-              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.29 0 3.23 2.69 1.26 6.62l4.02 3.1c.95-2.85 3.6-4.97 6.72-4.97z"/>
-            </svg>
-          </span>
-          <span>Review us on Google</span>
-          <span class="google-review-edit" aria-hidden="true">✎</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. Ready To Plan Your Trip CTA -->
-  <section class="section alt-bg travel-reveal">
-    <div class="container">
-      <div class="explore-cta-box">
-        <img src="photo/Location/galle.jpg" alt="Sri Lanka hills" class="explore-cta-bg" />
-        <div class="explore-cta-scrim"></div>
-        <div class="explore-cta-content">
-          <p class="cta-script">Your journey · Our priority</p>
-          <h2>Ready To Plan Your Trip?</h2>
-          <p class="cta-copy">
-            Under 3 days billed per km in LKR · 3+ days billed per day in USD.
-          </p>
-          <div class="hero-cta center-cta">
-            <a href="plan-your-trip.html" class="btn btn-amber">Plan Your Tour →</a>
-            <a href="contact.html" class="btn btn-secondary">Contact Us</a>
+          <div class="summary-box">
+            <span class="muted small">Estimated One-Way Price</span>
+            <div id="dropTotal" class="total-price">—</div>
+            <p id="dropRateInfo" class="muted small">Select a date, pick-up, drop-off, and vehicle.</p>
+            <a id="dropWaBtn" class="btn btn-wa full-btn" target="_blank" rel="noopener">Book Drop on WhatsApp</a>
+            <a id="dropPlanLink" href="plan-your-trip.html" class="btn btn-amber full-btn">Open in Plan Your Tour</a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- 2. Our Vehicles (BELOW One-Way Drop Calculator) -->
+    <section class="section travel-reveal" aria-labelledby="vehiclesHeading">
+      <div class="container">
+        <div class="travel-accent-badge"><span class="travel-pulse-dot"></span> Road Ready Fleet</div>
+        <h2 id="vehiclesHeading">7 Vehicle Tiers for Any Group</h2>
+        <div class="route-dash-line"></div>
+        <p class="section-sub">
+          Under 3 days billed per km in LKR · 3+ days billed per day in USD.
+        </p>
+        <div id="vehicleGrid" class="grid-4"></div>
+      </div>
+    </section>
+
+    <!-- 3. Explore Sri Lanka Map -->
+    <section class="section alt-bg travel-reveal" aria-labelledby="exploreMapHeading">
+      <div class="container">
+        <div class="travel-accent-badge"><span class="travel-pulse-dot"></span> Island Trail Map</div>
+        <h2 id="exploreMapHeading">Explore Sri Lanka</h2>
+        <div class="route-dash-line"></div>
+        <p class="section-sub">Click any icon pin on the map to preview the destination.</p>
+
+        <div class="home-map-clean">
+          <div class="sl-map-stage-clean">
+            <img id="homeSlMapImg" class="sl-map-transparent" alt="Interactive map of Sri Lanka tourist destinations" />
+            <div id="homeMapPins" class="map-pins-layer"></div>
+          </div>
+
+          <div id="homePinPreview" class="home-pin-preview"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Top Destinations Marquee Strip -->
+    <section class="section strip-section travel-reveal" aria-labelledby="topDestHeading">
+      <div class="container">
+        <div class="travel-accent-badge"><span class="travel-pulse-dot"></span> Scenic Stops</div>
+        <h2 id="topDestHeading">Top Destinations Across Sri Lanka</h2>
+        <div class="route-dash-line"></div>
+      </div>
+      <div class="marquee-wrap">
+        <div id="destinationStrip" class="marquee-track"></div>
+      </div>
+    </section>
+
+    <!-- 5. Experiences -->
+    <section class="section alt-bg travel-reveal" aria-labelledby="experiencesHeading">
+      <div class="container">
+        <div class="travel-accent-badge"><span class="travel-pulse-dot"></span> Journey Highlights</div>
+        <h2 id="experiencesHeading">Experiences &amp; Adventures</h2>
+        <div class="route-dash-line"></div>
+        <p class="section-sub">Safaris, surfing, rafting, highland trails, and cultural landmarks.</p>
+        <div id="homeExpGrid" class="grid-3"></div>
+        <div class="hero-cta center-cta">
+          <a href="experiences.html" class="btn btn-primary">View All Experiences</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Gallery -->
+    <section class="section travel-reveal" aria-labelledby="galleryHeading">
+      <div class="container">
+        <div class="travel-accent-badge"><span class="travel-pulse-dot"></span> Memories Along The Way</div>
+        <h2 id="galleryHeading">Travel Gallery</h2>
+        <div class="route-dash-line"></div>
+        <div style="overflow:hidden; border-radius:16px;">
+          <div id="homeGalleryGrid" class="gallery-grid-clean home-gallery-slider"></div>
+        </div>
+        <div class="hero-cta center-cta">
+          <a href="gallery.html" class="btn btn-outline-dark">Open Full Gallery</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Google Reviews Section (Before Ready To Plan Your Trip) -->
+    <section id="googleReviewsSection" class="section travel-reveal" aria-labelledby="googleReviewsHeading">
+      <div class="container">
+        <div class="travel-accent-badge"><span class="travel-pulse-dot"></span> Traveller Feedback</div>
+        <h2 id="googleReviewsHeading">Google Reviews</h2>
+        <div class="route-dash-line"></div>
+        <p class="section-sub">
+          Travelled with us? We’d love to hear from you.
+        </p>
+
+        <!-- Auto-populated review cards container (can be filled via API/widget) -->
+        <div id="googleReviewsList" class="grid-3"></div>
+
+        <div class="hero-cta center-cta" style="margin-top:24px;">
+          <a
+            href="https://maps.app.goo.gl/cF1f4a4EHqgF7Mux6?g_st=aw"
+            target="_blank"
+            rel="noopener"
+            class="google-review-btn"
+          >
+            <span class="google-review-g" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.87z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.01c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.26v3.1C3.23 21.31 7.29 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.28 14.28c-.24-.72-.38-1.49-.38-2.28s.14-1.56.38-2.28V6.62H1.26A11.97 11.97 0 0 0 0 12c0 1.93.46 3.75 1.26 5.38l4.02-3.1z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.29 0 3.23 2.69 1.26 6.62l4.02 3.1c.95-2.85 3.6-4.97 6.72-4.97z"/>
+              </svg>
+            </span>
+            <span>Review us on Google</span>
+            <span class="google-review-edit" aria-hidden="true">✎</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Ready To Plan Your Trip CTA -->
+    <section class="section alt-bg travel-reveal" aria-labelledby="planTripCtaHeading">
+      <div class="container">
+        <div class="explore-cta-box">
+          <img src="photo/Location/galle.jpg" alt="Galle and Sri Lanka scenic tour destination" class="explore-cta-bg" loading="lazy" />
+          <div class="explore-cta-scrim"></div>
+          <div class="explore-cta-content">
+            <p class="cta-script">Your journey · Our priority</p>
+            <h2 id="planTripCtaHeading">Ready To Plan Your Trip?</h2>
+            <p class="cta-copy">
+              Under 3 days billed per km in LKR · 3+ days billed per day in USD.
+            </p>
+            <div class="hero-cta center-cta">
+              <a href="plan-your-trip.html" class="btn btn-amber">Plan Your Tour →</a>
+              <a href="contact.html" class="btn btn-secondary">Contact Us</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <div id="homeExpModal" class="home-exp-modal-backdrop" role="dialog" aria-modal="true" aria-label="Experience Photo Viewer">
     <div class="home-exp-modal-box">
@@ -1419,10 +1479,10 @@
     document.getElementById("fTt").href = SITE_DATA.brand.tiktokUrl;
 
     const HERO_SLIDES = [
-      { src: "photo/Location/kandy.jpg", alt: "Sigiriya rock fortress" },
-      { src: "photo/Location/anuradhapuraya.jpg", alt: "Ella hills and train bridge" },
-      { src: "photo/Location/sigirya.jpeg", alt: "South coast beaches" },
-      { src: "photo/Location/galle.jpg", alt: "Sri Lanka wildlife safari" }
+      { src: "photo/Location/kandy.jpg", alt: "Kandy and Sigiriya cultural heritage in Sri Lanka" },
+      { src: "photo/Location/anuradhapuraya.jpg", alt: "Anuradhapura ancient landmarks and Ella hills in Sri Lanka" },
+      { src: "photo/Location/sigirya.jpeg", alt: "Sigiriya rock fortress and Sri Lanka scenic landscapes" },
+      { src: "photo/Location/galle.jpg", alt: "Galle and south coast destinations in Sri Lanka" }
     ];
 
     const heroSlidesEl = document.getElementById("heroSlides");
@@ -1455,7 +1515,7 @@
       vehicleGrid.innerHTML = VEHICLES_LIST.map(v => `
         <article class="card">
           <div class="photo-frame">
-            <img src="${v.image}" onerror="this.src=FALLBACK_IMG" alt="${v.category}" class="card-img" loading="lazy" />
+            <img src="${v.image}" onerror="this.src=FALLBACK_IMG" alt="${v.category} - ${v.models.join(", ")} private vehicle in Sri Lanka" class="card-img" loading="lazy" />
             <span class="photo-badge">Up to ${v.maxPassengers} pax</span>
           </div>
           <h3>${v.category}</h3>
@@ -1988,7 +2048,7 @@
     const stripItems = [...SITE_DATA.mapPlaces, ...SITE_DATA.mapPlaces];
     destinationStrip.innerHTML = stripItems.map(p => `
       <a href="plan-your-trip.html?to=${encodeURIComponent(p.name)}" class="strip-card">
-        <img src="${p.img}" onerror="this.src=FALLBACK_IMG" alt="${p.name}" loading="lazy" />
+        <img src="${p.img}" onerror="this.src=FALLBACK_IMG" alt="${p.name}, Sri Lanka travel destination" loading="lazy" />
         <span>${p.name}</span>
       </a>
     `).join("");
@@ -2021,7 +2081,7 @@
         return `
           <article class="card" data-exp-key="${key}">
             <div class="photo-frame" data-open-home-exp="1">
-              <img src="${curPhoto}" onerror="this.src=FALLBACK_IMG" alt="${exp.title} photo ${curIdx + 1}" class="card-img" loading="lazy" />
+              <img src="${curPhoto}" onerror="this.src=FALLBACK_IMG" alt="${exp.title} in ${exp.location} - photo ${curIdx + 1}" class="card-img" loading="lazy" />
               <span class="photo-badge">${exp.category}</span>
               <div class="home-exp-nav">
                 <div class="home-exp-dots">
@@ -2281,7 +2341,7 @@
       });
     }
 
-        renderVehicles();
+    renderVehicles();
     renderDropCalc();
     renderHomePinPreview(activeHomePin);
     renderHomeExperiences();

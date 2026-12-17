@@ -4,14 +4,36 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Experiences — LAHIRU TOURS AND TRAVELS</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
-  <link rel="apple-touch-icon" href="favicon.png">
+  <meta name="description" content="Explore Sri Lanka safaris, surfing, white-water rafting, scenic train rides, and cultural experiences with LAHIRU TOURS AND TRAVELS." />
+  <meta name="keywords" content="Sri Lanka experiences, Sri Lanka wildlife safari, surfing Sri Lanka, Ella train ride, Lahiru Tours and Travels" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://lahirutours.com/experiences.html" />
+
+  <!-- Open Graph / WhatsApp & Facebook Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LAHIRU TOURS AND TRAVELS" />
+  <meta property="og:url" content="https://lahirutours.com/experiences.html" />
+  <meta property="og:title" content="Experiences — LAHIRU TOURS AND TRAVELS" />
+  <meta property="og:description" content="Safaris, surfing, rafting, scenic train rides, and cultural heritage across Sri Lanka." />
+  <meta property="og:image" content="https://lahirutours.com/logo.jpg" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Experiences — LAHIRU TOURS AND TRAVELS" />
+  <meta name="twitter:description" content="Safaris, surfing, rafting, scenic train rides, and cultural heritage across Sri Lanka." />
+  <meta name="twitter:image" content="https://lahirutours.com/logo.jpg" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
   <link rel="stylesheet" href="style.css" />
   <style>
     html,
     body {
       margin: 0;
       padding: 0;
+    }
+    body.exp-modal-open {
+      overflow: hidden;
     }
     header.topbar {
       position: sticky;
@@ -22,6 +44,24 @@
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(11, 34, 57, 0.1);
       box-shadow: 0 8px 24px rgba(11, 34, 57, 0.08);
+    }
+    .topbar .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .header-logo-img {
+      height: 36px;
+      width: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .brand-text-group {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
     }
 
     /* Dark Navy Banner Bar Pulled Tightly Up Under Header */
@@ -264,11 +304,14 @@
 <body>
   <header class="topbar">
     <div class="container nav-row">
-      <a href="index.html" class="brand">
-        <span class="brand-name">LAHIRU TOURS AND TRAVELS</span>
-        <span class="brand-tag">Your journey · Our priority</span>
+      <a href="index.html" class="brand" aria-label="LAHIRU TOURS AND TRAVELS Home">
+        <span id="headerLogoSlot"></span>
+        <span class="brand-text-group">
+          <span class="brand-name">LAHIRU TOURS AND TRAVELS</span>
+          <span class="brand-tag">Your journey · Our priority</span>
+        </span>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Primary Navigation">
         <a href="index.html">Home</a>
         <a href="plan-your-trip.html">Plan Your Tour</a>
         <a href="experiences.html" class="active-link">Experience</a>
@@ -290,22 +333,24 @@
     </div>
   </header>
 
-  <section class="page-hero-banner">
-    <img src="photo/Snorkeling&CoraBays/1.jpg" alt="Sri Lanka wildlife safari" class="page-hero-bg" />
-    <div class="page-hero-scrim"></div>
-    <div class="container page-hero-inner">
-      <p class="eyebrow">Things To Do</p>
-      <h1>Experiences &amp; Adventures</h1>
-      <p class="hero-sub">Safaris, surfing, rafting, scenic train rides, and cultural heritage across Sri Lanka.</p>
-    </div>
-  </section>
+  <main id="mainContent">
+    <section class="page-hero-banner">
+      <img src="photo/Snorkeling&CoraBays/1.jpg" onerror="this.src='photo/Location/galle.jpg'" alt="Sri Lanka wildlife safari" class="page-hero-bg" />
+      <div class="page-hero-scrim"></div>
+      <div class="container page-hero-inner">
+        <p class="eyebrow">Things To Do</p>
+        <h1>Experiences &amp; Adventures</h1>
+        <p class="hero-sub">Safaris, surfing, rafting, scenic train rides, and cultural heritage across Sri Lanka.</p>
+      </div>
+    </section>
 
-  <section class="section exp-main-section">
-    <div class="container">
-      <div id="expFilterBar" class="filter-bar"></div>
-      <div id="expGrid" class="grid-3"></div>
-    </div>
-  </section>
+    <section class="section exp-main-section" aria-label="Experiences List">
+      <div class="container">
+        <div id="expFilterBar" class="filter-bar"></div>
+        <div id="expGrid" class="grid-3"></div>
+      </div>
+    </section>
+  </main>
 
   <div id="expPhotoModal" class="exp-modal-backdrop" role="dialog" aria-modal="true" aria-label="Experience Photos">
     <div class="exp-modal-box">
@@ -355,6 +400,8 @@
           <li><a href="tel:+94715590699">071 559 0699</a></li>
           <li><a id="fWa" target="_blank" rel="noopener">wa.me/94715590699</a></li>
           <li><a id="fEmail">lahirutoursandtravel@gmail.com</a></li>
+          <li><a id="fFb" target="_blank" rel="noopener">Facebook · Lahiru Tours And Travel</a></li>
+          <li><a id="fTt" target="_blank" rel="noopener">TikTok · @lahiru.tours8</a></li>
         </ul>
       </div>
     </div>
@@ -367,10 +414,17 @@
   <script src="calculator.js"></script>
   <script src="assistant.js"></script>
   <script>
+    const headerLogoSlot = document.getElementById("headerLogoSlot");
+    if (headerLogoSlot && typeof SITE_DATA !== "undefined" && SITE_DATA.assets && SITE_DATA.assets.logoImage) {
+      headerLogoSlot.innerHTML = `<img src="${SITE_DATA.assets.logoImage}" onerror="this.remove()" alt="${SITE_DATA.brand.name}" class="header-logo-img" />`;
+    }
+
     document.getElementById("waHeaderBtn").href = buildWhatsAppUrl(`Hello ${SITE_DATA.brand.name}, I would like to ask about experiences.`);
     document.getElementById("waHeaderBtn").textContent = `WhatsApp · ${SITE_DATA.brand.phoneDisplay}`;
     document.getElementById("fWa").href = buildWhatsAppUrl(`Hello ${SITE_DATA.brand.name}`);
     document.getElementById("fEmail").href = `mailto:${SITE_DATA.brand.email}`;
+    document.getElementById("fFb").href = SITE_DATA.brand.facebookUrl;
+    document.getElementById("fTt").href = SITE_DATA.brand.tiktokUrl;
     document.getElementById("footerVehicleList").innerHTML = SITE_DATA.vehicles.map(v => `
       <li><a href="plan-your-trip.html?vehicle=${encodeURIComponent(v.id)}">${v.category} · $${v.dayRateUSD}/day</a></li>
     `).join("");
@@ -423,7 +477,7 @@
 
     const expFilterBar = document.getElementById("expFilterBar");
     const expGrid = document.getElementById("expGrid");
-    const categories = ["All", ...new Set(SITE_DATA.experiences.map(e => e.category))];
+    const categories = ["All", ...new Set((SITE_DATA.experiences || []).map(e => e.category))];
     let activeCat = "All";
     const cardPhotoIndices = {};
 
@@ -445,9 +499,15 @@
     }
 
     function renderExps() {
+      const allExps = SITE_DATA.experiences || [];
       const list = activeCat === "All"
-        ? SITE_DATA.experiences
-        : SITE_DATA.experiences.filter(e => e.category === activeCat);
+        ? allExps
+        : allExps.filter(e => e.category === activeCat);
+
+      if (!list.length) {
+        expGrid.innerHTML = `<p class="muted small">No experiences found in this category.</p>`;
+        return;
+      }
 
       expGrid.innerHTML = list.map((exp, idx) => {
         const key = `${activeCat}-${idx}-${exp.title}`;
@@ -459,7 +519,7 @@
         return `
           <article class="card" data-key="${key}">
             <div>
-              <div class="photo-frame" data-open-modal="1">
+              <div class="photo-frame" data-open-modal="1" role="button" tabindex="0" aria-label="Open photo gallery for ${exp.title}">
                 <img src="${curPhoto}" onerror="this.src=FALLBACK_IMG" alt="${exp.title} photo ${curIdx + 1}" class="card-img" loading="lazy" />
                 <span class="photo-badge">${exp.category}</span>
                 <div class="exp-photo-nav">
@@ -510,7 +570,13 @@
         const frame = card.querySelector(".photo-frame");
         if (frame) {
           frame.addEventListener("click", () => {
-            openExpModal(exp, photos, cardPhotoIndices[key] || 0);
+            openExpModal(exp, photos, cardPhotoIndices[key] || 0, frame);
+          });
+          frame.addEventListener("keydown", e => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openExpModal(exp, photos, cardPhotoIndices[key] || 0, frame);
+            }
           });
         }
       });
@@ -523,22 +589,26 @@
     const expModalCounter = document.getElementById("expModalCounter");
     const expModalThumbs = document.getElementById("expModalThumbs");
     const expModalWaBtn = document.getElementById("expModalWaBtn");
+    const expModalCloseBtn = document.getElementById("expModalClose");
 
     let modalExpObj = null;
     let modalPhotosArr = [];
     let modalPhotoIdx = 0;
+    let lastFocusedFrame = null;
 
     function syncModalView() {
       if (!modalExpObj || !modalPhotosArr.length) return;
       modalPhotoIdx = (modalPhotoIdx + modalPhotosArr.length) % modalPhotosArr.length;
       expModalImg.src = modalPhotosArr[modalPhotoIdx];
+      expModalImg.alt = `${modalExpObj.title} photo ${modalPhotoIdx + 1}`;
       expModalCounter.textContent = `Photo ${modalPhotoIdx + 1} of ${modalPhotosArr.length}`;
       expModalThumbs.querySelectorAll(".exp-thumb-img").forEach((th, i) => {
         th.classList.toggle("active", i === modalPhotoIdx);
       });
     }
 
-    function openExpModal(exp, photos, startIdx = 0) {
+    function openExpModal(exp, photos, startIdx = 0, triggerEl = null) {
+      lastFocusedFrame = triggerEl;
       modalExpObj = exp;
       modalPhotosArr = photos;
       modalPhotoIdx = startIdx;
@@ -556,13 +626,30 @@
       });
       syncModalView();
       expModal.classList.add("open");
+      document.body.classList.add("exp-modal-open");
+      expModalCloseBtn.focus();
     }
 
-    document.getElementById("expModalClose").addEventListener("click", () => expModal.classList.remove("open"));
+    function closeExpModal() {
+      expModal.classList.remove("open");
+      document.body.classList.remove("exp-modal-open");
+      if (lastFocusedFrame && typeof lastFocusedFrame.focus === "function") {
+        lastFocusedFrame.focus();
+      }
+    }
+
+    expModalCloseBtn.addEventListener("click", closeExpModal);
     document.getElementById("expModalPrev").addEventListener("click", () => { modalPhotoIdx -= 1; syncModalView(); });
     document.getElementById("expModalNext").addEventListener("click", () => { modalPhotoIdx += 1; syncModalView(); });
     expModal.addEventListener("click", e => {
-      if (e.target === expModal) expModal.classList.remove("open");
+      if (e.target === expModal) closeExpModal();
+    });
+
+    document.addEventListener("keydown", e => {
+      if (!expModal.classList.contains("open")) return;
+      if (e.key === "Escape") closeExpModal();
+      if (e.key === "ArrowLeft") { modalPhotoIdx -= 1; syncModalView(); }
+      if (e.key === "ArrowRight") { modalPhotoIdx += 1; syncModalView(); }
     });
 
     renderFilters();
